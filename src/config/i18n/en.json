@@ -1083,6 +1083,9 @@
         "dropZoneEntered": "Entered drop zone",
         "dropZoneLeft": "Left drop zone",
         "noFile": "No file chosen",
+        "validation": {
+          "required": "You need to upload your biosecurity map"
+        },
         "errorCodes": {
           "FILE_VIRUS": "The selected file contains a virus",
           "FILE_EMPTY": "The selected file is empty",

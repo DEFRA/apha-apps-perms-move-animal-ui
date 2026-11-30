@@ -37,7 +37,9 @@ export class UploadPlanController extends TbQuestionPageController {
 
     // save this seperately to see if we've already tried to upload a bio-sec-map already
     const initialState = sectionState?.[this.page.questionKey]
-    const { isValid, errors } = existingAnswer.validateProcessing()
+    const { isValid, errors } = existingAnswer.validateProcessing(
+      (key, fallback, params) => translate(req, key, fallback, params)
+    )
 
     const response = await initiateFileUpload(this.page.nextPage(req).urlPath)
 

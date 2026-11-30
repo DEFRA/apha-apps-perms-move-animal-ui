@@ -1,51 +1,63 @@
 import Joi from 'joi'
+import { resolveValidationMessage } from '../validation.js'
 
-const baseFormSchema = Joi.object({
-  crumb: Joi.string().required(),
-  file: Joi.object().required()
-})
-  .required()
-  .messages({
-    'any.required': 'You need to upload your biosecurity map'
+/** @import {AnswerViewModelOptions} from '../answer-model.js' */
+
+/**
+ * @param {AnswerViewModelOptions['translate']} [translate]
+ */
+const baseFormSchema = (translate) =>
+  Joi.object({
+    crumb: Joi.string().required(),
+    file: Joi.object().required()
   })
+    .required()
+    .messages({
+      'any.required': resolveValidationMessage(
+        {
+          message: 'You need to upload your biosecurity map',
+          i18nKey: 'tb.biosecurityMap.uploadPlan.validation.required'
+        },
+        translate
+      )
+    })
 
-const uploadedFormSchema = baseFormSchema.keys({
-  file: Joi.object({
-    s3Key: Joi.string().required()
-  }).required()
-})
-
-const baseStatus = {
+/** @param {AnswerViewModelOptions['translate']} [translate] */
+const baseStatus = (translate) => ({
   metadata: Joi.object().required(),
-  form: baseFormSchema,
+  form: baseFormSchema(translate),
   numberOfRejectedFiles: Joi.number().equal(0)
-}
-
-const processingStatus = Joi.object({
-  ...baseStatus,
-  uploadStatus: Joi.string().required()
 })
 
-const uploadedStatus = Joi.object({
-  ...baseStatus,
-  uploadStatus: Joi.string().valid('ready').required(),
-  form: uploadedFormSchema
-})
+/** @param {AnswerViewModelOptions['translate']} [translate] */
+export const finalSchema = (translate) =>
+  Joi.object({
+    metadata: Joi.object({
+      uploadId: Joi.string().required(),
+      uploadUrl: Joi.string().required(),
+      statusUrl: Joi.string().required()
+    }).required(),
+    status: Joi.object({
+      ...baseStatus(translate),
+      uploadStatus: Joi.string().valid('ready').required(),
+      form: baseFormSchema(translate).keys({
+        file: Joi.object({
+          s3Key: Joi.string().required()
+        }).required()
+      })
+    }).required()
+  }).required()
 
-export const finalSchema = Joi.object({
-  metadata: Joi.object({
-    uploadId: Joi.string().required(),
-    uploadUrl: Joi.string().required(),
-    statusUrl: Joi.string().required()
-  }).required(),
-  status: uploadedStatus.required()
-}).required()
-
-export const processingSchema = Joi.object({
-  metadata: Joi.object({
-    uploadId: Joi.string().required(),
-    uploadUrl: Joi.string().required(),
-    statusUrl: Joi.string().required()
-  }).required(),
-  status: processingStatus.optional()
-}).required()
+/** @param {AnswerViewModelOptions['translate']} [translate] */
+export const processingSchema = (translate) =>
+  Joi.object({
+    metadata: Joi.object({
+      uploadId: Joi.string().required(),
+      uploadUrl: Joi.string().required(),
+      statusUrl: Joi.string().required()
+    }).required(),
+    status: Joi.object({
+      ...baseStatus(translate),
+      uploadStatus: Joi.string().required()
+    }).optional()
+  }).required()

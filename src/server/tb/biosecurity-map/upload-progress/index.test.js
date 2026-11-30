@@ -293,5 +293,32 @@ describe('#UploadPlan', () => {
       expect(statusCode).toBe(statusCodes.redirect)
       expect(headers.location).toBe(uploadPlanUrl)
     })
+
+    it('should log the uploader error rather than its Welsh translation', async () => {
+      mockCheckStatus.mockResolvedValue({
+        payload: JSON.stringify({
+          uploadStatus: 'ready',
+          metadata: {},
+          numberOfRejectedFiles: 1,
+          form: {
+            crumb: testCrumb,
+            file: {
+              errorCode: 'FILE_INVALID_TYPE',
+              errorMessage: 'Uploader error'
+            }
+          }
+        })
+      })
+
+      await server.inject({
+        method: 'GET',
+        url: `${uploadProgressUrl}?lang=cy`,
+        headers: { Cookie: session.sessionID }
+      })
+
+      expect(mockLoggerInfo).toHaveBeenCalledWith(
+        expect.stringContaining('Uploader error')
+      )
+    })
   })
 })

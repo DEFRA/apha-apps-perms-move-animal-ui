@@ -1082,6 +1082,9 @@
         "dropZoneEntered": "Mewnosodwyd y parth cwympo",
         "dropZoneLeft": "Gadael y parth cwympo",
         "noFile": "Dim ffeil wedi'i dewis",
+        "validation": {
+          "required": "Mae angen i chi lwytho eich map bioddiogelwch i fyny"
+        },
         "errorCodes": {
           "FILE_VIRUS": "Mae'r ffeil yn cynnwys firws",
           "FILE_EMPTY": "Mae'r ffeil a ddewiswyd yn wag",

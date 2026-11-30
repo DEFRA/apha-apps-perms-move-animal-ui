@@ -2,6 +2,8 @@ import { AnswerModel } from '../answer-model.js'
 import { validateAnswerAgainstSchema } from '../validation.js'
 import { finalSchema, processingSchema } from './validation.js'
 
+/** @import {AnswerViewModelOptions} from '../answer-model.js' */
+
 /**
  * @typedef {{
  *   uploadId: string;
@@ -85,12 +87,14 @@ export class BiosecurityMapAnswer extends AnswerModel {
     }
   }
 
-  validate() {
-    return validateAnswerAgainstSchema(finalSchema, this.value)
+  /** @param {AnswerViewModelOptions['translate']} [translate] */
+  validate(translate) {
+    return validateAnswerAgainstSchema(finalSchema(translate), this.value)
   }
 
-  validateProcessing() {
-    return validateAnswerAgainstSchema(processingSchema, this.value)
+  /** @param {AnswerViewModelOptions['translate']} [translate] */
+  validateProcessing(translate) {
+    return validateAnswerAgainstSchema(processingSchema(translate), this.value)
   }
 
   /**
