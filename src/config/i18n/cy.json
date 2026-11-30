@@ -25,6 +25,7 @@
     },
     "checkAnswers": {
       "sectionHeading": "Gwiriwch eich atebion cyn i chi barhau â'ch cais",
+      "beforeSubmitHeading": "Gwiriwch eich atebion cyn i chi anfon eich cais",
       "declaration": {
         "question": "Cyn i chi gyflwyno eich cais, mae'n rhaid i chi ddewis un o'r blychau datganiad.",
         "options": {
@@ -691,7 +692,7 @@
         "enterInjectionDate": "Mae angen i chi nodi'r dyddiad y cawsant eu pigo ar eu prawf croen TB diweddaraf."
       },
       "warning": {
-        "title": "Rhifau clust-dag swyddogol ar gyfer anifeiliaid sy'n cael eu symud",
+        "title": "Efallai na fydd eich cais yn llwyddiannus",
         "possibleAgeWarning": "Mae'n bosibl y bydd y llo yn 42 diwrnod oed neu'n hŷn tra byddwn yn adolygu eich cais.",
         "testingRequirement": "Rhaid profi lloi 42 diwrnod oed neu'n hŷn am TB er mwyn i drwydded gael ei rhoi."
       }

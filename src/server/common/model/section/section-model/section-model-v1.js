@@ -134,22 +134,30 @@ export class SectionModelV1 extends SectionModel {
   }
 
   /**
-   * @param {Request} _req
+   * @param {Request} req
    * @param {string} redirectUri
    * @returns {summaryViewModelData[]}
    */
-  summaryViewModel(_req, redirectUri) {
+  summaryViewModel(req, redirectUri) {
     return this._questionPageAnswers
       .filter(({ page }) => !page.isInterstitial)
-      .map(({ page, answer }) => ({
-        key: page.question,
-        value: answer.html,
-        url: `${page.urlPath}?returnUrl=${redirectUri}`,
-        visuallyHiddenKey: page.question,
-        attributes: {
-          'data-testid': `${page.questionKey}-change-link`
+      .map(({ page, answer }) => {
+        const translatedQuestion = translate(
+          req,
+          page.questionI18nKey,
+          page.question
+        )
+        return {
+          key: translatedQuestion,
+          value: answer.html,
+          changeText: translate(req, 'common.change', 'Change'),
+          url: `${page.urlPath}?returnUrl=${redirectUri}`,
+          visuallyHiddenKey: page.question,
+          attributes: {
+            'data-testid': `${page.questionKey}-change-link`
+          }
         }
-      }))
+      })
   }
 
   /**

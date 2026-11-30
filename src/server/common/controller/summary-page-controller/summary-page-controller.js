@@ -4,6 +4,7 @@
 
 import { getAuthOptions } from '~/src/server/common/helpers/auth/toggles-helper.js'
 import GenericPageController from '~/src/server/common/controller/generic-page-controller/index.js'
+import { translate } from '../../helpers/i18n/index.js'
 
 export class SummaryPageController extends GenericPageController {
   /** @type {typeof StateManager} */
@@ -72,9 +73,12 @@ export class SummaryPageController extends GenericPageController {
       return res.redirect(`${firstInvalidPageUrl}?returnUrl=${this.urlPath}`)
     }
 
+    const heading = translate(req, this.page.headingI18nKey, this.page.heading)
+    const pageTitle = translate(req, this.page.titleI18nKey, this.page.title)
+
     return res.view(this.indexView, {
-      pageTitle: this.page.pageTitle,
-      heading: this.page.pageHeading,
+      pageTitle,
+      heading,
       summary: section.summaryViewModel(req, this.urlPath)
     })
   }

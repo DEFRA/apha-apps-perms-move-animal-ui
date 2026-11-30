@@ -692,7 +692,7 @@
         "enterInjectionDate": "You need to enter the date they were injected on their most recent TB skin test."
       },
       "warning": {
-        "title": "Official ear tag numbers for animals being moved",
+        "title": "Your application might be unsuccessful",
         "possibleAgeWarning": "There’s a possibility the calf will be 42 days old or older while we review your application.",
         "testingRequirement": "Calves 42 days old or older must be tested for TB for a licence to be granted."
       }
