@@ -1,20 +1,29 @@
 import Joi from 'joi'
 import { AnswerModel } from '../answer-model.js'
-import { validateAnswerAgainstSchema } from '../validation.js'
+import {
+  resolveValidationMessage,
+  validateAnswerAgainstSchema
+} from '../validation.js'
 import { NotImplementedError } from '../../../helpers/not-implemented-error.js'
 
 /** @import {AnswerViewModelOptions} from '../answer-model.js' */
+/** @import {ValidationMessage} from '../validation.js' */
 
 /**
  * @param {AutocompleteConfig} config
+ * @param {AnswerViewModelOptions['translate']} [translate]
  * @returns {Joi.Schema}
  */
-const textSchema = ({ payloadKey, validation }) => {
+const textSchema = ({ payloadKey, validation }, translate) => {
   const stringValidation = Joi.string().trim().required()
 
+  const emptyMessage = validation.empty
+    ? resolveValidationMessage(validation.empty, translate)
+    : ''
+
   const messages = {
-    'any.required': validation.empty?.message ?? '',
-    'string.empty': validation.empty?.message ?? ''
+    'any.required': emptyMessage,
+    'string.empty': emptyMessage
   }
 
   return Joi.object({
@@ -30,7 +39,7 @@ const textSchema = ({ payloadKey, validation }) => {
  *  isPageHeading? : boolean,
  *  hint?: string,
  *  validation: {
- *    empty?: { message: string },
+ *    empty?: ValidationMessage,
  *  }
  *  items: () => Promise<ItemsConfig>
  * }} AutocompleteConfig
@@ -81,9 +90,12 @@ export class AutocompleteAnswer extends AnswerModel {
     return v
   }
 
-  validate() {
+  /**
+   * @param {AnswerViewModelOptions['translate']} [translate]
+   */
+  validate(translate) {
     return validateAnswerAgainstSchema(
-      textSchema(this.config),
+      textSchema(this.config, translate),
       this._data ?? {}
     )
   }
@@ -91,7 +103,7 @@ export class AutocompleteAnswer extends AnswerModel {
   /**
    * @param {AnswerViewModelOptions} options
    */
-  async viewModel({ validate, question }) {
+  async viewModel({ validate, question, translate }) {
     const { payloadKey, characterWidth, hint } = this.config
 
     const isPageHeading = this.config.isPageHeading ?? true
@@ -125,7 +137,7 @@ export class AutocompleteAnswer extends AnswerModel {
     }
 
     if (validate) {
-      viewModel.errorMessage = this.validate().errors[payloadKey]
+      viewModel.errorMessage = this.validate(translate).errors[payloadKey]
     }
 
     return viewModel

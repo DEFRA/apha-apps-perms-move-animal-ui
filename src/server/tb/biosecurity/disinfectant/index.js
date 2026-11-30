@@ -16,7 +16,8 @@ export class Answer extends AutocompleteAnswer {
     payloadKey: questionKey,
     validation: {
       empty: {
-        message: 'Enter the first 2 letters of the disinfectant you are using'
+        message: 'Enter the first 2 letters of the disinfectant you are using',
+        i18nKey: 'tb.biosecurity.disinfectant.validation.empty'
       }
     },
     isPageHeading: false,
