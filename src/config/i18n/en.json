@@ -231,6 +231,9 @@
       "charterText": "APHA processes personal data."
     },
     "answer": {
+      "checkbox": {
+        "none": "None"
+      },
       "number": {
         "validation": {
           "base": "Enter a number",
@@ -1068,6 +1071,7 @@
       "title": "Biosecurity map",
       "uploadPlan": {
         "question": "Upload a biosecurity map",
+        "mapUploaded": "Map uploaded",
         "intro": "You need to upload a map of the farm or premises.",
         "preference": "We prefer a clear and detailed map, such as a Google map with annotations or a pre-prepared map from an agent or surveyor.",
         "itNeedsToInclude": "It needs to include:",

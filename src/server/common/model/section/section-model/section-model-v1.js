@@ -3,7 +3,11 @@ import { ExitPage } from '~/src/server/common/model/page/exit-page-model.js'
 import SummaryPage from '~/src/server/common/model/page/summary-page/SummaryPageModel.js'
 import { HiddenAnswer } from '../../answer/hidden/hidden.js'
 import { SectionModel } from './section-model.js'
-import { translate } from '../../../helpers/i18n/index.js'
+import {
+  createRequestTranslator,
+  getLocale,
+  translate
+} from '../../../helpers/i18n/index.js'
 
 /**
  * @import { Request } from '@hapi/hapi'
@@ -149,7 +153,7 @@ export class SectionModelV1 extends SectionModel {
         )
         return {
           key: translatedQuestion,
-          value: answer.html,
+          value: answer.getHtml(createRequestTranslator(req), getLocale(req)),
           changeText: translate(req, 'common.change', 'Change'),
           url: `${page.urlPath}?returnUrl=${redirectUri}`,
           visuallyHiddenKey: page.question,

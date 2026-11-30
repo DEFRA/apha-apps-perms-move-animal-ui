@@ -80,8 +80,17 @@ export class DateAnswer extends AnswerModel {
   }
 
   get displayText() {
+    return this.getDisplayText()
+  }
+
+  /**
+   * @param {AnswerViewModelOptions['translate']} [_translate]
+   * @param {string} [locale]
+   * @returns {string}
+   */
+  getDisplayText(_translate, locale) {
     const date = toBSTDate(this.value)
-    return `${date.getDate()} ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`
+    return `${date.getDate()} ${date.toLocaleString(locale ?? 'default', { month: 'long' })} ${date.getFullYear()}`
   }
 
   get template() {

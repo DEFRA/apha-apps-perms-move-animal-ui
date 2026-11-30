@@ -98,8 +98,15 @@ export class RadioButtonAnswer extends AnswerModel {
   }
 
   get displayText() {
-    const value = this.value
-    return this.config.options[value]?.label ?? ''
+    return this.getDisplayText()
+  }
+
+  /** @param {AnswerViewModelOptions['translate']} [translate] */
+  getDisplayText(translate) {
+    const option = this.config.options[this.value]
+    return option
+      ? (translate?.(option.labelI18nKey, option.label) ?? option.label)
+      : ''
   }
 
   get template() {

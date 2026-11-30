@@ -263,6 +263,44 @@ describe('SectionModel.sectionData', () => {
 describe('SectionModel.summaryViewModel', () => {
   const redirectUri = '/check-your-answers'
 
+  it('formats date answers using the request locale', () => {
+    const section = new IdentificationSection([
+      {
+        kind: 'Question',
+        page: new OldestCalfDobPage(),
+        answer: new CalfDob({ day: '12', month: '1', year: '2024' })
+      }
+    ])
+    const request = /** @type {any} */ ({
+      i18n: { getLocale: () => 'cy' }
+    })
+
+    expect(section.summaryViewModel(request, redirectUri)[0].value).toBe(
+      '12 Ionawr 2024'
+    )
+    expect(section.summaryViewModel(mockRequest, redirectUri)[0].value).toBe(
+      '12 January 2024'
+    )
+  })
+
+  it('translates answer labels for the request without translating user input', () => {
+    const origin = OriginSection.fromState({ origin: validOriginSectionState })
+    const request = /** @type {any} */ ({
+      i18n: {
+        __: (key) =>
+          key === 'tb.origin.onOffFarm.options.off.label'
+            ? 'Oddi ar y fferm'
+            : key
+      }
+    })
+
+    const result = origin.summaryViewModel(request, redirectUri)
+    expect(result[0].value).toBe('Oddi ar y fferm')
+    expect(
+      result.some((item) => item.value.includes('Starfleet Headquarters'))
+    ).toBe(true)
+  })
+
   it('should include array with correct properties and values for each item', async () => {
     const origin = await OriginSection.fromRequest(mockRequest, {
       origin: validOriginSectionState

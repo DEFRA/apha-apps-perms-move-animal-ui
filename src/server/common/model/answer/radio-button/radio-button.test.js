@@ -211,6 +211,20 @@ describe('RadioButton', () => {
   })
 
   describe('#RadioButton.displayText', () => {
+    it('translates the selected option and escapes HTML in the summary', () => {
+      class TranslatedRadioAnswer extends RadioButtonAnswer {
+        static config = {
+          ...defaultConfig,
+          options: {
+            value_1: { label: 'First', labelI18nKey: 'test.first' }
+          }
+        }
+      }
+      const answer = new TranslatedRadioAnswer({ test_radio: 'value_1' })
+      expect(answer.getHtml(() => '<Translated>')).toBe('&lt;Translated&gt;')
+      expect(answer.html).toBe('First')
+    })
+
     it('should return the full text for `value_1`', () => {
       expect(
         new TestRadioButtonAnswer({ test_radio: 'value_1' }).displayText

@@ -110,6 +110,22 @@ describe('#biosecurityPlanSummaryPage', () => {
       `${uploadPlanPage.urlPath}?returnUrl=${biosecurityPlanSummaryPage.urlPath}`
     )
   })
+
+  it('should show the uploaded map message in Welsh', async () => {
+    await session.setSectionState('biosecurity-map', defaultState)
+
+    const { payload, statusCode } = await server.inject(
+      withCsrfProtection(
+        { method: 'GET', url: `${pageUrl}?lang=cy` },
+        { Cookie: session.sessionID }
+      )
+    )
+
+    expect(statusCode).toBe(statusCodes.ok)
+    expect(parseDocument(payload).body.textContent).toContain(
+      "Map wedi'i lwytho i fyny"
+    )
+  })
 })
 
 describePageSnapshot({

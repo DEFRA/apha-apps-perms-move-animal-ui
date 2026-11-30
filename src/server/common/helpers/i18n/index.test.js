@@ -1,5 +1,6 @@
 import {
   LANGUAGE_QUERY_PARAM,
+  createRequestTranslator,
   getLanguageUrl,
   getLocale,
   translate
@@ -25,6 +26,25 @@ describe('i18n helpers', () => {
         })
       ).toBe('Newid')
       expect(__).toHaveBeenCalledWith('common.change', { a: 1 })
+    })
+
+    describe('createRequestTranslator', () => {
+      it('uses the request and forwards interpolation parameters', () => {
+        const __ = jest.fn().mockReturnValue('Newid')
+        const translateForRequest = createRequestTranslator(
+          /** @type {any} */ ({ i18n: { __ } })
+        )
+
+        expect(translateForRequest('common.change', 'Change', { a: 1 })).toBe(
+          'Newid'
+        )
+        expect(__).toHaveBeenCalledWith('common.change', { a: 1 })
+      })
+
+      it('uses the fallback when the request has no translation', () => {
+        const translateForRequest = createRequestTranslator(null)
+        expect(translateForRequest('common.change', 'Change')).toBe('Change')
+      })
     })
 
     it('should return the fallback when the key is not translated', () => {
