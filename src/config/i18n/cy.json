@@ -31,6 +31,9 @@
           "confirm": "Mae manylion fy fferm neu safle yn gywir hyd eithaf fy ngwybodaeth",
           "divider": "neu",
           "other": "Rwy'n cyflwyno ar ran rhywun arall ac yn cadarnhau bod y manylion a roddir yn gywir hyd eithaf fy ngwybodaeth"
+        },
+        "validation": {
+          "empty": "Mae angen i chi dicio un blwch datganiad"
         }
       },
       "sectionFooter": "Rhaid i chi dicio un blwch datganiad"

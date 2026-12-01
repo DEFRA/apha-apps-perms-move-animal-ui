@@ -32,6 +32,9 @@
           "confirm": "My farm or premises details are correct to the best of my knowledge",
           "divider": "or",
           "other": "I am submitting for someone else and confirm the details given are correct to the best of my knowledge"
+        },
+        "validation": {
+          "empty": "You need to tick a declaration box"
         }
       },
       "sectionFooter": "You must tick one declaration box"
