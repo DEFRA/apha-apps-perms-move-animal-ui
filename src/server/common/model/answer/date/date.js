@@ -16,9 +16,10 @@ import {
   isZeroPaddedDigitBetween,
   isValidDate
 } from './date-validation-utils.js'
+import { resolveValidationMessage } from '../validation.js'
 
 /** @import {AnswerViewModelOptions} from '../answer-model.js' */
-/** @import {AnswerValidationResult} from '../validation.js' */
+/** @import {AnswerValidationResult, ValidationMessage} from '../validation.js' */
 /** @import {DateData} from './date-utils.js' */
 
 /**
@@ -27,17 +28,17 @@ import {
  *  hint: string,
  *  hintI18nKey?: string,
  *  validation: {
- *    missingDate: { message: string },
- *    missingDay: { message: string },
- *    missingMonth: { message: string },
- *    missingYear: { message: string },
- *    invalidDay: { message: string },
- *    invalidMonth: { message: string },
- *    invalidYear: { message: string },
- *    invalidDate: { message: string },
- *    nonFourDigitYear: { message: string },
- *    futureDate?: { message: string }
- *    pastDate?: { message: string }
+ *    missingDate: ValidationMessage,
+ *    missingDay: ValidationMessage,
+ *    missingMonth: ValidationMessage,
+ *    missingYear: ValidationMessage,
+ *    invalidDay: ValidationMessage,
+ *    invalidMonth: ValidationMessage,
+ *    invalidYear: ValidationMessage,
+ *    invalidDate: ValidationMessage,
+ *    nonFourDigitYear: ValidationMessage,
+ *    futureDate?: ValidationMessage,
+ *    pastDate?: ValidationMessage
  *  }
  * }} DateConfig
  */
@@ -98,12 +99,17 @@ export class DateAnswer extends AnswerModel {
     }
   }
 
-  /** @returns {ValidationResultWithSubfields} */
-  validate() {
+  /**
+   * @param {AnswerViewModelOptions['translate']} [translate]
+   * @returns {ValidationResultWithSubfields}
+   */
+  validate(translate) {
     const { validation } = this.config
 
     if (this.value === undefined) {
-      return allFieldsError(validation.missingDate.message)
+      return allFieldsError(
+        resolveValidationMessage(validation.missingDate, translate)
+      )
     }
 
     let { year, month, day } = this.value
@@ -116,43 +122,72 @@ export class DateAnswer extends AnswerModel {
     const isMissingYear = isMissing(year)
 
     if (isMissingDay && isMissingMonth && isMissingYear) {
-      return allFieldsError(validation.missingDate.message)
+      return allFieldsError(
+        resolveValidationMessage(validation.missingDate, translate)
+      )
     }
     if (isMissingDay) {
-      return fieldError('day', validation.missingDay.message)
+      return fieldError(
+        'day',
+        resolveValidationMessage(validation.missingDay, translate)
+      )
     }
     if (isMissingMonth) {
-      return fieldError('month', validation.missingMonth.message)
+      return fieldError(
+        'month',
+        resolveValidationMessage(validation.missingMonth, translate)
+      )
     }
     if (isMissingYear) {
-      return fieldError('year', validation.missingYear.message)
+      return fieldError(
+        'year',
+        resolveValidationMessage(validation.missingYear, translate)
+      )
     }
 
     if (!isZeroPaddedDigitBetween(day, 1, MONTH_DAYS)) {
-      return fieldError('day', validation.invalidDay.message)
+      return fieldError(
+        'day',
+        resolveValidationMessage(validation.invalidDay, translate)
+      )
     }
 
     if (!isZeroPaddedDigitBetween(month, 1, YEAR_MONTHS)) {
-      return fieldError('month', validation.invalidMonth.message)
+      return fieldError(
+        'month',
+        resolveValidationMessage(validation.invalidMonth, translate)
+      )
     }
 
     if (!isDigits(year)) {
-      return fieldError('year', validation.invalidYear.message)
+      return fieldError(
+        'year',
+        resolveValidationMessage(validation.invalidYear, translate)
+      )
     }
     if (!isFourDigits(year)) {
-      return fieldError('year', validation.nonFourDigitYear.message)
+      return fieldError(
+        'year',
+        resolveValidationMessage(validation.nonFourDigitYear, translate)
+      )
     }
 
     if (!isValidDate({ year, month, day })) {
-      return allFieldsError(validation.invalidDate.message)
+      return allFieldsError(
+        resolveValidationMessage(validation.invalidDate, translate)
+      )
     }
 
     if (validation.futureDate && isFutureDate(this.value)) {
-      return allFieldsError(validation.futureDate.message)
+      return allFieldsError(
+        resolveValidationMessage(validation.futureDate, translate)
+      )
     }
 
     if (validation.pastDate && isPastDate(this.value)) {
-      return allFieldsError(validation.pastDate.message)
+      return allFieldsError(
+        resolveValidationMessage(validation.pastDate, translate)
+      )
     }
 
     return {
@@ -170,7 +205,7 @@ export class DateAnswer extends AnswerModel {
       isValid,
       errors = {},
       subfields = []
-    } = validate ? this.validate() : { isValid: true }
+    } = validate ? this.validate(translate) : { isValid: true }
 
     const classesWithErrors = (subfieldErroring, originalClasses) => {
       return subfieldErroring

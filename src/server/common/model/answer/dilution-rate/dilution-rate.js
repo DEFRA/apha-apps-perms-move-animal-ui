@@ -29,7 +29,7 @@ export class DilutionRateAnswer extends CheckboxAnswer {
       dynamicOptions: true,
       empty: {
         message: 'You need to tick the confirmation box',
-        i18nKey: 'tb.biosecurity.dilutionRate.empty'
+        i18nKey: 'tb.biosecurity.dilutionRate.validation.empty'
       }
     }
   }

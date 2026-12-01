@@ -436,6 +436,7 @@
       },
       "movementDate": {
         "question": "What date will the animals move off the farm or premises?",
+        "hint": "For example, 7 10 2025",
         "validation": {
           "invalidDate": "Date the animals will move off the farm or premises must be a real date",
           "missingDate": "Enter the date the animals will move off the farm or premises",

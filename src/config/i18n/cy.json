@@ -435,6 +435,7 @@
       },
       "movementDate": {
         "question": "Pa ddyddiad fydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle?",
+        "hint": "Er enghraifft, 7 10 2025",
         "validation": {
           "invalidDate": "Rhaid i'r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle fod yn ddyddiad go iawn",
           "missingDate": "Nodwch y dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle",
