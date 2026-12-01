@@ -168,6 +168,8 @@ export class DateAnswer extends AnswerModel {
         resolveValidationMessage(this.config.validation.missingYear, translate)
       )
     }
+
+    return undefined
   }
 
   /**
@@ -204,6 +206,8 @@ export class DateAnswer extends AnswerModel {
         resolveValidationMessage(validation.nonFourDigitYear, translate)
       )
     }
+
+    return undefined
   }
 
   /**
