@@ -242,7 +242,8 @@ export class CheckboxAnswer extends AnswerModel {
 
     return validateAnswerAgainstSchema(
       createCheckboxSchema(this.config, translate),
-      dataToValidate
+      dataToValidate,
+      translate
     )
   }
 

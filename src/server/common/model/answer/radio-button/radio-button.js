@@ -126,7 +126,8 @@ export class RadioButtonAnswer extends AnswerModel {
   validate(translate) {
     return validateAnswerAgainstSchema(
       createRadioSchema(this.config, translate),
-      this._data ?? {}
+      this._data ?? {},
+      translate
     )
   }
 

@@ -382,7 +382,7 @@ describe('CheckboxAnswer.viewModel', () => {
       })
     ).toEqual({
       ...defaultViewModel,
-      errorMessage: { text: checkboxEmptyError },
+      errorMessage: { text: checkboxEmptyError, visuallyHiddenText: 'Error' },
       items: expectedItems
     })
   })

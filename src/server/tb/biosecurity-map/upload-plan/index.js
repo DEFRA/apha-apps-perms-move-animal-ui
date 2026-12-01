@@ -71,11 +71,18 @@ export class UploadPlanController extends TbQuestionPageController {
         }
       }
 
+      const pageTitle = translate(
+        req,
+        this.page.questionI18nKey,
+        this.page.question
+      )
+      const errorTitle = translate(req, 'common.errors.title', 'Error')
+
       return super.handleGet(req, h, {
         upload: answer.value,
         errorMessages: this.page.Answer.errorMessages(validationErrors),
         errors: validationErrors,
-        pageTitle: `Error: ${this.page.title}`
+        pageTitle: `${errorTitle}: ${pageTitle}`
       })
     }
 

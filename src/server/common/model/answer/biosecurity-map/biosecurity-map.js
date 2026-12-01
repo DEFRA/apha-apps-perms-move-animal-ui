@@ -89,12 +89,20 @@ export class BiosecurityMapAnswer extends AnswerModel {
 
   /** @param {AnswerViewModelOptions['translate']} [translate] */
   validate(translate) {
-    return validateAnswerAgainstSchema(finalSchema(translate), this.value)
+    return validateAnswerAgainstSchema(
+      finalSchema(translate),
+      this.value,
+      translate
+    )
   }
 
   /** @param {AnswerViewModelOptions['translate']} [translate] */
   validateProcessing(translate) {
-    return validateAnswerAgainstSchema(processingSchema(translate), this.value)
+    return validateAnswerAgainstSchema(
+      processingSchema(translate),
+      this.value,
+      translate
+    )
   }
 
   /**

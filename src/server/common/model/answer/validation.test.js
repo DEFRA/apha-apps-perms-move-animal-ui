@@ -60,4 +60,24 @@ describe('validateAnswerAgainstSchema', () => {
     expect(result.errors).toHaveProperty('postcode')
     expect(result.errors.postcode.text).toMatch(/"postcode" is required/)
   })
+
+  it.each([
+    ['Gwall', 'Gwall'],
+    ['', 'Error']
+  ])(
+    'uses the translated error title %j or its fallback',
+    (title, expected) => {
+      const translate = jest.fn().mockReturnValue(title)
+      const result = validateAnswerAgainstSchema(
+        validationSchema,
+        { addressLine1: 'Address line 1' },
+        translate
+      )
+
+      expect(result.errors.postcode).toMatchObject({
+        visuallyHiddenText: expected
+      })
+      expect(translate).toHaveBeenCalledWith('common.errors.title', 'Error')
+    }
+  )
 })

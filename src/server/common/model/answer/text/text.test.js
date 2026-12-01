@@ -3,6 +3,10 @@ import { TextAnswer } from './text.js'
 /** @import {TextConfig} from './text.js' */
 
 const maxLengthError = 'Text exceeds maximum length (40)'
+const maxLengthErrorObject = {
+  text: maxLengthError,
+  visuallyHiddenText: 'Error'
+}
 const question = 'Enter your answer?'
 
 /** @type {TextConfig} */
@@ -97,7 +101,7 @@ describe('TextAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      textPayload: { text: textConfig.validation.maxLength?.message }
+      textPayload: maxLengthErrorObject
     })
   })
 
@@ -110,7 +114,7 @@ describe('TextAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      textPayload: { text: textConfig.validation.maxLength?.message }
+      textPayload: maxLengthErrorObject
     })
   })
 
@@ -142,7 +146,10 @@ describe('TextAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      textPayload: { text: textConfig.validation.empty?.message }
+      textPayload: {
+        text: textConfig.validation.empty?.message,
+        visuallyHiddenText: 'Error'
+      }
     })
   })
 
@@ -152,7 +159,10 @@ describe('TextAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      textPayload: { text: textConfig.validation.empty?.message }
+      textPayload: {
+        text: textConfig.validation.empty?.message,
+        visuallyHiddenText: 'Error'
+      }
     })
   })
 
@@ -162,7 +172,10 @@ describe('TextAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      textPayload: { text: textConfig.validation.empty?.message }
+      textPayload: {
+        text: textConfig.validation.empty?.message,
+        visuallyHiddenText: 'Error'
+      }
     })
   })
 
@@ -187,7 +200,10 @@ describe('TextAnswer.validate', () => {
 
       expect(isValid).toBe(false)
       expect(errors).toEqual({
-        textPayload: { text: regexValidationMessage }
+        textPayload: {
+          text: regexValidationMessage,
+          visuallyHiddenText: 'Error'
+        }
       })
     })
 
@@ -329,7 +345,7 @@ describe('TestAnswer.viewModel (without any extra options)', () => {
       id: 'textPayload',
       name: 'textPayload',
       value: textAnswer.value,
-      errorMessage: { text: maxLengthError }
+      errorMessage: maxLengthErrorObject
     })
   })
 
@@ -425,7 +441,7 @@ describe('TestAnswer.viewModel (with all optional options)', () => {
       autocomplete: 'email-address',
       classes: 'govuk-input--width-20',
       value: textAnswer.value,
-      errorMessage: { text: maxLengthError }
+      errorMessage: maxLengthErrorObject
     })
   })
 

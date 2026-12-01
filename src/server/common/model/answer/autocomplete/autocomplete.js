@@ -96,7 +96,8 @@ export class AutocompleteAnswer extends AnswerModel {
   validate(translate) {
     return validateAnswerAgainstSchema(
       textSchema(this.config, translate),
-      this._data ?? {}
+      this._data ?? {},
+      translate
     )
   }
 

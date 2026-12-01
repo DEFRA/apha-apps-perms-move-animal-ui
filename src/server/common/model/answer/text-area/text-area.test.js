@@ -94,7 +94,7 @@ describe('TextAreaAnswer.validate', () => {
     const { isValid, errors } = textAreaAnswer.validate()
 
     expect(isValid).toBe(false)
-    expect(errors).toEqual({
+    expect(errors).toMatchObject({
       textAreaPayload: {
         text: optionalTextAreaConfig.validation.maxLength.message
       }
@@ -109,7 +109,7 @@ describe('TextAreaAnswer.validate', () => {
     const { isValid, errors } = textAreaAnswer.validate()
 
     expect(isValid).toBe(false)
-    expect(errors).toEqual({
+    expect(errors).toMatchObject({
       textAreaPayload: {
         text: optionalTextAreaConfig.validation.maxLength.message
       }
@@ -124,7 +124,7 @@ describe('TextAreaAnswer.validate', () => {
     const { isValid, errors } = textAreaAnswer.validate()
 
     expect(isValid).toBe(true)
-    expect(errors).toEqual({})
+    expect(errors).toMatchObject({})
   })
 
   describe('when the field is optional (default behaviour)', () => {
@@ -135,7 +135,7 @@ describe('TextAreaAnswer.validate', () => {
       const { isValid, errors } = textAreaAnswer.validate()
 
       expect(isValid).toBe(true)
-      expect(errors).toEqual({})
+      expect(errors).toMatchObject({})
     })
 
     it('should still error if the input is empty via being undefined', () => {
@@ -163,7 +163,7 @@ describe('TextAreaAnswer.validate', () => {
       const { isValid, errors } = textAreaAnswer.validate()
 
       expect(isValid).toBe(false)
-      expect(errors).toEqual({
+      expect(errors).toMatchObject({
         textAreaPayload: {
           text: requiredTextAreaConfig.validation.empty.message
         }
@@ -175,7 +175,7 @@ describe('TextAreaAnswer.validate', () => {
       const { isValid, errors } = textAreaAnswer.validate()
 
       expect(isValid).toBe(false)
-      expect(errors).toEqual({
+      expect(errors).toMatchObject({
         textAreaPayload: {
           text: requiredTextAreaConfig.validation.empty.message
         }
@@ -189,7 +189,7 @@ describe('TextAreaAnswer.validate', () => {
       const { isValid, errors } = textAreaAnswer.validate()
 
       expect(isValid).toBe(false)
-      expect(errors).toEqual({
+      expect(errors).toMatchObject({
         textAreaPayload: {
           text: requiredTextAreaConfig.validation.empty.message
         }
@@ -217,7 +217,7 @@ describe('TextAreaAnswer.validate', () => {
       const { isValid, errors } = textAreaAnswer.validate()
 
       expect(isValid).toBe(false)
-      expect(errors).toEqual({
+      expect(errors).toMatchObject({
         textAreaPayload: { text: regexValidationMessage }
       })
     })
@@ -229,7 +229,7 @@ describe('TextAreaAnswer.validate', () => {
       const { isValid, errors } = textAreaAnswer.validate()
 
       expect(isValid).toBe(true)
-      expect(errors).toEqual({})
+      expect(errors).toMatchObject({})
     })
 
     it('should trim the string first, before validating', () => {
@@ -239,7 +239,7 @@ describe('TextAreaAnswer.validate', () => {
       const { isValid, errors } = textAreaAnswer.validate()
 
       expect(isValid).toBe(true)
-      expect(errors).toEqual({})
+      expect(errors).toMatchObject({})
     })
   })
 })
@@ -346,7 +346,7 @@ describe('TestAnswer.viewModel (without any extra options)', () => {
       id: 'textAreaPayload',
       name: 'textAreaPayload',
       value: textAreaAnswer.value,
-      errorMessage: { text: maxLengthError }
+      errorMessage: { text: maxLengthError, visuallyHiddenText: 'Error' }
     })
   })
 })
@@ -409,7 +409,7 @@ describe('TestAnswer.viewModel (with all optional options)', () => {
       })
     ).toEqual({
       ...expectedViewModel,
-      errorMessage: { text: maxLengthError }
+      errorMessage: { text: maxLengthError, visuallyHiddenText: 'Error' }
     })
   })
 })

@@ -6,6 +6,10 @@ import { NotImplementedError } from '../../../helpers/not-implemented-error.js'
 /** @import {ItemsConfig} from './autocomplete.js' */
 
 const emptyError = 'Select an option from the list'
+const emptyErrorObject = {
+  text: emptyError,
+  visuallyHiddenText: 'Error'
+}
 const question = 'Choose an option'
 
 /** @type {AutocompleteConfig} */
@@ -164,7 +168,7 @@ describe('AutocompleteAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      autocompletePayload: { text: emptyError }
+      autocompletePayload: emptyErrorObject
     })
   })
 
@@ -174,7 +178,7 @@ describe('AutocompleteAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      autocompletePayload: { text: emptyError }
+      autocompletePayload: emptyErrorObject
     })
   })
 
@@ -185,7 +189,7 @@ describe('AutocompleteAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      autocompletePayload: { text: emptyError }
+      autocompletePayload: emptyErrorObject
     })
   })
 
@@ -303,7 +307,7 @@ describe('AutocompleteAnswer.viewModel', () => {
         { value: 'option2', text: 'Option 2' },
         { value: 'option3', text: 'Option 3' }
       ],
-      errorMessage: { text: emptyError }
+      errorMessage: emptyErrorObject
     })
   })
 

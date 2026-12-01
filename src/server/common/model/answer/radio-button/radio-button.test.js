@@ -354,7 +354,7 @@ describe('RadioButton', () => {
         })
       ).toEqual({
         ...defaultViewModel,
-        errorMessage: { text: 'Select an option' }
+        errorMessage: { text: 'Select an option', visuallyHiddenText: 'Error' }
       })
     })
 

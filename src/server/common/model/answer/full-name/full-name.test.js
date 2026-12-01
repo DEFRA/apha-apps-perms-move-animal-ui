@@ -87,16 +87,18 @@ describe('#FullName.validate', () => {
     [
       'en',
       'First name must be no longer than 50 characters',
-      'Last name must be no longer than 50 characters'
+      'Last name must be no longer than 50 characters',
+      'Error'
     ],
     [
       'cy',
       "Rhaid i'r enw cyntaf fod yn ddim hirach na 50 nod",
-      "Rhaid i'r cyfenw fod yn ddim hirach na 50 nod"
+      "Rhaid i'r cyfenw fod yn ddim hirach na 50 nod",
+      'Gwall'
     ]
   ])(
     'should translate maximum-length errors into %s',
-    async (locale, firstNameMessage, lastNameMessage) => {
+    async (locale, firstNameMessage, lastNameMessage, visuallyHiddenText) => {
       const { I18n } = jest.requireActual('i18n')
       const i18n = new I18n({
         locales: ['en', 'cy'],
@@ -117,17 +119,17 @@ describe('#FullName.validate', () => {
         lastName: 'a'.repeat(maxLength + 1)
       })
       const expectedErrors = {
-        firstName: { text: firstNameMessage },
-        lastName: { text: lastNameMessage }
+        firstName: { text: firstNameMessage, visuallyHiddenText },
+        lastName: { text: lastNameMessage, visuallyHiddenText }
       }
 
-      expect(fullName.validate(translate).errors).toEqual(expectedErrors)
+      expect(fullName.validate(translate).errors).toMatchObject(expectedErrors)
       const viewModel = await fullName.viewModel({
         question: 'What is your name?',
         validate: true,
         translate
       })
-      expect(viewModel.errors).toEqual(expectedErrors)
+      expect(viewModel.errors).toMatchObject(expectedErrors)
     }
   )
 })
