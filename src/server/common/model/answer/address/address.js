@@ -211,7 +211,8 @@ export class AddressAnswer extends AnswerModel {
   validate(translate) {
     return validateAnswerAgainstSchema(
       createAddressPayloadSchema(translate),
-      this._data ?? {}
+      this._data ?? {},
+      translate
     )
   }
 

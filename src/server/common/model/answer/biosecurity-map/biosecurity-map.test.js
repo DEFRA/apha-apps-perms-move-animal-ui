@@ -109,6 +109,48 @@ describe('BiosecurityAnswer', () => {
   })
 
   describe('validation', () => {
+    it.each(['validate', 'validateProcessing'])(
+      'translates missing file errors in %s',
+      (method) => {
+        const answer = new BiosecurityMapAnswer({
+          ...mockDataUploaded,
+          status: {
+            uploadStatus: 'ready',
+            metadata: {},
+            form: { crumb: 'crumb', file: undefined },
+            numberOfRejectedFiles: 0
+          }
+        })
+        const translate = jest.fn(() => 'Translated required message')
+
+        expect(answer[method](translate).errors['status.form.file'].text).toBe(
+          'Translated required message'
+        )
+        expect(translate).toHaveBeenCalledWith(
+          'tb.biosecurityMap.uploadPlan.validation.required',
+          'You need to upload your biosecurity map'
+        )
+      }
+    )
+
+    it('translates a missing uploaded file key', () => {
+      const answer = new BiosecurityMapAnswer({
+        ...mockDataProcessing,
+        status: {
+          uploadStatus: 'ready',
+          metadata: {},
+          form: { crumb: 'crumb', file: {} },
+          numberOfRejectedFiles: 0
+        }
+      })
+
+      expect(
+        answer.validate(() => 'Translated required message').errors[
+          'status.form.file.s3Key'
+        ].text
+      ).toBe('Translated required message')
+    })
+
     describe('processing validation', () => {
       it('should pass validation for valid data', () => {
         const answer = new BiosecurityMapAnswer(mockDataProcessing)

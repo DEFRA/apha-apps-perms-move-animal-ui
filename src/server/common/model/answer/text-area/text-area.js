@@ -114,7 +114,8 @@ export class TextAreaAnswer extends AnswerModel {
   validate(translate) {
     return validateAnswerAgainstSchema(
       textAreaSchema(this.config, translate),
-      this._data ?? {}
+      this._data ?? {},
+      translate
     )
   }
 

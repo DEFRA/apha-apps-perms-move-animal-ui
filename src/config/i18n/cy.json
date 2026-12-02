@@ -31,6 +31,9 @@
           "confirm": "Mae manylion fy fferm neu safle yn gywir hyd eithaf fy ngwybodaeth",
           "divider": "neu",
           "other": "Rwy'n cyflwyno ar ran rhywun arall ac yn cadarnhau bod y manylion a roddir yn gywir hyd eithaf fy ngwybodaeth"
+        },
+        "validation": {
+          "empty": "Mae angen i chi dicio un blwch datganiad"
         }
       },
       "sectionFooter": "Rhaid i chi dicio un blwch datganiad"
@@ -435,6 +438,7 @@
       },
       "movementDate": {
         "question": "Pa ddyddiad fydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle?",
+        "hint": "Er enghraifft, 7 10 2025",
         "validation": {
           "invalidDate": "Rhaid i'r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle fod yn ddyddiad go iawn",
           "missingDate": "Nodwch y dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle",
@@ -1082,6 +1086,9 @@
         "dropZoneEntered": "Mewnosodwyd y parth cwympo",
         "dropZoneLeft": "Gadael y parth cwympo",
         "noFile": "Dim ffeil wedi'i dewis",
+        "validation": {
+          "required": "Mae angen i chi lwytho eich map bioddiogelwch i fyny"
+        },
         "errorCodes": {
           "FILE_VIRUS": "Mae'r ffeil yn cynnwys firws",
           "FILE_EMPTY": "Mae'r ffeil a ddewiswyd yn wag",

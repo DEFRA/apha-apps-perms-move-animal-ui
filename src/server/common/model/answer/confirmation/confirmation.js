@@ -24,7 +24,10 @@ const config = {
     }
   },
   validation: {
-    empty: { message: checkboxEmptyError }
+    empty: {
+      message: checkboxEmptyError,
+      i18nKey: 'common.checkAnswers.declaration.validation.empty'
+    }
   }
 }
 

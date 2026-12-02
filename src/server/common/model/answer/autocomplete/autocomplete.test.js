@@ -1,9 +1,15 @@
 import { fallbackTranslate } from '../../../test-helpers/translate.js'
 import { AutocompleteAnswer } from './autocomplete.js'
 import { NotImplementedError } from '../../../helpers/not-implemented-error.js'
+
 /** @import {AutocompleteConfig} from './autocomplete.js' */
+/** @import {ItemsConfig} from './autocomplete.js' */
 
 const emptyError = 'Select an option from the list'
+const emptyErrorObject = {
+  text: emptyError,
+  visuallyHiddenText: 'Error'
+}
 const question = 'Choose an option'
 
 /** @type {AutocompleteConfig} */
@@ -162,7 +168,7 @@ describe('AutocompleteAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      autocompletePayload: { text: emptyError }
+      autocompletePayload: emptyErrorObject
     })
   })
 
@@ -172,7 +178,7 @@ describe('AutocompleteAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      autocompletePayload: { text: emptyError }
+      autocompletePayload: emptyErrorObject
     })
   })
 
@@ -183,7 +189,7 @@ describe('AutocompleteAnswer.validate', () => {
 
     expect(isValid).toBe(false)
     expect(errors).toEqual({
-      autocompletePayload: { text: emptyError }
+      autocompletePayload: emptyErrorObject
     })
   })
 
@@ -194,6 +200,58 @@ describe('AutocompleteAnswer.validate', () => {
 
     expect(isValid).toBe(true)
     expect(errors).toEqual({})
+  })
+
+  describe('validation translations', () => {
+    class TranslatedAutocompleteAnswer extends AutocompleteAnswer {
+      static config = {
+        payloadKey: 'autocompletePayload',
+        items: () =>
+          /** @type {Promise<ItemsConfig>} */ (
+            new Promise((resolve) =>
+              resolve([
+                {
+                  text: 'Option 1',
+                  value: 'option1'
+                }
+              ])
+            )
+          ),
+        validation: {
+          empty: { message: 'Enter text', i18nKey: 'test.empty' }
+        }
+      }
+    }
+
+    const translations = {
+      'test.empty': 'Translated empty',
+      'test.max': 'Translated maximum',
+      'test.pattern': 'Translated pattern'
+    }
+    const translate = (key, fallback) => translations[key] ?? fallback
+
+    it.each([
+      { value: '', message: 'Translated empty', fallback: 'Enter text' },
+      { value: undefined, message: 'Translated empty', fallback: 'Enter text' }
+    ])(
+      'should translate the error for $value',
+      async ({ value, message, fallback }) => {
+        const answer = new TranslatedAutocompleteAnswer({
+          autocompletePayload: value
+        })
+
+        expect(answer.validate(translate).errors.autocompletePayload.text).toBe(
+          message
+        )
+        expect(answer.validate().errors.autocompletePayload.text).toBe(fallback)
+        const viewModel = await answer.viewModel({
+          question,
+          validate: true,
+          translate
+        })
+        expect(viewModel.errorMessage.text).toBe(message)
+      }
+    )
   })
 })
 
@@ -249,7 +307,7 @@ describe('AutocompleteAnswer.viewModel', () => {
         { value: 'option2', text: 'Option 2' },
         { value: 'option3', text: 'Option 3' }
       ],
-      errorMessage: { text: emptyError }
+      errorMessage: emptyErrorObject
     })
   })
 

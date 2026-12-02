@@ -12,44 +12,56 @@ export class Answer extends DateAnswer {
   /** @type { DateConfig } */
   static config = {
     hint: 'For example, 7 10 2025',
+    hintI18nKey: 'tb.destination.movementDate.hint',
     validation: {
       invalidDate: {
         message:
-          'Date the animals will move off the farm or premises must be a real date'
+          'Date the animals will move off the farm or premises must be a real date',
+        i18nKey: 'tb.destination.movementDate.validation.invalidDate'
       },
       missingDate: {
-        message: 'Enter the date the animals will move off the farm or premises'
+        message:
+          'Enter the date the animals will move off the farm or premises',
+        i18nKey: 'tb.destination.movementDate.validation.missingDate'
       },
       missingDay: {
         message:
-          'Date the animals will move off the farm or premises must include a day'
+          'Date the animals will move off the farm or premises must include a day',
+        i18nKey: 'tb.destination.movementDate.validation.missingDay'
       },
       missingMonth: {
         message:
-          'Date the animals will move off the farm or premises must include a month'
+          'Date the animals will move off the farm or premises must include a month',
+        i18nKey: 'tb.destination.movementDate.validation.missingMonth'
       },
       missingYear: {
         message:
-          'Date the animals will move off the farm or premises must include a year'
+          'Date the animals will move off the farm or premises must include a year',
+        i18nKey: 'tb.destination.movementDate.validation.missingYear'
       },
       invalidDay: {
         message:
-          'Day the animals will move off the farm or premises must be a real date'
+          'Day the animals will move off the farm or premises must be a real date',
+        i18nKey: 'tb.destination.movementDate.validation.invalidDay'
       },
       invalidMonth: {
         message:
-          'Month the animals will move off the farm or premises must be a number between 1 and 12'
+          'Month the animals will move off the farm or premises must be a number between 1 and 12',
+        i18nKey: 'tb.destination.movementDate.validation.invalidMonth'
       },
       invalidYear: {
         message:
-          'Year the animals will move off the farm or premises must be a real date'
+          'Year the animals will move off the farm or premises must be a real date',
+        i18nKey: 'tb.destination.movementDate.validation.invalidYear'
       },
       nonFourDigitYear: {
         message:
-          'Year the animals will move off the farm or premises must be a real date'
+          'Year the animals will move off the farm or premises must be a real date',
+        i18nKey: 'tb.destination.movementDate.validation.nonFourDigitYear'
       },
       pastDate: {
-        message: 'Date of movement must be today or after'
+        message: 'Date of movement must be today or after',
+        i18nKey: 'tb.destination.movementDate.validation.pastDate'
       }
     }
   }

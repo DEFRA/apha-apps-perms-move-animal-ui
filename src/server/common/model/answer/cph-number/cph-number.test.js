@@ -168,7 +168,8 @@ describe('CphNumberAnswer', () => {
       })
 
       expect(errorMessage).toEqual({
-        text: 'Enter the CPH number in the correct format, for example, 12/345/6789'
+        text: 'Enter the CPH number in the correct format, for example, 12/345/6789',
+        visuallyHiddenText: 'Error'
       })
     })
 

@@ -1,7 +1,6 @@
 import { createServer } from '~/src/server/index.js'
 import { statusCodes } from '~/src/server/common/constants/status-codes.js'
 import { withCsrfProtection } from '~/src/server/common/test-helpers/csrf.js'
-import { parseDocument } from '~/src/server/common/test-helpers/dom.js'
 import SessionTestHelper from '../../test-helpers/session-helper.js'
 import { validApplicationState } from '../../test-helpers/journey-state.js'
 import { spyOnConfig } from '../../test-helpers/config.js'
@@ -11,6 +10,7 @@ import Boom from '@hapi/boom'
 import { config } from '~/src/config/config.js'
 import { ConfirmationPage, SubmitSummaryPage } from './index.js'
 import { ConfirmationAnswer } from '../../model/answer/confirmation/confirmation.js'
+import { describePageSnapshot } from '../../test-helpers/snapshot-page.js'
 
 /** @import { IncomingMessage } from 'http' */
 /** @import { Server } from '@hapi/hapi' */
@@ -23,7 +23,6 @@ const {
   biosecurity,
   'biosecurity-map': biosecurityMap
 } = validApplicationState
-const pageTitle = 'Check your answers before sending your application'
 const confirmationUri = '/tb/submit/confirmation'
 const checkAnswersUri = '/tb/submit/check-answers'
 
@@ -49,26 +48,6 @@ describe('#SubmitPageController', () => {
 
   afterAll(async () => {
     await server.stop({ timeout: 0 })
-  })
-
-  it('Should provide expected response', async () => {
-    const { payload, statusCode } = await server.inject(
-      withCsrfProtection(
-        {
-          method: 'GET',
-          url: checkAnswersUri,
-          payload: {}
-        },
-        {
-          Cookie: session.sessionID
-        }
-      )
-    )
-
-    const document = parseDocument(payload)
-    expect(document.querySelector('#main-content')?.innerHTML).toMatchSnapshot()
-    expect(document.title).toEqual(pageTitle)
-    expect(statusCode).toBe(statusCodes.ok)
   })
 
   it('Should stay in check-answers if all tasks are valid', async () => {
@@ -304,6 +283,15 @@ describe('#SubmitPageController', () => {
 
     expect(statusCode).toBe(statusCodes.redirect)
     expect(wreckSpy).toHaveBeenCalledTimes(1)
+  })
+
+  describePageSnapshot({
+    describes: 'content',
+    it: 'should render expected response and content',
+    pageUrl: checkAnswersUri,
+    state: {
+      application: validApplicationState
+    }
   })
 })
 

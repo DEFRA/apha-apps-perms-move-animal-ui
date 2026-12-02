@@ -179,6 +179,24 @@ describe('#UploadPlan', () => {
 
         expect(payload).toContain('You need to upload your biosecurity map')
       })
+
+      it('should render the missing file error in Welsh', async () => {
+        const { payload } = await server.inject(
+          withCsrfProtection(
+            {
+              method: 'GET',
+              url: `${uploadPlanUrl}?lang=cy`
+            },
+            {
+              Cookie: session.sessionID
+            }
+          )
+        )
+
+        expect(payload).toContain(
+          'Mae angen i chi lwytho eich map bioddiogelwch i fyny'
+        )
+      })
     })
 
     describe('invalid mimetype', () => {

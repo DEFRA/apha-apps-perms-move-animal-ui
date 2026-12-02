@@ -135,7 +135,8 @@ export class FullNameAnswer extends AnswerModel {
   validate(translate) {
     return validateAnswerAgainstSchema(
       fullNamePayloadSchema(this.config, translate),
-      this._data ?? {}
+      this._data ?? {},
+      translate
     )
   }
 

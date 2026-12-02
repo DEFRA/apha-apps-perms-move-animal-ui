@@ -266,10 +266,14 @@ describe('Address.validate', () => {
       expect(isValid).toBe(false)
       expect(errors).toEqual({
         addressLine1: {
-          text: 'Enter address line 1, typically the building and street'
+          text: 'Enter address line 1, typically the building and street',
+          visuallyHiddenText: 'Error'
         },
-        addressTown: { text: 'Enter town or city' },
-        addressPostcode: { text: 'Enter postcode' }
+        addressTown: {
+          text: 'Enter town or city',
+          visuallyHiddenText: 'Error'
+        },
+        addressPostcode: { text: 'Enter postcode', visuallyHiddenText: 'Error' }
       })
     })
   })

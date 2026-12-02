@@ -118,7 +118,8 @@ export class NumberAnswer extends TextAnswer {
   validate(translate) {
     return validateAnswerAgainstSchema(
       numberSchema(this.config, translate),
-      this._data ?? {}
+      this._data ?? {},
+      translate
     )
   }
 }

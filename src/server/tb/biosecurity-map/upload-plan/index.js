@@ -37,7 +37,9 @@ export class UploadPlanController extends TbQuestionPageController {
 
     // save this seperately to see if we've already tried to upload a bio-sec-map already
     const initialState = sectionState?.[this.page.questionKey]
-    const { isValid, errors } = existingAnswer.validateProcessing()
+    const { isValid, errors } = existingAnswer.validateProcessing(
+      (key, fallback, params) => translate(req, key, fallback, params)
+    )
 
     const response = await initiateFileUpload(this.page.nextPage(req).urlPath)
 
@@ -69,11 +71,18 @@ export class UploadPlanController extends TbQuestionPageController {
         }
       }
 
+      const pageTitle = translate(
+        req,
+        this.page.questionI18nKey,
+        this.page.question
+      )
+      const errorTitle = translate(req, 'common.errors.title', 'Error')
+
       return super.handleGet(req, h, {
         upload: answer.value,
         errorMessages: this.page.Answer.errorMessages(validationErrors),
         errors: validationErrors,
-        pageTitle: `Error: ${this.page.title}`
+        pageTitle: `${errorTitle}: ${pageTitle}`
       })
     }
 

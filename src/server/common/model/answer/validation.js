@@ -1,6 +1,4 @@
-/**
- * @import { Schema } from 'joi'
- */
+/** @import { Schema } from 'joi' */
 /** @import {AnswerViewModelOptions} from './answer-model.js' */
 
 /**
@@ -40,9 +38,10 @@ export const resolveValidationMessage = (
 /**
  * @param {Schema} schema
  * @param {object} value
+ * @param {AnswerViewModelOptions['translate']} [translate]
  * @returns {AnswerValidationResult}
  */
-export const validateAnswerAgainstSchema = (schema, value) => {
+export const validateAnswerAgainstSchema = (schema, value, translate) => {
   const { error } = schema.validate(value, {
     abortEarly: false,
     allowUnknown: true
@@ -51,10 +50,17 @@ export const validateAnswerAgainstSchema = (schema, value) => {
   if (error === undefined) {
     return { isValid: true, errors: {} }
   } else {
-    const errors = error.details?.map((x) => [
-      x.context?.label ?? '',
-      { text: x.message }
-    ])
+    const errors = error.details?.map((x) => {
+      const errorTitle = translate?.('common.errors.title', 'Error') ?? 'Error'
+
+      return [
+        x.context?.label ?? '',
+        {
+          text: x.message,
+          visuallyHiddenText: errorTitle === '' ? 'Error' : errorTitle
+        }
+      ]
+    })
 
     return {
       isValid: false,

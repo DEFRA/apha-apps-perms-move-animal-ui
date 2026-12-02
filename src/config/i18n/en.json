@@ -32,6 +32,9 @@
           "confirm": "My farm or premises details are correct to the best of my knowledge",
           "divider": "or",
           "other": "I am submitting for someone else and confirm the details given are correct to the best of my knowledge"
+        },
+        "validation": {
+          "empty": "You need to tick a declaration box"
         }
       },
       "sectionFooter": "You must tick one declaration box"
@@ -436,6 +439,7 @@
       },
       "movementDate": {
         "question": "What date will the animals move off the farm or premises?",
+        "hint": "For example, 7 10 2025",
         "validation": {
           "invalidDate": "Date the animals will move off the farm or premises must be a real date",
           "missingDate": "Enter the date the animals will move off the farm or premises",
@@ -1083,6 +1087,9 @@
         "dropZoneEntered": "Entered drop zone",
         "dropZoneLeft": "Left drop zone",
         "noFile": "No file chosen",
+        "validation": {
+          "required": "You need to upload your biosecurity map"
+        },
         "errorCodes": {
           "FILE_VIRUS": "The selected file contains a virus",
           "FILE_EMPTY": "The selected file is empty",
