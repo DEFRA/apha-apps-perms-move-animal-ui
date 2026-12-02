@@ -22,6 +22,12 @@ const SALE_DESTINATION_TYPES = new Set([
   'afu-or-market'
 ])
 
+/** Licence type for each destination of a movement off a TB isolation unit. */
+const ISO_UNIT_LICENCE_TYPES = new Map([
+  [DESTINATION_TYPE_SLAUGHTER, 'TB24'],
+  [DESTINATION_TYPE_AFU, 'TB16']
+])
+
 /** @type {Record<string, string>} */
 const KEY_FACT_TYPES = {
   licenceType: 'text',
@@ -168,17 +174,22 @@ function isAfuToSpecialDestination(originType, destinationType) {
  * @param {string} destinationType
  */
 export function determineLicenceType(originType, destinationType) {
+  if (originType === ORIGIN_TYPE_ISO_UNIT) {
+    return ISO_UNIT_LICENCE_TYPES.get(destinationType) ?? ''
+  }
+
+  return determineLicenceTypeByRestriction(originType, destinationType)
+}
+
+/**
+ * Licence types for origins other than an isolation unit, decided by whether
+ * each end of the movement is TB restricted.
+ * @param {string} originType
+ * @param {string} destinationType
+ */
+function determineLicenceTypeByRestriction(originType, destinationType) {
   const isOriginRestricted = isTbRestricted(originType)
   const isDestinationRestricted = isTbRestricted(destinationType)
-
-  if (originType === ORIGIN_TYPE_ISO_UNIT) {
-    if (destinationType === DESTINATION_TYPE_SLAUGHTER) {
-      return 'TB24'
-    }
-    if (destinationType === DESTINATION_TYPE_AFU) {
-      return 'TB16'
-    }
-  }
 
   if (isOriginUnrestricted(originType) && isDestinationRestricted) {
     return 'TB15'
