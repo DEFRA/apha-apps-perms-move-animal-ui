@@ -15,6 +15,8 @@ import { afuOnlyOnExitPage } from '../afu-only-on-exit-page/index.js'
 import { destinationFarmAddressPage } from '../destination-farm-address/index.js'
 import { ownBothOriginAndDestinationPage } from '../own-both-origin-and-destination/index.js'
 
+/** @import {DestinationTypeData} from '../../../common/model/answer/destination-type/destination-type.js' */
+
 const sectionKey = 'destination'
 const question = 'Where are the animals going to?'
 const questionKey = 'destinationType'
@@ -290,6 +292,29 @@ describe('DestinationTypeController.onAnswerSaved', () => {
       "Licence type 'TB16' determined when destination type was entered"
     )
   })
+
+  it.each(
+    /** @type {[DestinationTypeData, string][]} */ ([
+      ['slaughter', 'TB24'],
+      ['afu', 'TB16']
+    ])
+  )(
+    'should log the licence type for an isolation unit to %s',
+    (destinationType, licenceType) => {
+      const req = /** @type {any} */ ({ logger: { info: jest.fn() } })
+      const answer = new DestinationTypeAnswer({ destinationType })
+      const applicationState = {
+        origin: { onOffFarm: 'off', originType: 'iso-unit' }
+      }
+
+      controller.onAnswerSaved(req, answer, applicationState)
+
+      expect(req.logger.info).toHaveBeenCalledWith(
+        { event: 'licence_type_determined', stage: 'destination', licenceType },
+        `Licence type '${licenceType}' determined when destination type was entered`
+      )
+    }
+  )
 
   it('should log an empty licence type when it cannot be determined', () => {
     const req = /** @type {any} */ ({ logger: { info: jest.fn() } })

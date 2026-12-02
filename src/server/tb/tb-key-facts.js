@@ -8,7 +8,9 @@ const MOVEMENT_ON = 'on'
 const MOVEMENT_OFF = 'off'
 const ORIGIN_TYPE_TB_RESTRICTED_FARM = 'tb-restricted-farm'
 const ORIGIN_TYPE_AFU = 'afu'
+const ORIGIN_TYPE_ISO_UNIT = 'iso-unit'
 const DESTINATION_TYPE_SLAUGHTER = 'slaughter'
+const DESTINATION_TYPE_AFU = 'afu'
 
 const TB_RESTRICTED_TYPES = new Set([ORIGIN_TYPE_TB_RESTRICTED_FARM, 'other'])
 
@@ -16,7 +18,7 @@ const UNRESTRICTED_ORIGIN_TYPES = new Set(['market', 'unrestricted-farm'])
 
 const SALE_DESTINATION_TYPES = new Set([
   'dedicated-sale',
-  ORIGIN_TYPE_AFU,
+  DESTINATION_TYPE_AFU,
   'afu-or-market'
 ])
 
@@ -170,6 +172,15 @@ function isAfuToSpecialDestination(originType, destinationType) {
 export function determineLicenceType(originType, destinationType) {
   const isOriginRestricted = isTbRestricted(originType)
   const isDestinationRestricted = isTbRestricted(destinationType)
+
+  if (originType === ORIGIN_TYPE_ISO_UNIT) {
+    if (destinationType === DESTINATION_TYPE_SLAUGHTER) {
+      return 'TB24'
+    }
+    if (destinationType === DESTINATION_TYPE_AFU) {
+      return 'TB16'
+    }
+  }
 
   if (isOriginUnrestricted(originType) && isDestinationRestricted) {
     return 'TB15'
