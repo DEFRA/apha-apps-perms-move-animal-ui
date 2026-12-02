@@ -24,6 +24,14 @@ export function translate(request, key, fallback, params) {
 
 /**
  * @param {import('@hapi/hapi').Request | null | undefined} request
+ * @returns {(key: string | undefined, fallback: string, params?: Record<string, unknown>) => string}
+ */
+export function createRequestTranslator(request) {
+  return (key, fallback, params) => translate(request, key, fallback, params)
+}
+
+/**
+ * @param {import('@hapi/hapi').Request | null | undefined} request
  * @returns {string}
  */
 export function getLocale(request) {

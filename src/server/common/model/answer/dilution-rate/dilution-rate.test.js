@@ -109,4 +109,25 @@ describe('DilutionRate', () => {
       }
     )
   })
+
+  it.each([
+    ['10', 'Translated rate 1:10'],
+    ['Undiluted', 'Translated undiluted']
+  ])(
+    'translates the summary for %s without changing stored display text',
+    (rate, expected) => {
+      const answer = new DilutionRateAnswer({ dilutionRate: [rate] })
+      const translate = (key, fallback, params) => {
+        if (key === 'tb.biosecurity.dilutionRate.answer.diluted') {
+          return `Translated rate 1:${params.dilutionRate}`
+        }
+        return key === 'tb.biosecurity.dilutionRate.answer.undiluted'
+          ? 'Translated undiluted'
+          : fallback
+      }
+
+      expect(answer.getHtml(translate)).toBe(expected)
+      expect(answer.html).toContain('I confirm')
+    }
+  )
 })

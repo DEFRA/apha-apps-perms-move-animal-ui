@@ -231,6 +231,9 @@
       "charterText": "APHA processes personal data."
     },
     "answer": {
+      "checkbox": {
+        "none": "None"
+      },
       "number": {
         "validation": {
           "base": "Enter a number",
@@ -692,7 +695,7 @@
         "enterInjectionDate": "You need to enter the date they were injected on their most recent TB skin test."
       },
       "warning": {
-        "title": "Official ear tag numbers for animals being moved",
+        "title": "Your application might be unsuccessful",
         "possibleAgeWarning": "There’s a possibility the calf will be 42 days old or older while we review your application.",
         "testingRequirement": "Calves 42 days old or older must be tested for TB for a licence to be granted."
       }
@@ -1068,6 +1071,8 @@
       "title": "Biosecurity map",
       "uploadPlan": {
         "question": "Upload a biosecurity map",
+        "mapUploaded": "Map uploaded",
+        "skipped": "Missing biosecurity map. Applicant needs to email it to csc.tblicensing@apha.gov.uk",
         "intro": "You need to upload a map of the farm or premises.",
         "preference": "We prefer a clear and detailed map, such as a Google map with annotations or a pre-prepared map from an agent or surveyor.",
         "itNeedsToInclude": "It needs to include:",

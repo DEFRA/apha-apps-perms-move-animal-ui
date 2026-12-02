@@ -25,6 +25,7 @@
     },
     "checkAnswers": {
       "sectionHeading": "Gwiriwch eich atebion cyn i chi barhau â'ch cais",
+      "beforeSubmitHeading": "Gwiriwch eich atebion cyn i chi anfon eich cais",
       "declaration": {
         "question": "Cyn i chi gyflwyno eich cais, mae'n rhaid i chi ddewis un o'r blychau datganiad.",
         "options": {
@@ -230,6 +231,9 @@
       "charterText": "Mae APHA yn prosesu data personol."
     },
     "answer": {
+      "checkbox": {
+        "none": "Dim"
+      },
       "number": {
         "validation": {
           "base": "Nodwch rif",
@@ -691,7 +695,7 @@
         "enterInjectionDate": "Mae angen i chi nodi'r dyddiad y cawsant eu pigo ar eu prawf croen TB diweddaraf."
       },
       "warning": {
-        "title": "Rhifau clust-dag swyddogol ar gyfer anifeiliaid sy'n cael eu symud",
+        "title": "Efallai na fydd eich cais yn llwyddiannus",
         "possibleAgeWarning": "Mae'n bosibl y bydd y llo yn 42 diwrnod oed neu'n hŷn tra byddwn yn adolygu eich cais.",
         "testingRequirement": "Rhaid profi lloi 42 diwrnod oed neu'n hŷn am TB er mwyn i drwydded gael ei rhoi."
       }
@@ -1067,6 +1071,8 @@
       "title": "Map bioddiogelwch",
       "uploadPlan": {
         "question": "Llwythwch fap bioddiogelwch i fyny",
+        "mapUploaded": "Map wedi'i lwytho i fyny",
+        "skipped": "Colli map bioddiogelwch",
         "intro": "Mae angen i chi lwytho map o'r fferm neu'r safle i fyny.",
         "preference": "Mae'n well gennym fap clir a manwl, megis map Google gydag anodiadau neu fap wedi'i baratoi ymlaen llaw gan asiant neu syrfëwr.",
         "itNeedsToInclude": "Mae angen iddo gynnwys:",

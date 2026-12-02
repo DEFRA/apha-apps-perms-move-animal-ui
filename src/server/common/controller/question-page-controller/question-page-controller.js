@@ -3,20 +3,13 @@ import { ExitPage } from '~/src/server/common/model/page/exit-page-model.js'
 import GenericPageController from '~/src/server/common/controller/generic-page-controller/index.js'
 import { nextPageRedirect } from '~/src/server/common/helpers/next-page-redirect/index.js'
 import { getAuthOptions } from '~/src/server/common/helpers/auth/toggles-helper.js'
-import { translate } from '../../helpers/i18n/index.js'
+import { createRequestTranslator, translate } from '../../helpers/i18n/index.js'
 
 /** @import { Request, Server, ServerRegisterPluginObject } from '@hapi/hapi' */
 /** @import { NextPage } from '~/src/server/common/helpers/next-page.js' */
-/** @import { AnswerModel, RawPayload, AnswerViewModelOptions } from '~/src/server/common/model/answer/answer-model.js' */
+/** @import { AnswerModel, RawPayload } from '~/src/server/common/model/answer/answer-model.js' */
 /** @import { QuestionPage } from '~/src/server/common/model/page/question-page-model.js' */
 /** @import { RawApplicationState, StateManager } from '~/src/server/common/model/state/state-manager.js' */
-
-/**
- * @param {Request} req
- * @returns {AnswerViewModelOptions['translate']}
- */
-const createRequestTranslator = (req) => (key, fallback, params) =>
-  translate(req, key, fallback, params)
 
 export class QuestionPageController extends GenericPageController {
   /** @type {typeof StateManager} */

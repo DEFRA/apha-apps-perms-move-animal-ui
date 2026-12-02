@@ -5,7 +5,10 @@ import { BiosecurityMapAnswer } from '../../../common/model/answer/biosecurity-m
 import { uploadConfig } from '../upload-config.js'
 import { TbStateManager } from '~/src/server/tb/state-manager.js'
 import { initiateFileUpload } from '../../../common/connectors/file-upload/cdp-uploader.js'
-import { translate } from '~/src/server/common/helpers/i18n/index.js'
+import {
+  createRequestTranslator,
+  translate
+} from '~/src/server/common/helpers/i18n/index.js'
 
 export class UploadPlanPage extends QuestionPage {
   question = 'Upload a biosecurity map'
@@ -38,7 +41,7 @@ export class UploadPlanController extends TbQuestionPageController {
     // save this seperately to see if we've already tried to upload a bio-sec-map already
     const initialState = sectionState?.[this.page.questionKey]
     const { isValid, errors } = existingAnswer.validateProcessing(
-      (key, fallback, params) => translate(req, key, fallback, params)
+      createRequestTranslator(req)
     )
 
     const response = await initiateFileUpload(this.page.nextPage(req).urlPath)

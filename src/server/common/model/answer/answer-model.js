@@ -114,10 +114,33 @@ export class AnswerModel {
   }
 
   /**
+   * @param {AnswerViewModelOptions['translate']} [_translate]
+   * @param {string} [_locale]
+   * @returns {string}
+   */
+  getDisplayText(_translate, _locale) {
+    return this.displayText
+  }
+
+  /**
    * @returns {string}
    */
   get html() {
-    return escapeHtml(this.displayText)?.replace(/\r?\n/g, '<br />') ?? ''
+    return this.getHtml()
+  }
+
+  /**
+   * @param {AnswerViewModelOptions['translate']} [translate]
+   * @param {string} [locale]
+   * @returns {string}
+   */
+  getHtml(translate, locale) {
+    return (
+      escapeHtml(this.getDisplayText(translate, locale))?.replace(
+        /\r?\n/g,
+        '<br />'
+      ) ?? ''
+    )
   }
 
   /**

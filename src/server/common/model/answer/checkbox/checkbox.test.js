@@ -208,6 +208,33 @@ describe('CheckboxAnswer.template', () => {
 })
 
 describe('CheckboxAnswer.html', () => {
+  it('translates selected labels and escapes their HTML', () => {
+    class TranslatedCheckboxAnswer extends CheckboxAnswer {
+      static config = {
+        ...config,
+        options: {
+          first: { label: 'First', labelI18nKey: 'test.first' },
+          second: { label: 'Second' }
+        }
+      }
+    }
+    const answer = new TranslatedCheckboxAnswer({
+      test_checkbox: ['first', 'second']
+    })
+    const translate = (key, fallback) =>
+      key === 'test.first' ? '<Translated>' : fallback
+
+    expect(answer.getHtml(translate)).toBe(
+      '&lt;Translated&gt;<br /><br />Second'
+    )
+    expect(answer.html).toBe('First<br /><br />Second')
+  })
+
+  it('translates the empty selection', () => {
+    const answer = new TestCheckboxAnswer({ test_checkbox: [] })
+    expect(answer.getHtml(() => 'Dim')).toBe('Dim')
+  })
+
   it('should return the payload with HTML', () => {
     const checkbox = new TestCheckboxAnswer({
       test_checkbox: ['badgerProofFencing', 'limitAccessToBadgerHabitat']

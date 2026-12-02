@@ -73,9 +73,22 @@ describe('BiosecurityAnswer', () => {
     expect(answer.displayText).toBe('Map uploaded')
   })
 
+  it('should translate the uploaded map message without changing stored data', () => {
+    const answer = new BiosecurityMapAnswer(mockDataUploaded)
+    const translate = jest.fn(() => 'Translated map uploaded')
+
+    expect(answer.getHtml(translate)).toBe('Translated map uploaded')
+    expect(translate).toHaveBeenCalledWith(
+      'tb.biosecurityMap.uploadPlan.mapUploaded',
+      'Map uploaded'
+    )
+    expect(answer.data.displayText).toBe('Map uploaded')
+  })
+
   it('should return the correct displayText when skipped', () => {
     const answer = new BiosecurityMapAnswer(mockDataSkipped)
     expect(answer.displayText).toBe(skippedMessage)
+    expect(answer.getDisplayText(() => 'Translated')).toBe('Translated')
   })
 
   it('should convert to state correctly', () => {
