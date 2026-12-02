@@ -1,11 +1,12 @@
 import { TextAnswer } from '../text/text.js'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 /** @import {TextConfig} from '../text/text.js' */
 
 const tldsPath = path.resolve(
-  path.dirname(new URL(import.meta.url).pathname),
+  path.dirname(fileURLToPath(import.meta.url)),
   'tlds.txt'
 )
 const tldPattern = fs

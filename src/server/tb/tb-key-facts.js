@@ -35,6 +35,8 @@ const KEY_FACT_TYPES = {
   requesterCph: 'text',
   additionalInformation: 'text',
   biosecurityMaps: 'file',
+  earTags: 'text',
+  earTagsCalves: 'text',
   language: 'text'
 }
 
@@ -274,6 +276,9 @@ export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
   const biosecurityMap = /** @type {SectionModelV1} */ (
     application.getSection('biosecurity-map')
   )
+  const identification = /** @type {SectionModelV1} */ (
+    application.getSection('identification')
+  )
 
   if (!origin || !destination || !licence) {
     throw new Error('Missing required section(s) for key facts generation')
@@ -300,6 +305,12 @@ export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
 
   if (biosecurityMap) {
     addBiosecurityMaps(keyFacts, biosecurityMap)
+  }
+
+  if (identification) {
+    // Sent as entered: the over-42-days page shares the earTags answer
+    addOptionalField(keyFacts, identification, 'earTags', 'earTags')
+    addOptionalField(keyFacts, identification, 'earTagsCalves', 'earTagsCalves')
   }
 
   setKeyFact(keyFacts, 'language', language)
