@@ -1,5 +1,6 @@
 import { LANGUAGE_CODES } from '../common/helpers/i18n/index.js'
-import { tbKeyFacts } from './tb-key-facts.js'
+import { DestinationTypeAnswer } from '../common/model/answer/destination-type/destination-type.js'
+import { determineLicenceType, tbKeyFacts } from './tb-key-facts.js'
 
 /** @import { RawApplicationState } from '~/src/server/common/model/state/state-manager.js' */
 /** @import { TbApplicationModel } from './application.js' */
@@ -53,6 +54,66 @@ const generateKeyFacts = (state, language) =>
  */
 const getKeyFactValue = (state, field) => generateKeyFacts(state)[field]?.value
 
+describe('determineLicenceType', () => {
+  describe('isolation unit origin', () => {
+    it('should return TB24 for iso-unit to slaughter', () => {
+      expect(determineLicenceType('iso-unit', 'slaughter')).toBe('TB24')
+    })
+
+    it('should return TB16 for iso-unit to afu', () => {
+      expect(determineLicenceType('iso-unit', 'afu')).toBe('TB16')
+    })
+
+    // Guard: a destination added to the form for an isolation unit origin
+    // must get a licence type too, or its applications submit without one.
+    it('should give a licence type for every destination offered from an iso-unit', () => {
+      const { options } = DestinationTypeAnswer.config({
+        origin: { onOffFarm: 'off', originType: 'iso-unit' }
+      })
+      const destinations = Object.keys(options)
+
+      expect(destinations.length).toBeGreaterThan(0)
+      destinations.forEach((destination) => {
+        expect(determineLicenceType('iso-unit', destination)).not.toBe('')
+      })
+    })
+
+    it.each(['tb-restricted-farm', 'dedicated-sale', 'afu-or-market', 'other'])(
+      'should return empty string for iso-unit to %s',
+      (destination) => {
+        expect(determineLicenceType('iso-unit', destination)).toBe('')
+      }
+    )
+  })
+
+  describe('existing rules are unchanged', () => {
+    it.each([
+      ['market', 'tb-restricted-farm', 'TB15'],
+      ['unrestricted-farm', 'tb-restricted-farm', 'TB15'],
+      ['market', 'other', 'TB15'],
+      ['tb-restricted-farm', 'tb-restricted-farm', 'TB16'],
+      ['other', 'tb-restricted-farm', 'TB16'],
+      ['tb-restricted-farm', 'other', 'TB16'],
+      ['tb-restricted-farm', 'dedicated-sale', 'TB16e'],
+      ['tb-restricted-farm', 'afu', 'TB16e'],
+      ['tb-restricted-farm', 'afu-or-market', 'TB16e'],
+      ['other', 'afu', 'TB16e'],
+      ['afu', 'slaughter', 'TB16e'],
+      ['afu', 'dedicated-sale', 'TB16e'],
+      ['afu', 'afu', 'TB16e'],
+      ['afu', 'afu-or-market', 'TB16e'],
+      ['tb-restricted-farm', 'slaughter', 'TB24c'],
+      ['other', 'slaughter', 'TB24c'],
+      ['market', 'market', ''],
+      ['unrestricted-farm', 'afu', ''],
+      ['afu', 'tb-restricted-farm', ''],
+      ['afu', 'iso-unit', '']
+    ])('%s to %s should return %p', (origin, destination, expected) => {
+      expect(determineLicenceType(origin, destination)).toBe(expected)
+    })
+  })
+})
+
 describe('tbKeyFacts', () => {
   describe('licence type determination', () => {
     const testCases = [
@@ -70,6 +131,8 @@ describe('tbKeyFacts', () => {
         expected: 'TB24c'
       },
       { origin: 'other', destination: 'slaughter', expected: 'TB24c' },
+      { origin: 'iso-unit', destination: 'slaughter', expected: 'TB24' },
+      { origin: 'iso-unit', destination: 'afu', expected: 'TB16' },
       { origin: 'market', destination: 'market', expected: '' }
     ]
 
@@ -354,6 +417,73 @@ describe('tbKeyFacts', () => {
       expect(result.destinationKeeperName).toBeDefined()
       expect(result.originAddress).toBeDefined()
       expect(result.destinationAddress).toBeDefined()
+    })
+
+    describe('off farm from an isolation unit', () => {
+      const origin = {
+        onOffFarm: 'off',
+        originType: 'iso-unit',
+        cphNumber: '11/111/1111'
+      }
+      const licence = { fullName: { firstName: 'John', lastName: 'Doe' } }
+
+      it('should build TB24 key facts for movement to slaughter', () => {
+        const destinationFarmAddress = {
+          addressLine1: '1 Abattoir Lane',
+          addressTown: 'Town',
+          addressPostcode: 'AB1 2CD'
+        }
+        const state = createState({
+          origin,
+          destination: {
+            destinationType: 'slaughter',
+            destinationFarmAddress,
+            howManyAnimals: '3'
+          },
+          licence
+        })
+
+        expect(generateKeyFacts(state)).toEqual({
+          licenceType: { type: 'text', value: 'TB24' },
+          requester: { type: 'text', value: 'origin' },
+          movementDirection: { type: 'text', value: 'off' },
+          additionalInformation: { type: 'text', value: '' },
+          numberOfCattle: { type: 'number', value: 3 },
+          originCph: { type: 'text', value: '11/111/1111' },
+          destinationAddress: {
+            type: 'address',
+            value: destinationFarmAddress
+          },
+          originKeeperName: { type: 'name', value: licence.fullName },
+          requesterCph: { type: 'text', value: '11/111/1111' },
+          language: { type: 'text', value: 'en' }
+        })
+      })
+
+      it('should build TB16 key facts for movement to an AFU', () => {
+        const state = createState({
+          origin,
+          destination: {
+            destinationType: 'afu',
+            destinationFarmCph: '22/222/2222',
+            howManyAnimals: '4'
+          },
+          licence
+        })
+
+        expect(generateKeyFacts(state)).toEqual({
+          licenceType: { type: 'text', value: 'TB16' },
+          requester: { type: 'text', value: 'origin' },
+          movementDirection: { type: 'text', value: 'off' },
+          additionalInformation: { type: 'text', value: '' },
+          numberOfCattle: { type: 'number', value: 4 },
+          originCph: { type: 'text', value: '11/111/1111' },
+          destinationCph: { type: 'text', value: '22/222/2222' },
+          originKeeperName: { type: 'name', value: licence.fullName },
+          requesterCph: { type: 'text', value: '11/111/1111' },
+          language: { type: 'text', value: 'en' }
+        })
+      })
     })
 
     it('should handle minimal state with defaults', () => {

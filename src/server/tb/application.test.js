@@ -105,6 +105,35 @@ describe('TbApplicationModel', () => {
       expect(keyFacts.licenceType.value).toBe('TB24c')
     })
 
+    it.each([
+      ['slaughter', 'TB24'],
+      ['afu', 'TB16']
+    ])(
+      'should set licence type for off-farm movement from an isolation unit to %s',
+      async (destinationType, expected) => {
+        /** @type {RawApplicationState} */
+        const isoUnitState = {
+          ...validApplicationState,
+          origin: {
+            ...validApplicationState.origin,
+            onOffFarm: 'off',
+            originType: 'iso-unit',
+            cphNumber: '11/111/1111'
+          },
+          destination: {
+            ...validApplicationState.destination,
+            destinationType
+          }
+        }
+
+        const model = await createApplication(isoUnitState)
+        const keyFacts = model.generateKeyFacts()
+
+        expect(keyFacts.requester.value).toBe('origin')
+        expect(keyFacts.licenceType.value).toBe(expected)
+      }
+    )
+
     it('should handle missing optional fields gracefully', async () => {
       /** @type {RawApplicationState} */
       const minimalState = {
