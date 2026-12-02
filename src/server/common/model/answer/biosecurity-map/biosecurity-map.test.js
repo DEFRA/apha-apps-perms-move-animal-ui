@@ -88,7 +88,7 @@ describe('BiosecurityAnswer', () => {
   it('should return the correct displayText when skipped', () => {
     const answer = new BiosecurityMapAnswer(mockDataSkipped)
     expect(answer.displayText).toBe(skippedMessage)
-    expect(answer.getDisplayText(() => 'Translated')).toBe(skippedMessage)
+    expect(answer.getDisplayText(() => 'Translated')).toBe('Translated')
   })
 
   it('should convert to state correctly', () => {

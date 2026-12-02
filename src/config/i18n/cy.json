@@ -1072,6 +1072,7 @@
       "uploadPlan": {
         "question": "Llwythwch fap bioddiogelwch i fyny",
         "mapUploaded": "Map wedi'i lwytho i fyny",
+        "skipped": "Colli map bioddiogelwch",
         "intro": "Mae angen i chi lwytho map o'r fferm neu'r safle i fyny.",
         "preference": "Mae'n well gennym fap clir a manwl, megis map Google gydag anodiadau neu fap wedi'i baratoi ymlaen llaw gan asiant neu syrfëwr.",
         "itNeedsToInclude": "Mae angen iddo gynnwys:",

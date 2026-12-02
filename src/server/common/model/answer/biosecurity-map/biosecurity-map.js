@@ -77,7 +77,10 @@ export class BiosecurityMapAnswer extends AnswerModel {
   /** @param {AnswerViewModelOptions['translate']} [translate] */
   getDisplayText(translate) {
     if (this.isSkipped()) {
-      return skippedMessage
+      return (
+        translate?.('tb.biosecurityMap.uploadPlan.skipped', skippedMessage) ??
+        skippedMessage
+      )
     }
     return (
       translate?.('tb.biosecurityMap.uploadPlan.mapUploaded', 'Map uploaded') ??

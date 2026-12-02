@@ -156,7 +156,7 @@ export class SectionModelV1 extends SectionModel {
           value: answer.getHtml(createRequestTranslator(req), getLocale(req)),
           changeText: translate(req, 'common.change', 'Change'),
           url: `${page.urlPath}?returnUrl=${redirectUri}`,
-          visuallyHiddenKey: page.question,
+          visuallyHiddenKey: translatedQuestion,
           attributes: {
             'data-testid': `${page.questionKey}-change-link`
           }

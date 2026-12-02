@@ -1072,6 +1072,7 @@
       "uploadPlan": {
         "question": "Upload a biosecurity map",
         "mapUploaded": "Map uploaded",
+        "skipped": "Missing biosecurity map. Applicant needs to email it to csc.tblicensing@apha.gov.uk",
         "intro": "You need to upload a map of the farm or premises.",
         "preference": "We prefer a clear and detailed map, such as a Google map with annotations or a pre-prepared map from an agent or surveyor.",
         "itNeedsToInclude": "It needs to include:",
