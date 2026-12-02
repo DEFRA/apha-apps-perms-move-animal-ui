@@ -223,6 +223,7 @@ describe('#SubmitPageController', () => {
   it('should log "User submitted application on behalf of themselves" when confirm option is selected', async () => {
     const dummyReferenceNumber = '12-1234-1234'
     spyOnConfig('featureFlags', {
+      ...config.get('featureFlags'),
       prototypeMode: false
     })
 
@@ -289,6 +290,15 @@ describe('#SubmitPageController', () => {
     describes: 'content',
     it: 'should render expected response and content',
     pageUrl: checkAnswersUri,
+    state: {
+      application: validApplicationState
+    }
+  })
+
+  describePageSnapshot({
+    describes: 'content.welsh',
+    it: 'should render expected response and content',
+    pageUrl: `${checkAnswersUri}?lang=cy`,
     state: {
       application: validApplicationState
     }

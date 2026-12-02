@@ -172,7 +172,7 @@ export class CheckboxAnswer extends AnswerModel {
       items: Object.entries(options).map(([value, option]) => {
         if (value === 'divider') {
           return {
-            divider: option.label
+            divider: translate(option.labelI18nKey, option.label)
           }
         }
 
