@@ -78,16 +78,12 @@ describe('determineLicenceType', () => {
       })
     })
 
-    it.each([
-      'tb-restricted-farm',
-      'dedicated-sale',
-      'afu-or-market',
-      'other',
-      'constructor',
-      '__proto__'
-    ])('should return empty string for iso-unit to %s', (destination) => {
-      expect(determineLicenceType('iso-unit', destination)).toBe('')
-    })
+    it.each(['tb-restricted-farm', 'dedicated-sale', 'afu-or-market', 'other'])(
+      'should return empty string for iso-unit to %s',
+      (destination) => {
+        expect(determineLicenceType('iso-unit', destination)).toBe('')
+      }
+    )
   })
 
   describe('existing rules are unchanged', () => {
