@@ -4,7 +4,6 @@ import {
 } from '~/src/server/common/model/answer/cph-number/cph-number.js'
 
 /** @import {TextConfig} from '~/src/server/common/model/answer/text/text.js' */
-/** @import {AnswerValidationResult} from '~/src/server/common/model/answer/validation.js' */
 
 const invalidTlaOrTcphNumberError =
   'Enter the TLA or tCPH number in the correct format, for example, 12/345/6789'
@@ -24,9 +23,11 @@ export class TlaOrTcphNumberAnswer extends CphNumberAnswer {
 
   /**
    * TLA and tCPH numbers are not matched against SAM
-   * @returns {Promise<AnswerValidationResult>}
+   * @param {Parameters<CphNumberAnswer['validateExternally']>[0]} [_logger]
+   * @param {Parameters<CphNumberAnswer['validateExternally']>[1]} [_translate]
    */
-  validateExternally() {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  validateExternally(_logger, _translate) {
     return Promise.resolve({ isValid: true, errors: {} })
   }
 }

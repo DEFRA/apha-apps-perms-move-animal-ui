@@ -264,7 +264,9 @@ describe('DateAnswer.validate (invalid day, month or year)', () => {
     const { isValid, errors, subfields } = answer.validate()
     expect(isValid).toBe(false)
     expect(errors).toStrictEqual({
-      'date-month': { text: dateConfig.validation.invalidMonth.message }
+      'date-month': {
+        text: dateConfig.validation.invalidMonth.message
+      }
     })
     expect(subfields).toEqual(['month'])
   })
@@ -593,7 +595,8 @@ describe('DateAnswer.viewModel', () => {
         text: hint
       },
       errorMessage: {
-        text: dateConfig.validation.missingDate.message
+        text: dateConfig.validation.missingDate.message,
+        visuallyHiddenText: 'Error'
       },
       items: [
         {
@@ -640,7 +643,8 @@ describe('DateAnswer.viewModel', () => {
         text: hint
       },
       errorMessage: {
-        text: dateConfig.validation.missingMonth.message
+        text: dateConfig.validation.missingMonth.message,
+        visuallyHiddenText: 'Error'
       },
       items: [
         {
