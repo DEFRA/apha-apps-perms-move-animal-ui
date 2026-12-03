@@ -5,6 +5,8 @@ import { calculateNextPage } from '../../../common/helpers/next-page.js'
 
 export class IdentificationWarningPage extends Page {
   pageTitle = 'Your application might be unsuccessful'
+  headingI18nKey = 'tb.identification.warning.title'
+  titleI18nKey = 'tb.identification.warning.title'
   sectionKey = 'identification'
   pageKey = 'warning'
   urlPath = `/${this.sectionKey}/warning`
