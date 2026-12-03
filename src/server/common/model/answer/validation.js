@@ -51,13 +51,11 @@ export const validateAnswerAgainstSchema = (schema, value, translate) => {
     return { isValid: true, errors: {} }
   } else {
     const errors = error.details?.map((x) => {
-      const errorTitle = translate?.('common.errors.title', 'Error') ?? 'Error'
-
       return [
         x.context?.label ?? '',
         {
           text: x.message,
-          visuallyHiddenText: errorTitle === '' ? 'Error' : errorTitle
+          visuallyHiddenText: buildVisuallyHiddenText(translate)
         }
       ]
     })
@@ -67,4 +65,13 @@ export const validateAnswerAgainstSchema = (schema, value, translate) => {
       errors: Object.fromEntries(errors ?? [])
     }
   }
+}
+
+/**
+ * @param {AnswerViewModelOptions['translate']} [translate]
+ * @returns {string}
+ */
+export const buildVisuallyHiddenText = (translate) => {
+  const title = translate?.('common.errors.title', 'Error') ?? 'Error'
+  return title === '' ? 'Error' : title
 }

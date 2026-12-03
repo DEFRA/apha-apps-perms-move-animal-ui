@@ -1,5 +1,6 @@
 import Joi from 'joi'
 import {
+  buildVisuallyHiddenText,
   resolveValidationMessage,
   validateAnswerAgainstSchema
 } from './validation.js'
@@ -80,4 +81,23 @@ describe('validateAnswerAgainstSchema', () => {
       expect(translate).toHaveBeenCalledWith('common.errors.title', 'Error')
     }
   )
+})
+
+describe('buildVisuallyHiddenText', () => {
+  it('should translate the error title', () => {
+    const translate = jest.fn().mockReturnValue('Gwall')
+
+    expect(buildVisuallyHiddenText(translate)).toBe('Gwall')
+    expect(translate).toHaveBeenCalledWith('common.errors.title', 'Error')
+  })
+
+  it('should fall back to Error when there is no translator', () => {
+    expect(buildVisuallyHiddenText()).toBe('Error')
+  })
+
+  it('should fall back to Error when the translated title is empty', () => {
+    const translate = jest.fn().mockReturnValue('')
+
+    expect(buildVisuallyHiddenText(translate)).toBe('Error')
+  })
 })
