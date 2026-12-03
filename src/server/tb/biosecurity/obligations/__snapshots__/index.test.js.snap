@@ -9,12 +9,10 @@ exports[`ObligationsPage ObligationsPage.content should render expected response
         You must answer the questions in this section as accurately as you can.
       </p>
       <p>
-        It is important you take the time to consider your biosecurity measures
-        and the steps you are taking to prevent the spread of TB.
+        It is important you take the time to consider your biosecurity measures and the steps you are taking to prevent the spread of TB.
       </p>
       <p>
-        A vet will review your answers and decide on the outcome of your
-        application.
+        A vet will review your answers and decide on the outcome of your application.
       </p>
       <details class="govuk-details" data-module="govuk-details">
         <summary class="govuk-details__summary">
@@ -26,7 +24,8 @@ exports[`ObligationsPage ObligationsPage.content should render expected response
           <p>
             Read the GOV.UK guidance on
             <a target="_blank" href="https://www.gov.uk/guidance/protect-cattle-against-tb-infection-in-high-and-low-incidence-areas">
-              how to protect cattle against TB infection</a>
+              how to protect cattle against TB infection
+            </a>
             (opens in new tab).
           </p>
         </div>
@@ -41,6 +40,53 @@ exports[`ObligationsPage ObligationsPage.content should render expected response
 <input type="hidden" name="biosecurityObligationsAcknowledged" value="yes">
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
   Continue
+</button>
+        </div>
+      </div>
+    </form>
+        "
+`;
+
+exports[`ObligationsPage ObligationsPage.content.welsh should render expected response and content 1`] = `
+"
+  <h1 class="govuk-heading-l">Bioddiogelwch ar eich fferm neu safle</h1>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <p>
+        Rhaid i chi ateb y cwestiynau yn yr adran hon mor gywir ag y gallwch.
+      </p>
+      <p>
+        Mae'n bwysig eich bod yn treulio amser yn ystyried eich mesurau bioddiogelwch a'r camau rydych yn eu cymryd i atal lledaeniad TB.
+      </p>
+      <p>
+        Bydd milfeddyg yn adolygu eich atebion ac yn penderfynu ar ganlyniad eich cais.
+      </p>
+      <details class="govuk-details" data-module="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">
+            Canllawiau ar fioddiogelwch
+          </span>
+        </summary>
+        <div class="govuk-details__text">
+          <p>
+            Darllenwch y canllawiau GOV.UK ar
+            <a target="_blank" href="https://www.gov.uk/guidance/protect-cattle-against-tb-infection-in-high-and-low-incidence-areas">
+              sut i warchod gwartheg rhag haint TB
+            </a>
+            (yn agor mewn tab newydd).
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+    <form method="POST" novalidate="">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <input type="hidden" name="crumb" value="csrf-value">
+          <input type="hidden" name="nextPage" value="">
+<input type="hidden" name="biosecurityObligationsAcknowledged" value="yes">
+            <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
+  Parhau
 </button>
         </div>
       </div>

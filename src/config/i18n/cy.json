@@ -8,6 +8,7 @@
     "startNow": "Dechrau nawr",
     "continue": "Parhau",
     "change": "Newid",
+    "newTab": "(yn agor mewn tab newydd)",
     "taskList": {
       "progress": {
         "incomplete": "Mae gennych {{remaining}} allan o {{total}} adran ar ôl i'w cwblhau.",
@@ -977,6 +978,7 @@
         "importance": "Mae'n bwysig eich bod yn treulio amser yn ystyried eich mesurau bioddiogelwch a'r camau rydych yn eu cymryd i atal lledaeniad TB.",
         "vetReview": "Bydd milfeddyg yn adolygu eich atebion ac yn penderfynu ar ganlyniad eich cais.",
         "guidance": "Canllawiau ar fioddiogelwch",
+        "guidancePreLink": "Darllenwch y canllawiau GOV.UK ar",
         "guidanceLink": "sut i warchod gwartheg rhag haint TB"
       },
       "dilutionRate": {

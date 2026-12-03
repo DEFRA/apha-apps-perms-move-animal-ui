@@ -6,12 +6,10 @@
       <div class="govuk-body" data-testid="app-page-body">
         <h1 class="govuk-heading-l">{{ pageTitle }}</h1>
         <p class="govuk-body">
-          There’s a possibility the calf will be 42 days old or older while we
-          review your application.
+          {{ translate('tb.identification.warning.possibleAgeWarning', 'There’s a possibility the calf will be 42 days old or older while we review your application.') }}
         </p>
         <p class="govuk-body">
-          Calves 42 days old or older must be tested for TB for a licence to be
-          granted.
+          {{ translate('tb.identification.warning.testingRequirement', 'Calves 42 days old or older must be tested for TB for a licence to be granted.') }}
         </p>
         <form action="{{ continueUrl }}" method="get" novalidate="">
           <button
@@ -20,7 +18,7 @@
             data-module="govuk-button"
             id="continue-button"
           >
-            Continue
+            {{ translate('common.continue', 'Continue') }}
           </button>
         </form>
       </div>

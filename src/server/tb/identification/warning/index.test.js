@@ -1,5 +1,8 @@
+import { describePageSnapshot } from '~/src/server/common/test-helpers/snapshot-page.js'
 import { earTagsCalvesPage } from '../ear-tags-calves/index.js'
 import { IdentificationWarningPage } from './index.js'
+
+const pageUrl = '/identification/warning'
 
 describe('IdentificationWarningPage', () => {
   let page
@@ -17,7 +20,7 @@ describe('IdentificationWarningPage', () => {
   })
 
   it('should have the correct URL path', () => {
-    expect(page.urlPath).toBe('/identification/warning')
+    expect(page.urlPath).toBe(pageUrl)
   })
 
   it('should override redirects', () => {
@@ -34,5 +37,17 @@ describe('IdentificationWarningPage', () => {
 
   it('should be able ot calculate the next page URL as a string for the template', async () => {
     expect((await page.viewProps()).continueUrl).toBe(earTagsCalvesPage.urlPath)
+  })
+
+  describePageSnapshot({
+    describes: 'content',
+    it: 'should render expected response and content',
+    pageUrl
+  })
+
+  describePageSnapshot({
+    describes: 'content.welsh',
+    it: 'should render expected response and content',
+    pageUrl: `${pageUrl}?lang=cy`
   })
 })

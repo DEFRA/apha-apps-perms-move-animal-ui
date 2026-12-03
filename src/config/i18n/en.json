@@ -8,6 +8,7 @@
     "startNow": "Start now",
     "continue": "Continue",
     "change": "Change",
+    "newTab": "(opens in new tab)",
     "taskList": {
       "progress": {
         "incomplete": "You have {{remaining}} out of {{total}} sections left to complete.",
@@ -977,6 +978,7 @@
         "importance": "It is important you take the time to consider your biosecurity measures and the steps you are taking to prevent the spread of TB.",
         "vetReview": "A vet will review your answers and decide on the outcome of your application.",
         "guidance": "Guidance on biosecurity",
+        "guidancePreLink": "Read the GOV.UK guidance on",
         "guidanceLink": "how to protect cattle against TB infection"
       },
       "dilutionRate": {
