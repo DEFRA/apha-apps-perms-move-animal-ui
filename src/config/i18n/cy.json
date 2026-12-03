@@ -42,6 +42,8 @@
     },
     "confirmation": {
       "title": "Eich cais am drwydded symud clefyd anifeiliaid",
+      "heading": "Cais wedi'i gyflwyno",
+      "yourReference": "Eich cyfeirnod",
       "email": "Rydym wedi anfon e-bost cadarnhau atoch. Bydd yn cynnwys eich rhif cyfeirnod cais.",
       "emailFollowUp": "Os caiff ei gymeradwyo, bydd eich trwydded hefyd yn cael ei hanfon drwy e-bost. Gallwch gysylltu â llinell gymorth Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA) ar 03000 200 301 os oes gennych unrhyw broblemau wrth ei derbyn.",
       "whatHappensNext": "Beth sy'n digwydd nesaf",

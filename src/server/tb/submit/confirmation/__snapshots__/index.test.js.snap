@@ -15,19 +15,16 @@ exports[`TbConfirmationPage TbConfirmationPage should have the expected content 
 </div>
 
         <p class="govuk-body">
-          We have sent you a confirmation email. It will include your
-          application reference number.
+          We have sent you a confirmation email. It will include your application reference number.
         </p>
         <p class="govuk-body">
-          If approved, your licence will also be sent by email. You can contact
-          the Animal and Plant Health Agency (APHA) helpline on 03000 200 301 if
-          you have any issues receiving it.
+          If approved, your licence will also be sent by email. You can contact the Animal and Plant Health Agency (APHA) helpline on 03000 200 301 if you have any issues receiving it.
         </p>
-          <h2 class="govuk-heading-m">What happens next</h2>
+          <h2 class="govuk-heading-m">
+            What happens next
+          </h2>
             <p class="govuk-body" data-testid="sla-text">
-              It can take up to 5 working days to process your application. It
-              may take longer if veterinary checks are required, or we need
-              further information.
+              It can take up to 5 working days to process your application. It may take longer if veterinary checks are required, or we need further information.
             </p>
           <p class="govuk-body">
             We will contact you if we need any further information.
@@ -35,6 +32,45 @@ exports[`TbConfirmationPage TbConfirmationPage should have the expected content 
         <p>
           <a href="https://defragroup.eu.qualtrics.com/jfe/form/SV_7ZDFNwIA2wLF9lk" target="_blank">What did you think of this service?</a>
           (takes 30 seconds)
+        </p>
+      </div>
+    </div>
+  </div>
+        "
+`;
+
+exports[`TbConfirmationPage TbConfirmationPage should have the expected content 2`] = `
+"
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-body" data-testid="app-page-body">
+        <div class="govuk-panel govuk-panel--confirmation">
+  <h1 class="govuk-panel__title">
+    Cais wedi'i gyflwyno
+  </h1>
+  <div class="govuk-panel__body">
+    Eich cyfeirnod<br><b>TB-EXAM-PLE!</b>
+  </div>
+</div>
+
+        <p class="govuk-body">
+          Rydym wedi anfon e-bost cadarnhau atoch. Bydd yn cynnwys eich rhif cyfeirnod cais.
+        </p>
+        <p class="govuk-body">
+          Os caiff ei gymeradwyo, bydd eich trwydded hefyd yn cael ei hanfon drwy e-bost. Gallwch gysylltu â llinell gymorth Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA) ar 03000 200 301 os oes gennych unrhyw broblemau wrth ei derbyn.
+        </p>
+          <h2 class="govuk-heading-m">
+            Beth sy'n digwydd nesaf
+          </h2>
+            <p class="govuk-body" data-testid="sla-text">
+              Gall gymryd hyd at 5 diwrnod gwaith i brosesu eich cais. Gall gymryd mwy o amser os oes angen gwiriadau milfeddygol, neu os oes angen gwybodaeth bellach arnom.
+            </p>
+          <p class="govuk-body">
+            Byddwn yn cysylltu â chi os oes angen gwybodaeth bellach arnom.
+          </p>
+        <p>
+          <a href="https://defragroup.eu.qualtrics.com/jfe/form/SV_7ZDFNwIA2wLF9lk" target="_blank">Beth oeddech chi'n feddwl am y gwasanaeth hwn?</a>
+          (yn cymryd 30 eiliad)
         </p>
       </div>
     </div>

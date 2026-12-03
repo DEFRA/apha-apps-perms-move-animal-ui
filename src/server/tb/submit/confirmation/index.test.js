@@ -22,17 +22,26 @@ describe('TbConfirmationPage', () => {
     expect(page.heading).toBe(pageTitle)
   })
 
+  const state = {
+    raw: {
+      'tb-confirmation-details': {
+        reference: 'TB-EXAM-PLE!',
+        'state-key': 'application'
+      }
+    }
+  }
+
   describePageSnapshot({
     describes: 'TbConfirmationPage',
     it: 'should have the expected content',
     pageUrl: page.urlPath,
-    state: {
-      raw: {
-        'tb-confirmation-details': {
-          reference: 'TB-EXAM-PLE!',
-          'state-key': 'application'
-        }
-      }
-    }
+    state
+  })
+
+  describePageSnapshot({
+    describes: 'TbConfirmationPage',
+    it: 'should have the expected content',
+    pageUrl: `${page.urlPath}?lang=cy`,
+    state
   })
 })
