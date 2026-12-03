@@ -3,7 +3,7 @@
 
 /**
  * export @typedef {{message: string, i18nKey?: string}} ValidationMessage
- * @typedef {{text: string}} ValidationError
+ * @typedef {{text: string, visuallyHiddenText?: string}} ValidationError
  * @typedef {{[key:string]: ValidationError}} AnswerErrors
  * export @typedef {{
  *   isValid: boolean,
