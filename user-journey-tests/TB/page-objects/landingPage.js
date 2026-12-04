@@ -37,7 +37,9 @@ class LandingPage extends Page {
       this.introText,
       'Defnyddiwch y gwasanaeth hwn i wneud cais am drwydded symud TB.'
     )
-    await this.verifyFeedbackLink('rhowch eich adborth (yn agor mewn tab newydd)')
+    await this.verifyFeedbackLink(
+      'rhowch eich adborth (yn agor mewn tab newydd)'
+    )
     await page.validateElementVisibleAndText(
       this.getFeedbackBannerText(),
       'Mae hwn yn wasanaeth newydd. Helpwch ni i’w wella a rhowch eich adborth (yn agor mewn tab newydd).'
