@@ -30,14 +30,14 @@ exports[`#AfuToAfuExitPage AfuToAfuExitPage.content.welsh should render expected
       <h1 class="govuk-heading-l">Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad</h1>
       <div class="govuk-body" data-testid="app-page-body">
         <p>
-          Mae'r gwasanaeth hwn yn caniatáu symudiadau oddi ar uned bwrcasu gymeradwy (AFU) yn unig i:
+          Mae’r gwasanaeth hwn yn caniatáu symud anifeiliaid oddi ar uned besgi gymeradwy (AFU) i wneud y canlynol yn unig:
         </p>
         <ul class="govuk-list govuk-list--bullet">
           <li>
-            lladd-dy
+            lladd
           </li>
           <li>
-            unedau bwrcasu cymeradwy (AFU)
+            uned besgi gymeradwy (AFU)
           </li>
         </ul>
       </div>

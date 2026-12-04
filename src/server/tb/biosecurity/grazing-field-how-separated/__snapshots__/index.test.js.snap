@@ -65,26 +65,26 @@ exports[`GrazingFieldHowSeparatedPage grazingFieldHowSeparatedPage.content.welsh
   <fieldset class="govuk-fieldset" aria-describedby="grazingFieldHowSeparated-hint">
   <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
     <h1 class="govuk-fieldset__heading">
-      Pa fesurau sy'n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?
+      Pa fesurau sy’n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?
     </h1>
   </legend>
   <div id="grazingFieldHowSeparated-hint" class="govuk-hint">
-    Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.
+    Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.
   </div>
   <div class="govuk-checkboxes" data-module="govuk-checkboxes">
     <div class="govuk-checkboxes__item">
       <input class="govuk-checkboxes__input" id="grazingFieldHowSeparated" name="grazingFieldHowSeparated" type="checkbox" value="separated-by-roads" data-testid="separated-by-roads-checkbox">
       <label class="govuk-label govuk-checkboxes__label" for="grazingFieldHowSeparated">
-        Mae ffyrdd yn creu ffin rhwng yr anifeiliaid
+        Ffyrdd yn creu ffin rhwng yr anifeiliaid
       </label>
     </div>
     <div class="govuk-checkboxes__item">
       <input class="govuk-checkboxes__input" id="grazingFieldHowSeparated-2" name="grazingFieldHowSeparated" type="checkbox" value="separated-by-three-meters" aria-describedby="grazingFieldHowSeparated-2-item-hint" data-testid="separated-by-three-meters-checkbox">
       <label class="govuk-label govuk-checkboxes__label" for="grazingFieldHowSeparated-2">
-        Bydd o leiaf 3 metr yn gwahanu'r anifeiliaid
+        Bydd o leiaf 3 metr yn gwahanu’r anifeiliaid
       </label>
       <div id="grazingFieldHowSeparated-2-item-hint" class="govuk-hint govuk-checkboxes__hint">
-        Fel trwy wrychoedd, ffensio dwbl neu waliau
+        Er enghraifft, drwy wrychoedd, dyblu ffensys neu waliau
       </div>
     </div>
     <div class="govuk-checkboxes__item">
@@ -98,7 +98,7 @@ exports[`GrazingFieldHowSeparatedPage grazingFieldHowSeparatedPage.content.welsh
 </div>
 
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>

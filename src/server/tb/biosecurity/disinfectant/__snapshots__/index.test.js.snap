@@ -64,7 +64,7 @@ exports[`DisinfectantPage content.welsh should render expected response and cont
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <p>
-        Rhaid i chi ddefnyddio diheintydd sydd wedi'i gymeradwyo gan Defra ar gyfer TB.
+        Rhaid i chi ddefnyddio diheintydd a gymeradwywyd gan Defra ar gyfer TB.
       </p>
       <details class="govuk-details">
   <summary class="govuk-details__summary">
@@ -87,7 +87,7 @@ exports[`DisinfectantPage content.welsh should render expected response and cont
 <fieldset class="govuk-fieldset">
   <div class="autocomplete-wrapper"><div class="govuk-form-group">
   <label class="govuk-label govuk-label--m" for="disinfectant">
-    Pa ddiheintydd rydych chi'n ei ddefnyddio?
+    Pa ddiheintydd ydych chi’n ei ddefnyddio?
   </label>
   <select class="govuk-select autocomplete" id="disinfectant" name="disinfectant">
     <option value=""></option>
@@ -100,7 +100,7 @@ exports[`DisinfectantPage content.welsh should render expected response and cont
 
 </fieldset>
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>

@@ -22,7 +22,7 @@ exports[`#AfuToAfuExitPage AfuToAfuExitPage.content.welsh should render expected
       <h1 class="govuk-heading-l">Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad</h1>
       <div class="govuk-body" data-testid="app-page-body">
         <p>
-          Nid yw'r gwasanaeth hwn yn caniatáu symudiadau i'ch safle o uned bwrcasu gymeradwy (AFU) oni bai bod eich safle yn AFU.
+          Nid yw’r gwasanaeth hwn yn caniatáu i chi symud anifeiliaid i’ch safle o uned besgi gymeradwy (AFU) oni bai fod eich safle yn AFU.
         </p>
       </div>
     </div>

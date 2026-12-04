@@ -105,11 +105,11 @@ exports[`emailAddressPage.content.welsh should render expected response and cont
   <div class="govuk-form-group">
   <h1 class="govuk-label-wrapper">
     <label class="govuk-label govuk-label--l" for="emailAddress">
-      Pa gyfeiriad e-bost hoffech chi i'r drwydded gael ei hanfon ato?
+      I ba gyfeiriad e-bost hoffech chi i’r drwydded gael ei hanfon?
     </label>
   </h1>
   <div id="emailAddress-hint" class="govuk-hint">
-    Bydd e-bost cadarnhau hefyd yn cael ei anfon i'r cyfeiriad hwn
+    Bydd e-bost cadarnhau hefyd yn cael ei anfon i’r cyfeiriad e-bost hwn
   </div>
   <input class="govuk-input govuk-input--width-20" id="emailAddress" name="emailAddress" type="email" spellcheck="false" aria-describedby="emailAddress-hint" autocomplete="email-address">
 </div>
@@ -117,7 +117,7 @@ exports[`emailAddressPage.content.welsh should render expected response and cont
 
 </fieldset>
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>

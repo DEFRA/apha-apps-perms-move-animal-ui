@@ -29,19 +29,19 @@ exports[`DestinationGeneralLicenceController.welsh should render the expected co
 "
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Gwiriwch a oes gennych drwydded gyffredinol</h1>
+      <h1 class="govuk-heading-l">Cadarnhau a oes gennych chi drwydded gyffredinol</h1>
       <div class="govuk-body" data-testid="app-page-body">
         <p>
-          Dylai fod gennych drwydded gyffredinol yn y pecyn gwybodaeth a anfonwyd atoch gan yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA). Postiwyd y pecyn atoch pan roddwyd cyfyngiad TB ar eich buches.
+          Dylech gael trwydded gyffredinol yn y pecyn gwybodaeth a anfonwyd atoch gan yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA). Postiwyd y pecyn atoch pan roddwyd eich buches dan gyfyngiadau TB.
         </p>
         <p>
-          Mae'r drwydded hon yn caniatáu i chi symud anifeiliaid o fferm sydd â chyfyngiadau TB i'r lladd-dy.
+          Mae’r drwydded hon yn caniatáu i chi symud anifeiliaid o fferm dan gyfyngiadau TB i’w lladd.
         </p>
         <p>
-          Os nad oes gennych drwydded gyffredinol, gallwch barhau i wneud cais am un newydd.
+          Os nad oes gennych drwydded gyffredinol, gallwch fwrw ymlaen i wneud cais am un newydd.
         </p>
         <p>
-          <a href="/destination/any-additional-info">Parhau
+          <a href="/destination/any-additional-info">Bwrw ymlaen
           </a>
         </p>
       </div>

@@ -54,23 +54,23 @@ exports[`TbConfirmationPage TbConfirmationPage should have the expected content 
 </div>
 
         <p class="govuk-body">
-          Rydym wedi anfon e-bost cadarnhau atoch. Bydd yn cynnwys eich rhif cyfeirnod cais.
+          Rydym wedi anfon e-bost cadarnhau atoch. Bydd yn cynnwys cyfeirnod eich cais.
         </p>
         <p class="govuk-body">
-          Os caiff ei gymeradwyo, bydd eich trwydded hefyd yn cael ei hanfon drwy e-bost. Gallwch gysylltu â llinell gymorth Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA) ar 03000 200 301 os oes gennych unrhyw broblemau wrth ei derbyn.
+          Os caiff ei gymeradwyo, bydd eich trwydded hefyd yn cael ei hanfon drwy e-bost. Gallwch gysylltu â llinell gymorth yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA) ar 03000 200 301 os byddwch chi’n cael trafferthion ei derbyn.
         </p>
           <h2 class="govuk-heading-m">
-            Beth sy'n digwydd nesaf
+            Beth nesaf
           </h2>
             <p class="govuk-body" data-testid="sla-text">
-              Gall gymryd hyd at 5 diwrnod gwaith i brosesu eich cais. Gall gymryd mwy o amser os oes angen gwiriadau milfeddygol, neu os oes angen gwybodaeth bellach arnom.
+              Gall gymryd hyd at 5 diwrnod gwaith i brosesu eich cais. Gall gymryd mwy o amser os oes angen archwiliadau milfeddygol, neu os oes angen rhagor o wybodaeth arnom.
             </p>
           <p class="govuk-body">
-            Byddwn yn cysylltu â chi os oes angen gwybodaeth bellach arnom.
+            Byddwn yn cysylltu â chi os bydd angen rhagor o wybodaeth arnom.
           </p>
         <p>
-          <a href="https://defragroup.eu.qualtrics.com/jfe/form/SV_7ZDFNwIA2wLF9lk" target="_blank">Beth oeddech chi'n feddwl am y gwasanaeth hwn?</a>
-          (yn cymryd 30 eiliad)
+          <a href="https://defragroup.eu.qualtrics.com/jfe/form/SV_7ZDFNwIA2wLF9lk" target="_blank">Beth oedd eich barn am y gwasanaeth hwn?</a>
+          (mae’n cymryd 30 eiliad)
         </p>
       </div>
     </div>

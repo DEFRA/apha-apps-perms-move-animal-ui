@@ -1316,16 +1316,16 @@
         "question": "How many animals are you planning to move?",
         "validation": {
           "empty": "Enter how many animals you are planning to move",
-          "max": "Enter a number %{value} or below",
-          "min": "Enter a number %{value} or above"
+          "max": "Enter a number {{value}} or below",
+          "min": "Enter a number {{value}} or above"
         }
       },
       "slaughteredNumber": {
         "question": "How many animals will be slaughtered?",
         "validation": {
           "empty": "Enter how many animals will be slaughtered",
-          "max": "Enter a number %{value} or below",
-          "min": "Enter a number %{value} or above"
+          "max": "Enter a number {{value}} or below",
+          "min": "Enter a number {{value}} or above"
         }
       },
       "movementOnExit": {

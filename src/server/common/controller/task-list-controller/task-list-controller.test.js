@@ -242,7 +242,7 @@ describe('TaskListController', () => {
       document
         .querySelector('[data="test-id-task-to-complete-count"]')
         ?.textContent?.trim()
-    ).toBe("Mae gennych 2 allan o 2 adran ar ôl i'w cwblhau.")
+    ).toBe('Mae gennych 2 allan o 2 adran ar ôl i’w llenwi.')
     expect(document.querySelector('#main-content')?.innerHTML).toMatchSnapshot()
   })
 
