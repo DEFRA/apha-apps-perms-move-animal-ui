@@ -369,8 +369,8 @@
         "cannotApplyLinkText": "y ffurflen gais hon a’i hanfon at APHA (yn agor mewn tab newydd)"
       },
       "fiftyPercentWarning": {
-        "title": "Chewch chi ddim symud mwy na 50% o’r fuches",
-        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50% mewn iawndal.",
+        "title": "Chewch chi ddim symud mwy na 50%% o’r fuches",
+        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50%% mewn iawndal.",
         "doesNotApply": "Nid yw hyn yn berthnasol i’r canlynol:",
         "exceptions": {
           "exception-1": "os yw’r fuches gyrchfan wedi’i chofrestru â chynllun iechyd TB Buchol. Rhaid bod Achrediad o’r Safonau Ardystio Iechyd Gwartheg (CHECS) ar waith cyn i’r achosion ddechrau",

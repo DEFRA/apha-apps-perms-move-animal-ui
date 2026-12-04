@@ -50,3 +50,9 @@ describePageSnapshot({
   it: 'should render the expected content',
   pageUrl: page.urlPath
 })
+
+describePageSnapshot({
+  describes: 'FiftyPercentWarningPage.welsh',
+  it: 'should render the expected content',
+  pageUrl: `${page.urlPath}?lang=cy`
+})

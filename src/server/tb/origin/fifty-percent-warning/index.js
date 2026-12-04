@@ -13,6 +13,8 @@ export class FiftyPercentWarningPage extends Page {
 
   pageTitle = 'Reduction in TB compensation'
   pageHeading = this.pageTitle
+  titleI18nKey = 'tb.origin.fiftyPercentWarning.title'
+  headingI18nKey = 'tb.origin.fiftyPercentWarning.title'
 
   overrideRedirects = true
 
