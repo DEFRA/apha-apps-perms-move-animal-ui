@@ -42,6 +42,8 @@
     },
     "confirmation": {
       "title": "Your animal disease movement licence application",
+      "heading": "Application submitted",
+      "yourReference": "Your reference number",
       "email": "We have sent you a confirmation email. It will include your application reference number.",
       "emailFollowUp": "If approved, your licence will also be sent by email. You can contact the Animal and Plant Health Agency (APHA) helpline on 03000 200 301 if you have any issues receiving it.",
       "whatHappensNext": "What happens next",
@@ -1169,9 +1171,6 @@
         }
       },
       "checkAnswers": "Check your answers before you continue your application"
-    },
-    "submit": {
-      "confirmationTitle": "Your animal disease movement licence application"
     }
   },
   "fmd": {

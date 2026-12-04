@@ -15,6 +15,7 @@ export class TbConfirmationPage extends ConfirmationPage {
   urlPath = '/tb/submit/confirmation'
   pageTitle = title
   pageHeading = title
+  titleI18nKey = 'common.confirmation.title'
 }
 
 export const tbConfirmationPage = new TbConfirmationPage()
