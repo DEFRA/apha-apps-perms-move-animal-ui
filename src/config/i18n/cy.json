@@ -1,38 +1,38 @@
 {
   "common": {
-    "serviceName": "Symud anifeiliaid dan reolaethau clefydau",
+    "serviceName": "Symud anifeiliaid o dan reolaethau clefydau",
     "back": "Yn ôl",
-    "feedbackBannerHtml-1": "Mae hwn yn wasanaeth newydd. Helpwch ni i'w wella a",
-    "feedbackBannerHtml-2": "rhoi eich adborth (yn agor mewn tab newydd)",
-    "helpFooterText": "Os oes angen help arnoch gyda'r gwasanaeth gallwch ffonio 03000 200 301.",
+    "feedbackBannerHtml-1": "Mae hwn yn wasanaeth newydd. Helpwch ni i’w wella a",
+    "feedbackBannerHtml-2": "rhowch eich adborth (yn agor mewn tab newydd)",
+    "helpFooterText": "Os oes angen help arnoch gyda’r gwasanaeth, ffoniwch 03000 200 301.",
     "startNow": "Dechrau nawr",
-    "continue": "Parhau",
+    "continue": "Bwrw ymlaen",
     "change": "Newid",
     "newTab": "(yn agor mewn tab newydd)",
     "taskList": {
       "progress": {
-        "incomplete": "Mae gennych {{remaining}} allan o {{total}} adran ar ôl i'w cwblhau.",
-        "allSectionsComplete": "Rydych wedi cwblhau pob adran."
+        "incomplete": "Mae gennych {{remaining}} allan o {{total}} adran ar ôl i’w llenwi.",
+        "allSectionsComplete": "Rydych chi wedi cwblhau pob adran."
       },
       "status": {
         "cannotStartYet": "Methu dechrau eto",
-        "completed": "Wedi cwblhau",
+        "completed": "Cwblhawyd",
         "incomplete": "Anghyflawn"
       }
     },
     "taskListIncomplete": {
-      "heading": "Mae angen i chi gwblhau pob un o'r adrannau cyn i chi adolygu a chyflwyno",
-      "button": "Ewch i'ch cais"
+      "heading": "Mae angen i chi lenwi pob adran cyn adolygu a chyflwyno",
+      "button": "Ewch i’ch cais"
     },
     "checkAnswers": {
-      "sectionHeading": "Gwiriwch eich atebion cyn i chi barhau â'ch cais",
+      "sectionHeading": "Gwiriwch eich atebion cyn bwrw ymlaen â’ch cais",
       "beforeSubmitHeading": "Gwiriwch eich atebion cyn i chi anfon eich cais",
       "declaration": {
-        "question": "Cyn i chi gyflwyno eich cais, mae'n rhaid i chi ddewis un o'r blychau datganiad.",
+        "question": "Cyn i chi gyflwyno eich cais, rhaid i chi roi tic yn un o’r blychau datganiad.",
         "options": {
-          "confirm": "Mae manylion fy fferm neu safle yn gywir hyd eithaf fy ngwybodaeth",
+          "confirm": "Mae manylion fy fferm neu fy safle yn gywir hyd eithaf fy ngwybodaeth",
           "divider": "neu",
-          "other": "Rwy'n cyflwyno ar ran rhywun arall ac yn cadarnhau bod y manylion a roddir yn gywir hyd eithaf fy ngwybodaeth"
+          "other": "Rwy’n cyflwyno ar ran rhywun arall ac yn cadarnhau bod y manylion a roddwyd yn gywir hyd eithaf fy ngwybodaeth"
         },
         "validation": {
           "empty": "Mae angen i chi dicio un blwch datganiad"
@@ -44,21 +44,21 @@
       "title": "Eich cais am drwydded symud clefyd anifeiliaid",
       "heading": "Cais wedi'i gyflwyno",
       "yourReference": "Eich cyfeirnod",
-      "email": "Rydym wedi anfon e-bost cadarnhau atoch. Bydd yn cynnwys eich rhif cyfeirnod cais.",
-      "emailFollowUp": "Os caiff ei gymeradwyo, bydd eich trwydded hefyd yn cael ei hanfon drwy e-bost. Gallwch gysylltu â llinell gymorth Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA) ar 03000 200 301 os oes gennych unrhyw broblemau wrth ei derbyn.",
-      "whatHappensNext": "Beth sy'n digwydd nesaf",
-      "processingTime": "Gall gymryd hyd at 5 diwrnod gwaith i brosesu eich cais. Gall gymryd mwy o amser os oes angen gwiriadau milfeddygol, neu os oes angen gwybodaeth bellach arnom.",
-      "contact": "Byddwn yn cysylltu â chi os oes angen gwybodaeth bellach arnom.",
-      "feedback": "Beth oeddech chi'n feddwl am y gwasanaeth hwn?",
-      "feedbackTime": "(yn cymryd 30 eiliad)"
+      "email": "Rydym wedi anfon e-bost cadarnhau atoch. Bydd yn cynnwys cyfeirnod eich cais.",
+      "emailFollowUp": "Os caiff ei gymeradwyo, bydd eich trwydded hefyd yn cael ei hanfon drwy e-bost. Gallwch gysylltu â llinell gymorth yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA) ar 03000 200 301 os byddwch chi’n cael trafferthion ei derbyn.",
+      "whatHappensNext": "Beth nesaf",
+      "processingTime": "Gall gymryd hyd at 5 diwrnod gwaith i brosesu eich cais. Gall gymryd mwy o amser os oes angen archwiliadau milfeddygol, neu os oes angen rhagor o wybodaeth arnom.",
+      "contact": "Byddwn yn cysylltu â chi os bydd angen rhagor o wybodaeth arnom.",
+      "feedback": "Beth oedd eich barn am y gwasanaeth hwn?",
+      "feedbackTime": "(mae’n cymryd 30 eiliad)"
     },
     "banner": {
       "prototype": "Prototeip",
       "beta": "Beta",
-      "prototypeBanner": "Mae hwn yn brototeip gwasanaeth."
+      "prototypeBanner": "Prototeip gwasanaeth yw hwn."
     },
     "user": {
-      "manageAccount": "Rheoli cyfrif",
+      "manageAccount": "Rheoli’r cyfrif",
       "signOut": "Allgofnodi"
     },
     "footer": {
@@ -68,150 +68,150 @@
     },
     "errors": {
       "title": "Gwall",
-      "summaryTitle": "Mae problem wedi codi",
-      "pageNotFound": "Heb ddod o hyd i'r dudalen",
-      "forbidden": "Wedi'i wahardd",
-      "unauthorized": "Heb Awdurdod",
-      "badRequest": "Cais Gwael",
+      "summaryTitle": "Mae problem",
+      "pageNotFound": "Heb ddod o hyd i’r dudalen",
+      "forbidden": "Gwaharddedig",
+      "unauthorized": "Mynediad Heb ei Awdurdodi",
+      "badRequest": "Cais Drwg",
       "generic": "Aeth rhywbeth o'i le"
     },
     "cookies": {
       "title": "Cwcis",
-      "intro": "Mae cwcis yn ffeiliau bach sy'n cael eu cadw ar eich ffôn, tabled neu gyfrifiadur pan fyddwch yn ymweld â gwefan.",
-      "essential": "Rydym yn defnyddio'r cwcis hanfodol canlynol i gadw eich data'n ddiogel wrth i chi ddefnyddio'r gwasanaeth Symud anifeiliaid dan reolaethau clefydau.",
-      "permission": "Nid oes angen i ni ofyn am ganiatâd i ddefnyddio cwcis hanfodol.",
+      "intro": "Ffeiliau bach yw cwcis sydd wedi'u cadw ar eich ffôn, eich tabled neu'ch cyfrifiadur pan fyddwch chi'n ymweld â gwefan.",
+      "essential": "Rydym yn defnyddio’r cwcis hanfodol canlynol i gadw eich data’n ddiogel tra byddwch yn defnyddio’r gwasanaeth Symud anifeiliaid o dan reolaethau clefydau.",
+      "permission": "Does dim angen i ni ofyn am ganiatâd i ddefnyddio cwcis hanfodol.",
       "table": {
         "name": "Enw",
-        "purpose": "Diben",
+        "purpose": "Pwrpas",
         "expires": "Yn dod i ben"
       },
       "session": {
-        "purpose": "Yn cael ei ddefnyddio i gadw eich cynnydd yn ystod y broses ymgeisio",
-        "expires": "20 awr ers i chi ddefnyddio'r wefan ddiwethaf"
+        "purpose": "Maen nhw’n cael eu defnyddio i gadw hynt eich cais yn ystod y broses ymgeisio",
+        "expires": "20 awr ers i chi ddefnyddio’r wefan ddiwethaf"
       },
       "userSession": {
-        "purpose": "Yn cael ei ddefnyddio i storio prawf eich bod wedi mewngofnodi gan ddefnyddio Defra CustomerIdentity ac i storio data eich proffil",
-        "expires": "20 awr ers i chi ddefnyddio'r wefan ddiwethaf"
+        "purpose": "Maen nhw’n cael eu defnyddio i storio prawf eich bod wedi mewngofnodi gan ddefnyddio Hunaniaeth Cwsmer Defra ac i storio eich data proffil",
+        "expires": "20 awr ers i chi ddefnyddio’r wefan ddiwethaf"
       },
       "defraBellId": {
-        "purpose": "Yn cael ei ddefnyddio i storio eich manylion ac i'ch mewngofnodi gyda Defra CustomerIdentity",
-        "expires": "Nes i chi gau eich porwr"
+        "purpose": "Maen nhw’n cael eu defnyddio i storio eich manylion ac i’ch mewngofnodi gan ddefnyddio Hunaniaeth Cwsmer Defra",
+        "expires": "Hyd nes byddwch chi’n cau eich porwr"
       },
       "crumb": {
-        "purpose": "Yn cael ei ddefnyddio i atal ymosodwyr rhag newid eich cais",
-        "expires": "Nes i chi gau eich porwr"
+        "purpose": "Maen nhw’n cael eu defnyddio i atal ymosodwyr rhag newid eich cais",
+        "expires": "Hyd nes byddwch chi’n cau eich porwr"
       },
       "language": {
-        "purpose": "I ganfod eich dewis iaith",
-        "expires": "Un flwyddyn ers ei osod"
+        "purpose": "Fe'u defnyddir i ganfod eich dewis iaith",
+        "expires": "Blwyddyn ers iddi gael ei gosod ddiwethaf"
       }
     },
     "accessibility": {
       "title": "Datganiad hygyrchedd",
-      "intro": "Datganiad hygyrchedd ar gyfer Cael caniatâd i symud anifeiliaid dan reolaeth clefydau.",
-      "howToUseHeading": "Sut y dylech allu defnyddio'r wefan hon",
-      "howToUseIntro": "Rydym am i gynifer o bobl â phosibl allu defnyddio'r wefan hon.",
-      "shouldBeAbleTo": "Dylech allu:",
-      "changeColours": "Newid lliwiau, lefelau cyferbyniad a ffontiau gan ddefnyddio gosodiadau'r porwr neu'r ddyfais",
-      "zoom": "Chwyddo i mewn hyd at 200%% heb i'r testun ollwng oddi ar y sgrin",
-      "keyboard": "Llywio'r rhan fwyaf o'r wefan gan ddefnyddio bysellfwrdd neu feddalwedd adnabod llais",
-      "screenReader": "Gwrando ar y rhan fwyaf o'r wefan gan ddefnyddio darllenydd sgrin (gan gynnwys y fersiynau diweddaraf o JAWS, NVDA a VoiceOver)",
-      "simpleText": "Rydym hefyd yn gwneud testun y wefan mor syml â phosibl i'w ddeall",
-      "accessibilityHeading": "Pa mor hygyrch yw'r wefan hon",
-      "accessibilityBody": "Er bod y rhan fwyaf o'r wefan hon yn hollol hygyrch, rydym yn cynnal archwiliad hygyrchedd llawn a all ddatgelu materion hygyrchedd anhysbys. Os dewch ar draws unrhyw rai, cofiwch",
-      "feedbackLink": "rhoi eich adborth (yn agor mewn tab newydd)",
-      "feedbackSuffix": "i roi gwybod i ni sut y gallwn wella."
+      "intro": "Datganiad hygyrchedd ar gyfer Cael caniatâd i symud anifeiliaid dan reolaethau clefydau.",
+      "howToUseHeading": "Sut dylech chi allu defnyddio’r wefan hon",
+      "howToUseIntro": "Rydym ni am i gynifer o bobl â phosibl allu defnyddio'r wefan hon.",
+      "shouldBeAbleTo": "Dylech chi allu gwneud y canlynol:",
+      "changeColours": "Newid lliwiau, lefelau cyferbyniad a ffontiau gan ddefnyddio gosodiadau’r porwr neu’r ddyfais",
+      "zoom": "Chwyddo i mewn hyd at 200%% gyda’r testun i gyd yn dal i ffitio ar y sgrin",
+      "keyboard": "Symud o gwmpas y rhan fwyaf o'r wefan gan ddefnyddio bysellfwrdd neu feddalwedd adnabod llais",
+      "screenReader": "Gwrando ar y rhan fwyaf o'r wefan gan ddefnyddio darllenydd sgrin (gan gynnwys y fersiynau mwyaf diweddar o JAWS, NVDA a VoiceOver)",
+      "simpleText": "Rydym hefyd yn sicrhau bod testun y wefan mor syml â phosibl i’w ddeall.",
+      "accessibilityHeading": "Pa mor hygyrch yw’r wefan hon",
+      "accessibilityBody": "Er bod y rhan fwyaf o’r wefan hon yn gwbl hygyrch, rydym yn cynnal archwiliad hygyrchedd llawn a allai ddatgelu materion hygyrchedd anhysbys. Os bydd unrhyw faterion yn codi,",
+      "feedbackLink": "rhowch eich adborth (yn agor mewn tab newydd)",
+      "feedbackSuffix": "cofiwch ddweud sut gallwn ni wella."
     },
     "privacy": {
       "title": "Polisi Preifatrwydd",
-      "aphaAbbreviationTitle": "Asiantaeth Iechyd Anifeiliaid a Phlanhigion",
-      "gdprAbbreviationTitle": "Rheoliad Diogelu Data Cyffredinol",
-      "intro": "Mae'r hysbysiad preifatrwydd yn cwmpasu holl waith yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion.",
-      "moreInformation": "Mae gwybodaeth fanylach am sut rydym yn rheoli data personol ar gyfer pob un o'n swyddogaethau wedi'i chynnwys yn",
+      "aphaAbbreviationTitle": "Yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion",
+      "gdprAbbreviationTitle": "Y Rheoliad Cyffredinol ar Ddiogelu Data",
+      "intro": "Mae’r hysbysiad preifatrwydd yn cynnwys holl waith yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion.",
+      "moreInformation": "Mae gwybodaeth fanylach am sut rydym yn rheoli data personol ar gyfer pob un o’n swyddogaethau wedi’i chynnwys mewn",
       "individualPrivacyNotices": "hysbysiadau preifatrwydd unigol",
-      "dataCollectedByHeading": "Mae eich data yn cael ei gasglu gan",
-      "dataController": "Y rheolwr data yw'r Adran Amgylchedd, Bwyd a Materion Gwledig (Defra) ar gyfer data personol rydych chi'n ei roi i'r Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA).",
-      "aphaDataProtectionManager": "Mae APHA yn Asiantaeth Weithredol o Defra. Gallwch gysylltu â Rheolwr Diogelu Data APHA drwy e-bost yn:",
+      "dataCollectedByHeading": "Mae eich data’n cael ei gasglu gan",
+      "dataController": "Y rheolydd data yw Adran yr Amgylchedd, Bwyd a Materion Gwledig (Defra) ar gyfer data personol a roddwch i’r Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA).",
+      "aphaDataProtectionManager": "Mae APHA yn un o Asiantaethau Gweithredol Defra. Gallwch gysylltu â Rheolwr Diogelu Data APHA drwy anfon e-bost i:",
       "dataProtectionEmail": "data.protection@defra.gov.uk",
-      "jointControllers": "Mae APHA hefyd yn gweithio gyda Llywodraeth yr Alban a Llywodraeth Cymru, sy'n rheolwyr ar y cyd ag APHA ar gyfer unrhyw ddata personol perthnasol.",
-      "dataQuestions": "Dylid anfon unrhyw gwestiynau ynghylch sut mae Defra ac APHA yn defnyddio eich data personol a'ch hawliau cysylltiedig at y cyswllt uchod.",
-      "dataProtectionOfficer": "Gellir cysylltu â'r Swyddog Diogelu Data sy'n gyfrifol am fonitro bod Defra ac APHA yn bodloni gofynion y ddeddfwriaeth drwy e-bost yn:",
+      "jointControllers": "Mae APHA hefyd yn gweithio gyda Llywodraeth Cymru a Llywodraeth yr Alban, sy’n rheolwyr ar y cyd ag APHA ar gyfer unrhyw ddata personol perthnasol.",
+      "dataQuestions": "Dylid anfon unrhyw gwestiynau am sut mae Defra ac APHA yn defnyddio eich data personol a’ch hawliau cysylltiedig at y cyswllt uchod.",
+      "dataProtectionOfficer": "Gellir cysylltu â’r Swyddog Diogelu Data sy’n gyfrifol am fonitro bod Defra ac APHA yn bodloni gofynion y ddeddfwriaeth drwy e-bost yn:",
       "dataProtectionOfficerEmail": "DefraGroupDataProtectionOfficer@defra.gov.uk",
-      "dataCollectedHeading": "Pa ddata personol sy'n cael ei gasglu",
-      "dataCollectedIntro": "Mae'r data personol a gesglir yn cael ei nodi'n glir mewn",
+      "dataCollectedHeading": "Pa ddata personol sy’n cael ei gasglu?",
+      "dataCollectedIntro": "Mae’r data personol sy’n cael ei gasglu yn cael ei esbonio’n glir yn",
       "dataCollectedLinkText": "hysbysiadau preifatrwydd unigol APHA",
-      "dataCollectedSuffix": "neu ddogfennaeth sy'n casglu data personol.",
-      "dataObtainedHeading": "Sut y cafwyd eich data",
-      "dataObtainedIntro": "Rydym wedi cael eich data naill ai'n uniongyrchol gennych chi neu drydydd parti. Mae sut y cafwyd eich data mewn unrhyw achos penodol yn cael ei nodi'n glir mewn",
+      "dataCollectedSuffix": "neu ddogfennau sy’n casglu data personol.",
+      "dataObtainedHeading": "Sut rydym wedi cael gafael ar eich data",
+      "dataObtainedIntro": "Rydym wedi cael eich data naill ai’n uniongyrchol gennych chi neu gan drydydd parti. Mae sut rydym wedi cael gafael ar eich data mewn unrhyw achos penodol yn cael ei nodi’n glir yn",
       "dataObtainedLinkText": "hysbysiadau preifatrwydd unigol APHA",
-      "dataObtainedSuffix": "neu ddogfennaeth sy'n casglu data personol.",
+      "dataObtainedSuffix": "neu ddogfen sy’n casglu data personol.",
       "whyDataHeading": "Pam mae APHA yn defnyddio eich data",
-      "whyDataIntro": "Mae data personol yn cael ei gasglu a'i storio i gefnogi swyddogaethau APHA sy'n cynnwys:",
+      "whyDataIntro": "Mae data personol yn cael ei gasglu a’i storio i gefnogi swyddogaethau APHA sy’n cynnwys:",
       "functions": {
-        "function-1": "nodi a rheoli clefydau a phlâu endemig ac egsotig mewn anifeiliaid, planhigion a gwenyn, a gwyliadwriaeth o blâu a chlefydau newydd ac sy'n dod i'r amlwg",
+        "function-1": "nodi a rheoli plâu a chlefydau endemig ac egsotig mewn anifeiliaid, planhigion a gwenyn, a chadw golwg ar blâu a chlefydau newydd a rhai sy’n dod i’r amlwg",
         "function-2": "ymchwil wyddonol",
-        "function-3": "hwyluso masnach ryngwladol mewn anifeiliaid, cynhyrchion o darddiad anifail, a phlanhigion",
-        "function-4": "gwarchod bywyd gwyllt mewn perygl drwy drwyddedu a chofrestru",
-        "function-5": "diogelu iechyd a lles anifeiliaid; a diogelu iechyd dynol lle bo'n berthnasol (sŵnosau)",
+        "function-3": "hwyluso masnach ryngwladol mewn anifeiliaid, cynhyrchion sy’n dod o anifeiliaid, a phlanhigion",
+        "function-4": "gwarchod bywyd gwyllt sydd mewn perygl drwy drwyddedu a chofrestru",
+        "function-5": "diogelu iechyd a lles anifeiliaid; a diogelu iechyd pobl lle bo hynny’n berthnasol (milheintiau)",
         "function-6": "rheoli rhaglen o arolygiadau gwenyn, diagnosteg, ymchwil a datblygu, a hyfforddiant a chyngor",
-        "function-7": "rheoleiddio gwaredu diogel sgil-gynhyrchion anifeiliaid i leihau'r risg o sylweddau a allai fod yn beryglus yn mynd i mewn i'r gadwyn fwyd",
-        "function-8": "data cyflogeion sy'n angenrheidiol i gefnogi rheoli staff",
-        "function-9": "diogelu cyflogeion, is-gontractwyr a chwsmeriaid (gall hyn gynnwys defnydd cyfyngedig iawn o fideo a wisgir ar y corff pan fo angen)",
-        "function-10": "ar gyfer swyddogaethau statudol APHA mewn perthynas â bioddiogelwch planhigion; rhyddhau organebau a addaswyd yn enetig i'r amgylchedd; ac yng nghylch rheoli rhywogaethau estron ac ymledol - yn benodol ar gyfer plâu a chlefydau hysbysadwy, rheolaethau mewnforio ac allforio, hyfforddiant ac at ddibenion monitro diogelwch bwyd statudol"
+        "function-7": "rheoleiddio’r broses o waredu sgil-gynhyrchion anifeiliaid yn ddiogel er mwyn lleihau’r risg o sylweddau a allai fod yn beryglus yn ymuno â’r gadwyn fwyd",
+        "function-8": "data am gyflogeion sy’n angenrheidiol i gefnogi’r gwaith o reoli staff",
+        "function-9": "diogelu cyflogeion, is-gontractwyr a chwsmeriaid (gallai hyn gynnwys defnydd cyfyngedig iawn o fideo a wisgir ar y corff pan fo angen)",
+        "function-10": "ar gyfer swyddogaethau statudol APHA mewn perthynas â bioddiogelwch planhigion; rhyddhau organebau a addaswyd yn enetig yn amgylcheddol; ac wrth reoli rhywogaethau estron a goresgynnol - yn benodol ar gyfer plâu a chlefydau hysbysadwy, rheolaethau mewnforio ac allforio, hyfforddiant ac at ddibenion monitro diogelwch bwyd statudol"
       },
-      "moreAboutApha": "Gellir dod o hyd i ragor o wybodaeth am APHA yn",
+      "moreAboutApha": "Mae rhagor o wybodaeth am APHA ar gael yn",
       "aphaWebsite": "www.gov.uk/apha",
       "googleAnalyticsHeading": "Eich data a Google Analytics",
-      "googleAnalyticsIntro": "Mae ein gwefan yn defnyddio Google Analytics, gwasanaeth dadansoddeg gwe a ddarperir gan Google, i fonitro gweithgaredd y safle a chasglu mewnwelediadau am sut mae defnyddwyr yn rhyngweithio â'n cynnwys.",
-      "googleAnalyticsData": "Mae'r data hwn yn ein galluogi i ddeall ymddygiad defnyddwyr yn well a gweithredu gwelliannau i wella eich profiad ar ein safle. Fel rhan o'r broses hon, mae Google Analytics yn casglu gwybodaeth benodol, gan gynnwys eich cyfeiriad IP. Mae'r data hwn yn ein helpu i bennu lleoliadau bras, gan ein galluogi i nodi meysydd posibl ar gyfer ymchwil defnyddwyr a theilwra ein gwasanaethau'n well i ddiwallu anghenion defnyddwyr.",
-      "googleAnalyticsPurpose": "Sylwch fod y wybodaeth a gesglir yn cael ei defnyddio at ddibenion dadansoddi a gwella yn unig.",
-      "googleAnalyticsPrivacy": "Rydym yn parchu eich preifatrwydd ac wedi ymrwymo i drin eich data yn gyfrifol. Am ragor o wybodaeth am sut mae Google yn casglu ac yn prosesu data, gweler",
-      "googlePrivacyLink": "Preifatrwydd a Thelerau Google",
-      "legalBasisHeading": "Y sail gyfreithiol ar gyfer prosesu eich data",
-      "legalBasisIntro": "Mae sylfeini cyfreithiol ar gyfer prosesu yn cynnwys:",
+      "googleAnalyticsIntro": "Mae ein gwefan yn defnyddio Google Analytics, gwasanaeth dadansoddi gwefannau a ddarperir gan Google, i fonitro gweithgarwch gwefannau a chasglu gwybodaeth am sut mae defnyddwyr yn rhyngweithio â’n cynnwys.",
+      "googleAnalyticsData": "Mae’r data hwn yn ein galluogi i ddeall ymddygiad defnyddwyr yn well a rhoi gwelliannau ar waith i wella eich profiad ar ein safle. Fel rhan o’r broses hon, mae Google Analytics yn casglu gwybodaeth benodol, gan gynnwys eich cyfeiriad IP. Mae’r data hwn yn ein helpu i bennu lleoliadau bras, gan ein galluogi i nodi meysydd posibl ar gyfer ymchwil defnyddwyr a theilwra ein gwasanaethau’n well i ddiwallu anghenion defnyddwyr.",
+      "googleAnalyticsPurpose": "Cofiwch mai dim ond at ddibenion dadansoddi a gwella y mae’r wybodaeth a gesglir yn cael ei defnyddio.",
+      "googleAnalyticsPrivacy": "Rydym yn parchu eich preifatrwydd ac wedi ymrwymo i drin eich data mewn modd cyfrifol. I gael rhagor o wybodaeth am sut mae Google yn casglu ac yn prosesu data, cymerwch gip ar",
+      "googlePrivacyLink": "Breifatrwydd a Thelerau Google",
+      "legalBasisHeading": "Y sail gyfreithiol dros brosesu eich data",
+      "legalBasisIntro": "Mae’r seiliau cyfreithiol dros brosesu yn cynnwys:",
       "legalBases": {
-        "legalBase-1": "cyflawni tasg a wneir er budd y cyhoedd neu wrth arfer awdurdod swyddogol a freiniwyd yn y rheolwr",
-        "legalBase-2": "er mwyn cydymffurfio â rhwymedigaeth gyfreithiol ar y rheolwr",
-        "legalBase-3": "cyflawni contract y mae'r gwrthrych data yn barti iddo neu er mwyn cymryd camau ar gais y gwrthrych data cyn ymrwymo i gontract",
-        "legalBase-4": "rydych wedi rhoi caniatâd i ni brosesu eich data at un neu fwy o ddibenion penodedig"
+        "legalBase-1": "cyflawni tasg sydd er budd y cyhoedd neu wrth arfer awdurdod swyddogol a roddwyd i’r rheolydd",
+        "legalBase-2": "er mwyn cydymffurfio â rhwymedigaeth gyfreithiol y rheolydd",
+        "legalBase-3": "cyflawni contract y mae gwrthrych y data yn rhan ohono neu er mwyn cymryd camau ar gais gwrthrych y data cyn ymrwymo i gontract",
+        "legalBase-4": "rydych chi wedi rhoi caniatâd i ni brosesu eich data at un neu fwy o ddibenion penodol"
       },
-      "consentHeading": "Caniatâd i brosesu eich data",
-      "consent": "Lle mai eich caniatâd chi yw'r sail gyfreithiol ar gyfer prosesu eich data personol, gallwch optio allan ar unrhyw adeg a bydd manylion sut y gallwch wneud hynny ar gael i chi gan y tîm sy'n prosesu eich data personol.",
+      "consentHeading": "Cydsyniad i brosesu eich data",
+      "consent": "Os mai eich cydsyniad chi yw’r sail gyfreithiol dros brosesu eich data personol, gallwch optio allan unrhyw bryd a chael manylion am sut gallwch chi wneud hynny gan y tîm sy’n prosesu eich data personol.",
       "requirementHeading": "Gofyniad cyfreithiol neu gontractiol i ddarparu data personol",
-      "requirement": "Weithiau mae'n ofynnol yn gyfreithiol neu'n gontractiol i chi rannu data personol gan APHA. Mae'r sefyllfaoedd hyn yn cael eu nodi'n glir yn yr hysbysiadau preifatrwydd perthnasol.",
-      "consequencesHeading": "Canlyniadau peidio â darparu'r data angenrheidiol",
+      "requirement": "Weithiau mae APHA yn ei gwneud yn ofynnol yn gyfreithiol neu’n gontractiol i chi rannu data personol. Mae’r sefyllfaoedd hyn yn cael eu hegluro yn yr hysbysiadau preifatrwydd perthnasol.",
+      "consequencesHeading": "Canlyniadau peidio â darparu’r data angenrheidiol",
       "consequences": {
-        "consequence-1": "At ddibenion statudol ac er budd y cyhoedd mae'n angenrheidiol darparu data fel y nodir yn y ddeddfwriaeth berthnasol.",
-        "consequence-2": "Ar gyfer prosesu sy'n seiliedig ar gontract, mae eich penderfyniad i ymrwymo i gontract gyda ni yn wirfoddol a darperir gwybodaeth angenrheidiol i gyflawni'r berthynas gontractiol honno.",
-        "consequence-3": "Ar gyfer prosesu sy'n seiliedig ar ganiatâd mae gennych hawl i ddirymu hyn ar unrhyw adeg."
+        "consequence-1": "At ddibenion statudol a budd y cyhoedd, mae angen darparu data fel y nodir yn y ddeddfwriaeth berthnasol. ",
+        "consequence-2": "Ar gyfer prosesu ar sail contract, rydych chi’n ymrwymo i gontract gyda ni yn wirfoddol ac mae’r wybodaeth angenrheidiol yn cael ei darparu i gyflawni’r berthynas gontractiol honno.",
+        "consequence-3": "Ar gyfer prosesu ar sail cydsyniad, mae gennych hawl i ddiddymu hyn ar unrhyw adeg benodol."
       },
-      "automatedDecisionHeading": "Data personol a ddefnyddir ar gyfer gwneud penderfyniadau awtomataidd",
-      "automatedDecision": "Nid yw'r wybodaeth rydych yn ei darparu'n gysylltiedig â gwneud penderfyniadau unigol, hynny yw gwneud penderfyniad ar sail dulliau awtomataidd yn unig heb unrhyw gyfranogiad dynol.",
+      "automatedDecisionHeading": "Data personol a ddefnyddir i wneud penderfyniadau awtomataidd",
+      "automatedDecision": "Nid yw’r wybodaeth rydych chi’n ei darparu yn gysylltiedig â gwneud penderfyniadau unigol, hynny yw, gwneud penderfyniad drwy ddulliau awtomataidd yn unig heb unrhyw gyfranogiad dynol.",
       "profilingHeading": "Data personol wedi'i gyfuno neu 'broffilio' awtomataidd a chanlyniadau hyn",
-      "profiling": "Nid yw'r wybodaeth rydych yn ei darparu'n gysylltiedig â phroffilio, hynny yw prosesu awtomataidd data personol i werthuso rhai pethau am unigolyn.",
+      "profiling": "Nid yw’r wybodaeth a roddwch yn gysylltiedig â phroffilio, hynny yw, prosesu data personol yn awtomataidd i werthuso pethau penodol am unigolyn.",
       "sharingHeading": "Gyda phwy mae APHA yn rhannu eich data",
       "sharing": {
-        "sharing-1": "Gellir rhoi data personol ar gael i awdurdodau lleol a chyrff cyhoeddus eraill yn y DU a'r UE i fodloni gofynion cyfreithiol a swyddogaethau rheoleiddio a gorfodi.",
-        "sharing-2": "Efallai y byddwn yn rhannu data gyda Defra a'i asiantaethau, Llywodraeth Cymru, Llywodraeth yr Alban, Gweithrediaeth Gogledd Iwerddon, yr Asiantaeth Safonau Bwyd a sefydliadau swyddogol a chyrff gorfodi eraill.",
-        "sharing-3": "Efallai y byddwn yn rhannu data gyda sefydliadau eraill sy'n gweithio ar ein rhan i'n galluogi i gyflawni ein dyletswyddau.",
+        "sharing-1": "Gall gwybodaeth bersonol fod ar gael i awdurdodau lleol a chyrff cyhoeddus eraill yn y DU a’r UE er mwyn bodloni gofynion cyfreithiol yn unol â swyddogaethau gorfodi a rheoleiddio.",
+        "sharing-2": "Efallai y byddwn yn rhannu data â Defra a’i asiantaethau, Llywodraeth Cymru, Llywodraeth yr Alban, Gweithrediaeth Gogledd Iwerddon, yr Asiantaeth Safonau Bwyd a sefydliadau swyddogol ac awdurdodau gorfodi eraill.",
+        "sharing-3": "Efallai y byddwn yn rhannu data â sefydliadau eraill sy’n gweithio i ni er mwyn ein galluogi i gyflawni ein dyletswyddau.",
         "sharing-4": "Efallai y bydd yn rhaid i ni ryddhau gwybodaeth (gan gynnwys data personol a gwybodaeth fasnachol) o dan y ddeddfwriaeth ganlynol:"
       },
       "legislation": {
-        "legislation-1": "Rheoliad Diogelu Data Cyffredinol y DU (UK GDPR)",
-        "legislation-2": "Deddf Diogelu Data'r DU 2018",
+        "legislation-1": "Rheoliad Cyffredinol y DU ar Ddiogelu Data (GDPR y DU)",
+        "legislation-2": "Deddf Diogelu Data 2018 y DU",
         "legislation-3": "Deddf Rhyddid Gwybodaeth 2000",
         "legislation-4": "Rheoliadau Gwybodaeth Amgylcheddol 2004"
       },
-      "confidentiality": "Ni fyddwn yn caniatáu unrhyw doriad diangen o gyfrinachedd ac ni fyddwn yn gweithredu yn groes i'n rhwymedigaethau o dan ddeddfwriaeth diogelu data'r DU.",
-      "outsideUkHeading": "Storio a defnyddio data personol y tu allan i'r DU",
+      "confidentiality": "Ni fyddwn yn caniatáu unrhyw achos o dorri cyfrinachedd heb gyfiawnhad ac ni fyddwn yn gweithredu’n groes i’n rhwymedigaethau o dan ddeddfwriaeth diogelu data’r DU.",
+      "outsideUkHeading": "Storio a defnyddio data personol y tu allan i’r DU",
       "outsideUk": {
-        "outsideUk-1": "Dewisir canran fach iawn o gofnodion llywodraeth sy'n cynnwys gwybodaeth bersonol i'w cadw'n barhaol yn yr Archifau Gwladol. Maent ar gael yn unol â Deddf Rhyddid Gwybodaeth 2000, fel y'i diwygiwyd gan Ddeddf Diogelu Data 2018.",
-        "outsideUk-2": "Ar y cyfan ni fydd y data rydych yn ei ddarparu yn cael ei drosglwyddo y tu allan i'r DU. Ar adegau prin, pan fo'n gyfreithlon ac yn ategu ein gwaith a gyflawnir er budd y cyhoedd, gellir trosglwyddo data ymchwil yn ddiogel y tu allan i'r DU."
+        "outsideUk-1": "Dewisir canran fach iawn o gofnodion y llywodraeth sy’n cynnwys gwybodaeth bersonol i’w cadw’n barhaol yn yr Archifau Gwladol. Maent ar gael yn unol â Deddf Rhyddid Gwybodaeth 2000, fel y’i diwygiwyd gan Ddeddf Diogelu Data 2018.",
+        "outsideUk-2": "Ni fydd y data a roddwch, i raddau helaeth, yn cael ei drosglwyddo y tu allan i’r DU. Ar adegau prin, pan fydd yn gyfreithlon ac yn ategu ein gwaith a wneir er budd y cyhoedd, gellir trosglwyddo data ymchwil yn ddiogel y tu allan i’r DU."
       },
       "retentionHeading": "Am ba hyd mae APHA yn cadw data personol",
-      "retention": "Mae'r holl wybodaeth gydag APHA yn cael ei chadw yn unol â'n polisi cadw data, os hoffech ragor o wybodaeth cysylltwch â",
+      "retention": "Cedwir yr holl wybodaeth gydag APHA yn unol â’n polisi cadw. Os hoffech gael rhagor o wybodaeth, cysylltwch â",
       "enquiriesEmail": "enquiries@apha.gov.uk",
-      "longerRetention": "Mewn amgylchiadau penodol gellir cadw gwybodaeth am gyfnodau hirach. Mae enghreifftiau'n cynnwys:",
+      "longerRetention": "Mewn amgylchiadau penodol, gellir cadw gwybodaeth am gyfnodau hirach. Dyma ambell enghraifft:",
       "longerRetentionExamples": {
         "longerRetentionExample-1": "apêl",
         "longerRetentionExample-2": "gweithgaredd archwilio",
@@ -219,14 +219,14 @@
         "longerRetentionExample-4": "afreoleidd-dra",
         "longerRetentionExample-5": "camau cyfreithiol",
         "longerRetentionExample-6": "cais ffurfiol am wybodaeth",
-        "longerRetentionExample-7": "os yw'n gosod cynsail",
-        "longerRetentionExample-8": "at ddibenion ymchwil wyddonol neu hanesyddol"
+        "longerRetentionExample-7": "os yw’n gosod cynsail",
+        "longerRetentionExample-8": "dibenion ymchwil wyddonol neu hanesyddol"
       },
       "rightsHeading": "Eich hawliau",
-      "rightsIntro": "Dysgu am",
-      "rightsLink": "eich hawliau o dan y gyfraith diogelu data",
+      "rightsIntro": "Rhagor o wybodaeth am",
+      "rightsLink": "eich hawliau o dan gyfraith diogelu data",
       "complaintsHeading": "Cwynion",
-      "complaints": "Mae gennych hawl i gyflwyno cwyn am ddefnydd eich data personol ar unrhyw adeg gyda",
+      "complaints": "Mae gennych hawl i gyflwyno cwyn am sut caiff eich data personol ei ddefnyddio unrhyw bryd gyda",
       "icoLink": "Swyddfa'r Comisiynydd Gwybodaeth",
       "complaintsSuffix": "(ICO - yr awdurdod goruchwylio diogelu data).",
       "charterHeading": "Siarter gwybodaeth bersonol APHA",
@@ -239,12 +239,12 @@
       },
       "number": {
         "validation": {
-          "base": "Nodwch rif",
-          "wholeNumber": "Nodwch rif cyfan"
+          "base": "Rhowch rif",
+          "wholeNumber": "Rhowch rif cyfan"
         }
       },
       "date": {
-        "day": "Dydd",
+        "day": "Diwrnod",
         "month": "Mis",
         "year": "Blwyddyn"
       },
@@ -265,34 +265,34 @@
       "cphNumber": {
         "hint": "Er enghraifft, 12/345/6789",
         "validation": {
-          "maxLength": "Nodwch y rhif CPH yn y fformat cywir, er enghraifft, 12/345/6789",
-          "pattern": "Nodwch y rhif CPH yn y fformat cywir, er enghraifft, 12/345/6789",
-          "empty": "Nodwch rif CPH y fferm neu'r safle",
+          "maxLength": "Rhowch y rhif CPH yn y fformat cywir, er enghraifft, 12/345/6789",
+          "pattern": "Rhowch y rhif CPH yn y fformat cywir, er enghraifft, 12/345/6789",
+          "empty": "Rhowch rif CPH y fferm neu’r safle",
           "unmatched": "Ni ellir dod o hyd i'r rhif CPH a nodoch. Gwiriwch y rhif a rhoi cynnig arall arni"
         }
       },
       "address": {
-        "line1": "Nodwch linell gyfeiriad 1",
-        "line2": "Nodwch linell gyfeiriad 2 (dewisol)",
-        "townOrCity": "Nodwch dref neu ddinas",
+        "line1": "Llinell cyfeiriad 1",
+        "line2": "Llinell cyfeiriad 2 (dewisol)",
+        "townOrCity": "Tref neu ddinas",
         "county": "Sir (dewisol)",
         "postcode": "Cod post",
         "validation": {
-          "addressLine1": "Nodwch linell gyfeiriad 1, fel arfer yr adeilad a'r stryd",
+          "addressLine1": "Rhowch linell cyfeiriad 1, sef yr adeilad a’r stryd fel arfer",
           "addressLine1MaxLength": "Rhaid i linell gyfeiriad 1 fod yn ddim hirach na 255 nod",
           "addressLine2MaxLength": "Rhaid i linell gyfeiriad 2 fod yn ddim hirach na 255 nod",
-          "townOrCity": "Nodwch dref neu ddinas",
+          "townOrCity": "Rhowch y dref neu’r ddinas",
           "townOrCityMaxLength": "Rhaid i'r dref yn y cyfeiriad fod yn ddim hirach na 255 nod",
           "countyMaxLength": "Rhaid i'r sir yn y cyfeiriad fod yn ddim hirach na 255 nod",
-          "postcode": "Nodwch god post",
-          "postcodeFormat": "Nodwch god post llawn y DU"
+          "postcode": "Rhowch y cod post",
+          "postcodeFormat": "Rhowch god post llawn yn y DU"
         }
       },
       "emailAddress": {
-        "hint": "Bydd e-bost cadarnhau hefyd yn cael ei anfon i'r cyfeiriad hwn",
+        "hint": "Bydd e-bost cadarnhau hefyd yn cael ei anfon i’r cyfeiriad e-bost hwn",
         "validation": {
           "empty": "Nodwch gyfeiriad e-bost",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 255 nod",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 255 o nodau",
           "pattern": "Nodwch y cyfeiriad e-bost mewn fformat dilys"
         }
       }
@@ -300,25 +300,25 @@
   },
   "tb": {
     "origin": {
-      "title": "Tarddiad y symudiad",
+      "title": "Tarddiad y symud",
       "onOffFarm": {
-        "question": "A ydych chi'n symud yr anifeiliaid i mewn i'ch fferm neu'ch safle neu allan ohono?",
+        "question": "Ydych chi’n symud yr anifeiliaid ar eich fferm neu’ch safle neu oddi arnynt?",
         "validation": {
-          "empty": "Dewiswch a ydych chi'n symud anifeiliaid i mewn i'ch fferm neu'ch safle neu allan ohono"
+          "empty": "Dewiswch a ydych chi’n symud anifeiliaid ar eich fferm neu’ch safle neu oddi arnynt"
         },
         "options": {
           "on": {
-            "label": "I mewn i'r fferm neu'r safle"
+            "label": "Ar y fferm neu’r safle"
           },
           "off": {
-            "label": "Oddi ar y fferm neu'r safle"
+            "label": "Oddi ar y fferm neu’r safle"
           }
         }
       },
       "originType": {
-        "question": "Pa fath o safle mae'r anifeiliaid yn symud oddi arno?",
+        "question": "Oddi ar ba fath o safle y mae’r anifeiliaid yn symud?",
         "validation": {
-          "empty": "Dewiswch o ble mae'r anifeiliaid yn symud"
+          "empty": "Dewiswch o ble mae’r anifeiliaid yn symud"
         },
         "options": {
           "tb-restricted-farm": {
@@ -332,154 +332,154 @@
             "label": "Uned ynysu TB"
           },
           "other": {
-            "label": "Man cychwyn arall gyda chyfyngiadau TB"
+            "label": "Tarddiad arall buches dan gyfyngiadau TB"
           },
           "off-unrestricted-farm": {
-            "label": "Fferm neu safle dirwystr"
+            "label": "Fferm neu safle hen gyfyngiadau"
           },
           "on-to-unrestricted-farm": {
-            "label": "Ffermydd a marchnadoedd dirwystr"
+            "label": "Ffermydd a marchnadoedd heb gyfyngiadau"
           }
         }
       },
       "cphNumber": {
-        "question": "Beth yw rhif daliad plwyf sirol (CPH) eich fferm neu'ch safle y mae'r anifeiliaid yn symud oddi arno?"
+        "question": "Beth yw rhif daliad plwyf sirol (CPH) eich fferm neu’ch safle y mae’r anifeiliaid yn symud oddi arnynt?"
       },
       "originFarmCph": {
-        "question": "Beth yw rhif daliad plwyf sirol (CPH) y fferm neu'r safle y mae'r anifeiliaid yn symud oddi arno?"
+        "question": "Beth yw rhif daliad plwyf sirol (CPH) y fferm neu’r safle y mae’r anifeiliaid yn symud oddi arnynt?"
       },
       "address": {
-        "question": "Beth yw cyfeiriad eich fferm neu'ch safle y mae'r anifeiliaid yn symud oddi arno?"
+        "question": "Beth yw cyfeiriad eich fferm neu’ch safle y mae’r anifeiliaid yn symud oddi arnynt?"
       },
       "originFarmAddress": {
-        "question": "Beth yw cyfeiriad y fferm neu'r safle y mae'r anifeiliaid yn symud oddi arno?"
+        "question": "Beth yw cyfeiriad y fferm neu’r safle y mae’r anifeiliaid yn symud oddi arnynt?"
       },
       "originTypeOther": {
-        "question": "Pa fath o safle gyda chyfyngiadau TB mae'r anifeiliaid yn symud oddi arno?",
+        "question": "Oddi ar ba fath o safle sydd â chyfyngiadau TB y mae’r anifeiliaid yn symud?",
         "validation": {
-          "empty": "Nodwch y math o safle",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch y math o safle",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "contactTbRestrictedFarm": {
         "title": "Mae angen i chi gysylltu â'r fferm gyfyngedig TB y mae'r anifeiliaid yn symud iddi",
-        "responsibility": "Pan fydd anifeiliaid yn symud i fferm sydd â chyfyngiadau TB, cyfrifoldeb y fferm honno yw gwneud cais am drwydded.",
-        "needDetails": "Mae angen i ni wybod manylion am eu harferion bioddiogelwch er mwyn prosesu'r drwydded.",
-        "cannotApplyIntro": "Os na all y fferm gyrchfan wneud cais, llenwch a",
-        "cannotApplyLinkText": "anfonwch y ffurflen gais hon i APHA (yn agor mewn tab newydd)"
+        "responsibility": "Pan fydd anifeiliaid yn symud i fferm dan gyfyngiadau TB, cyfrifoldeb y fferm honno yw gwneud cais am drwydded.",
+        "needDetails": "I brosesu’r drwydded, mae angen i ni gael manylion eu harferion bioddiogelwch.",
+        "cannotApplyIntro": "Os na all y fferm gyrchfan wneud cais, llenwch",
+        "cannotApplyLinkText": "y ffurflen gais hon a’i hanfon at APHA (yn agor mewn tab newydd)"
       },
       "fiftyPercentWarning": {
-        "title": "Gostyngiad yn yr iawndal TB",
-        "reductionWarning": "Bydd anifeiliaid sy'n ymuno â buches sydd â chlwy TB ac sy'n cael eu tynnu wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn i'r fuches gael ei chadarnhau'n rhydd o TB yn derbyn gostyngiad o 50% yn yr iawndal.",
-        "doesNotApply": "Nid yw hyn yn berthnasol os:",
+        "title": "Chewch chi ddim symud mwy na 50%% o’r fuches",
+        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50%% mewn iawndal.",
+        "doesNotApply": "Nid yw hyn yn berthnasol i’r canlynol:",
         "exceptions": {
-          "exception-1": "mae'r fuches gyrchfan wedi'i chofrestru â chynllun iechyd TB Buchol. Rhaid i achrediad gan y Safonau Ardystio Iechyd Gwartheg (CHECS) fod ar waith cyn i'r clwy ddechrau",
-          "exception-2": "mae'r anifeiliaid yn symud i unrhyw fath o uned bwrcasu gymeradwy neu drwyddedig, neu i uned ynysu TB"
+          "exception-1": "os yw’r fuches gyrchfan wedi’i chofrestru â chynllun iechyd TB Buchol. Rhaid bod Achrediad o’r Safonau Ardystio Iechyd Gwartheg (CHECS) ar waith cyn i’r achosion ddechrau",
+          "exception-2": "os yw’r anifeiliaid yn symud i unrhyw fath o uned besgi gymeradwy neu drwyddedig, neu i uned wahanu TB"
         },
-        "moreInfoIntro": "Am ragor o wybodaeth, darllenwch yr adran lladd ac iawndal ar",
-        "moreInfoLinkText": "dudalen ganllawiau TB Buchol GOV.UK",
+        "moreInfoIntro": "I gael rhagor o wybodaeth, darllenwch yr adran ar ladd ac iawndal ar",
+        "moreInfoLinkText": "dudalen canllawiau TB Buchol GOV.UK",
         "moreInfoSuffix": "(yn agor mewn tab newydd)."
       }
     },
     "destination": {
-      "title": "Cyrchfan symud",
+      "title": "Cyrchfan y symudiad",
       "destinationType": {
-        "question": "Ble mae'r anifeiliaid yn mynd iddo?",
+        "question": "I ble mae’r anifeiliaid yn mynd?",
         "validation": {
-          "empty": "Dewiswch ble mae'r anifeiliaid yn mynd"
+          "empty": "Dewiswch i ble mae’r anifeiliaid yn mynd"
         },
         "options": {
           "tb-restricted-farm": {
-            "label": "Fferm gyfyngedig TB"
+            "label": "Fferm dan gyfyngiadau TB"
           },
           "slaughter": {
             "label": "Lladd"
           },
           "dedicated-sale": {
-            "label": "Gwerthiant penodol ar gyfer TB (marchnad oren)"
+            "label": "Arwerthiant penodol ar gyfer TB (marchnad oren)"
           },
           "afu": {
-            "label": "Uned bwrcasu gymeradwy (AFU)",
-            "hint": "Gan gynnwys wedi'i wella â phori (AFUE)"
+            "label": "Uned besgi gymeradwy (AFU)",
+            "hint": "Yn cynnwys rhai uwch gyda thir pori (AFUE)"
           },
           "afu-or-market": {
-            "label": "Unedau pwrcasu cymeradwy a gwerthiannau TB mewn marchnadoedd oren",
-            "hint": "Mae'r drwydded yn cwmpasu naill ai neu'r ddau gyrchfan"
+            "label": "Unedau pesgi cymeradwy ac arwerthiannau TB mewn marchnadoedd oren",
+            "hint": "Mae’r drwydded yn berthnasol i’r naill gyrchfan neu’r llall neu’r ddau"
           },
           "iso-unit": {
-            "label": "Uned ynysu TB"
+            "label": "Uned wahanu TB"
           },
           "other": {
-            "label": "Cyrchfan arall gyda chyfyngiadau TB"
+            "label": "Cyrchfan arall sydd â chyfyngiadau TB"
           }
         }
       },
       "destinationFarmCph": {
-        "question": "Beth yw rhif daliad plwyf sirol (CPH) y fferm neu'r safle y mae'r anifeiliaid yn mynd iddo?"
+        "question": "Beth yw rhif daliad plwyf sirol (CPH) y fferm neu’r safle y mae’r anifeiliaid yn mynd iddynt?"
       },
       "destinationFarmAddress": {
-        "question": "Beth yw cyfeiriad y fferm neu'r safle y mae'r anifeiliaid yn mynd iddo?"
+        "question": "Beth yw cyfeiriad y fferm neu’r safle y mae’r anifeiliaid yn mynd iddynt?"
       },
       "destinationTypeOther": {
-        "question": "Pa fath o safle gyda chyfyngiadau TB mae'r anifeiliaid yn mynd iddo?",
+        "question": "I ba fath o safle sydd â chyfyngiadau TB y mae’r anifeiliaid yn mynd?",
         "validation": {
-          "empty": "Nodwch y math o safle",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch y math o safle",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "howManyAnimals": {
-        "question": "Sawl anifail rydych chi'n bwriadu eu symud?",
+        "question": "Faint o anifeiliaid ydych chi’n bwriadu eu symud?",
         "validation": {
-          "empty": "Nodwch sawl anifail rydych chi'n bwriadu eu symud",
-          "max": "Nodwch rif {{value}} neu is",
-          "min": "Nodwch rif {{value}} neu uwch"
+          "empty": "Nodwch faint o anifeiliaid rydych chi’n bwriadu eu symud",
+          "max": "Rhowch rif {{value}} neu is",
+          "min": "Rhowch rif {{value}} neu uwch"
         }
       },
       "howManyAnimalsMaximum": {
-        "question": "Beth yw'r nifer mwyaf o anifeiliaid rydych chi'n bwriadu eu symud?",
+        "question": "Beth yw uchafswm nifer yr anifeiliaid rydych chi’n bwriadu eu symud?",
         "validation": {
-          "empty": "Nodwch y nifer mwyaf o anifeiliaid rydych chi'n bwriadu eu symud",
-          "max": "Nodwch rif {{value}} neu is",
-          "min": "Nodwch rif {{value}} neu uwch"
+          "empty": "Rhowch uchafswm nifer yr anifeiliaid rydych chi’n bwriadu eu symud",
+          "max": "Rhowch rif {{value}} neu is",
+          "min": "Rhowch rif {{value}} neu uwch"
         }
       },
       "movementDate": {
-        "question": "Pa ddyddiad fydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle?",
+        "question": "Ar ba ddyddiad fydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle?",
         "hint": "Er enghraifft, 7 10 2025",
         "validation": {
-          "invalidDate": "Rhaid i'r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle fod yn ddyddiad go iawn",
-          "missingDate": "Nodwch y dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle",
-          "missingDay": "Rhaid i'r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle gynnwys diwrnod",
-          "missingMonth": "Rhaid i'r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle gynnwys mis",
-          "missingYear": "Rhaid i'r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle gynnwys blwyddyn",
-          "invalidDay": "Rhaid i'r diwrnod y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle fod yn ddyddiad go iawn",
-          "invalidMonth": "Rhaid i'r mis y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle fod yn rhif rhwng 1 a 12",
-          "invalidYear": "Rhaid i'r flwyddyn y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle fod yn ddyddiad go iawn",
-          "nonFourDigitYear": "Rhaid i'r flwyddyn y bydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle fod yn ddyddiad go iawn",
-          "pastDate": "Rhaid i ddyddiad y symudiad fod heddiw neu wedyn"
+          "invalidDate": "Rhaid i’r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle fod yn ddyddiad go iawn",
+          "missingDate": "Nodwch y dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle",
+          "missingDay": "Rhaid i’r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle gynnwys diwrnod",
+          "missingMonth": "Rhaid i’r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle gynnwys mis",
+          "missingYear": "Rhaid i’r dyddiad y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle gynnwys blwyddyn",
+          "invalidDay": "Rhaid i’r diwrnod y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle fod yn ddyddiad go iawn",
+          "invalidMonth": "Rhaid i’r mis y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle fod yn rhif rhwng 1 a 12",
+          "invalidYear": "Rhaid i’r flwyddyn y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle fod yn ddyddiad go iawn",
+          "nonFourDigitYear": "Rhaid i’r flwyddyn y bydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle fod yn ddyddiad go iawn",
+          "pastDate": "Rhaid i’r dyddiad symud fod heddiw neu ar ôl hynny"
         }
       },
       "additionalInfo": {
-        "question": "Nodwch unrhyw wybodaeth ychwanegol (dewisol)",
+        "question": "Rhowch unrhyw wybodaeth ychwanegol (dewisol)",
         "validation": {
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "reasonForMovement": {
-        "question": "Beth yw'r rheswm dros y symudiad?",
+        "question": "Beth yw’r rheswm dros symud?",
         "validation": {
-          "empty": "Dewiswch y rheswm dros y symudiad"
+          "empty": "Dewiswch y rheswm dros symud"
         },
         "options": {
           "routineRestocking": {
-            "label": "Ailstocio rheolaidd"
+            "label": "Ailstocio arferol"
           },
           "breedingMale": {
-            "label": "Gwryw bridio"
+            "label": "Gwryw sy’n bridio"
           },
           "welfare": {
             "label": "Lles",
-            "hint": "Gan gynnwys symud benywod beichiog"
+            "hint": "Yn cynnwys symud anifeiliaid benywaidd beichiog"
           },
           "other": {
             "label": "Rhywbeth arall"
@@ -487,23 +487,23 @@
         }
       },
       "ownBothOriginAndDestination": {
-        "question": "A ydych chi'n gyfrifol am y fferm gyfyngedig TB y mae'r anifeiliaid yn mynd iddi?",
+        "question": "Ydych chi’n gyfrifol am y fferm dan gyfyngiadau TB lle mae’r anifeiliaid yn mynd?",
         "validation": {
-          "empty": "Dewiswch a ydych chi'n gyfrifol am y fferm gyfyngedig TB y mae'r anifeiliaid yn mynd iddi"
+          "empty": "Dewiswch a ydych chi’n gyfrifol am y fferm dan gyfyngiadau TB lle mae’r anifeiliaid yn mynd"
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "restockAnimals": {
-        "question": "Pa fathau o anifeiliaid rydych chi'n eu hailstocio?",
+        "question": "Pa fathau o anifeiliaid ydych chi’n eu hailstocio?",
         "validation": {
-          "empty": "Dewiswch pa fathau o anifeiliaid rydych chi'n eu hailstocio"
+          "empty": "Dewiswch pa fathau o anifeiliaid rydych chi’n eu hailstocio"
         },
         "hint": "Dewiswch bob un sy'n berthnasol.",
         "options": {
@@ -511,7 +511,7 @@
             "label": "Lloi"
           },
           "heifers": {
-            "label": "Treisiaid"
+            "label": "Heffrod"
           },
           "cows": {
             "label": "Gwartheg"
@@ -530,21 +530,21 @@
       "restockReason": {
         "question": "Pa resymau sydd gennych dros ailstocio?",
         "validation": {
-          "empty": "Dewiswch y rhesymau sydd gennych dros ailstocio"
+          "empty": "Dewiswch eich rhesymau dros ailstocio"
         },
         "hint": "Dewiswch bob un sy'n berthnasol.",
         "options": {
           "fattening": {
-            "label": "Pesgi"
+            "label": "Tewhau"
           },
           "breeding": {
             "label": "Bridio"
           },
           "sucklingRestocking": {
-            "label": "Ailstocio sugno"
+            "label": "Ailstocio lloi sugno"
           },
           "dairyRestocking": {
-            "label": "Ailstocio llaeth"
+            "label": "Ailstocio gwartheg llaeth"
           },
           "other": {
             "label": "Rhywbeth arall"
@@ -552,192 +552,192 @@
         }
       },
       "restockAdditionalInfo": {
-        "question": "Beth yw'r rheswm dros ailstocio?",
+        "question": "Beth yw’r rheswm dros ailstocio?",
         "validation": {
-          "empty": "Nodwch y rheswm dros ailstocio",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch y rheswm dros ailstocio",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "quantityHalfHerd": {
-        "question": "A fydd nifer y gwartheg yn fwy na hanner maint buches y cyrchfan?",
+        "question": "A fydd nifer y gwartheg yn fwy na hanner maint y fuches gyrchfan?",
         "validation": {
-          "empty": "Dewiswch a fydd nifer y gwartheg yn fwy na hanner maint buches y cyrchfan"
+          "empty": "Dewiswch a fydd nifer y gwartheg yn fwy na hanner maint y fuches gyrchfan"
         },
         "options": {
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           },
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "unknown": {
-            "label": "Nid wyf yn gwybod"
+            "label": "Ddim yn gwybod"
           }
         }
       },
       "contactTbRestrictedFarm": {
         "title": "Mae angen i chi gysylltu â'r fferm gyfyngedig TB y mae'r anifeiliaid yn symud iddi",
-        "responsibility": "Pan fydd yr anifeiliaid yn symud i fferm sydd â chyfyngiadau TB, cyfrifoldeb y fferm honno yw gwneud cais am drwydded.",
-        "needDetails": "Mae angen i ni wybod manylion am eu harferion bioddiogelwch er mwyn prosesu'r drwydded.",
-        "cannotApplyIntro": "Os na all y fferm gyrchfan wneud cais, llenwch a",
-        "cannotApplyLinkText": "anfonwch y ffurflen gais hon i APHA (yn agor mewn tab newydd)"
+        "responsibility": "Pan fydd anifeiliaid yn symud i fferm dan gyfyngiadau TB, cyfrifoldeb y fferm honno yw gwneud cais am drwydded.",
+        "needDetails": "I brosesu’r drwydded, mae angen i ni gael manylion eu harferion bioddiogelwch.",
+        "cannotApplyIntro": "Os na all y fferm gyrchfan wneud cais, llenwch",
+        "cannotApplyLinkText": "y ffurflen gais hon a’i hanfon at APHA (yn agor mewn tab newydd)"
       },
       "afuOnlyOnExitPage": {
         "title": "Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad",
-        "body": "Nid yw'r gwasanaeth hwn yn caniatáu symudiadau i'ch safle o uned bwrcasu gymeradwy (AFU) oni bai bod eich safle yn AFU."
+        "body": "Nid yw’r gwasanaeth hwn yn caniatáu i chi symud anifeiliaid i’ch safle o uned besgi gymeradwy (AFU) oni bai fod eich safle yn AFU."
       },
       "afuOnlyOffExitPage": {
         "title": "Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad",
-        "intro": "Mae'r gwasanaeth hwn yn caniatáu symudiadau oddi ar uned bwrcasu gymeradwy (AFU) yn unig i:",
+        "intro": "Mae’r gwasanaeth hwn yn caniatáu symud anifeiliaid oddi ar uned besgi gymeradwy (AFU) i wneud y canlynol yn unig:",
         "destinations": {
-          "destination-1": "lladd-dy",
-          "destination-2": "unedau bwrcasu cymeradwy (AFU)"
+          "destination-1": "lladd",
+          "destination-2": "uned besgi gymeradwy (AFU)"
         }
       },
       "checkExistingLicenceExitPage": {
-        "title": "Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad",
+        "title": "Cadarnhau a yw APHA eisoes wedi anfon trwydded atoch",
         "customTextAfu": "Os yw'r AFU eisoes wedi'i sefydlu",
         "customTextNonAfu": "Os yw'r uned ynysu TB eisoes wedi'i sefydlu",
-        "checkLicenceSuffix": "gwiriwch a allwch symud anifeiliaid gyda'r drwydded a gyhoeddwyd gyda'r cymeradwyaeth.",
-        "contactIntro": "Cysylltwch â",
+        "checkLicenceSuffix": "cadarnhau a allwch chi symud anifeiliaid gyda’r drwydded a roddwyd gyda’r gymeradwyaeth.",
+        "contactIntro": "Cysylltu",
         "contactEmail": "CSCTBUnits@apha.gov.uk",
-        "contactSuffix": "os nad yw eich symudiad yn bodloni telerau'r drwydded bresennol."
+        "contactSuffix": "os nad yw eich trefniadau symud yn bodloni telerau’r drwydded bresennol."
       },
       "generalLicence": {
-        "title": "Gwiriwch a oes gennych drwydded gyffredinol",
-        "infoPack": "Dylai fod gennych drwydded gyffredinol yn y pecyn gwybodaeth a anfonwyd atoch gan yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA). Postiwyd y pecyn atoch pan roddwyd cyfyngiad TB ar eich buches.",
-        "allowsSlaughterMovement": "Mae'r drwydded hon yn caniatáu i chi symud anifeiliaid o fferm sydd â chyfyngiadau TB i'r lladd-dy.",
-        "continueIfNone": "Os nad oes gennych drwydded gyffredinol, gallwch barhau i wneud cais am un newydd."
+        "title": "Cadarnhau a oes gennych chi drwydded gyffredinol",
+        "infoPack": "Dylech gael trwydded gyffredinol yn y pecyn gwybodaeth a anfonwyd atoch gan yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA). Postiwyd y pecyn atoch pan roddwyd eich buches dan gyfyngiadau TB.",
+        "allowsSlaughterMovement": "Mae’r drwydded hon yn caniatáu i chi symud anifeiliaid o fferm dan gyfyngiadau TB i’w lladd.",
+        "continueIfNone": "Os nad oes gennych drwydded gyffredinol, gallwch fwrw ymlaen i wneud cais am un newydd."
       }
     },
     "identification": {
-      "title": "Adnabod anifeiliaid",
+      "title": "Manylion adnabod yr anifail",
       "animals42DaysOldOrOlder": {
-        "question": "A ydych chi hefyd yn symud unrhyw anifeiliaid sy'n 42 diwrnod oed neu'n hŷn?",
+        "question": "Ydych chi hefyd yn symud unrhyw anifeiliaid 42 diwrnod oed neu hŷn?",
         "validation": {
-          "empty": "Dewiswch a ydych chi hefyd yn symud unrhyw anifeiliaid sy'n 42 diwrnod oed neu'n hŷn"
+          "empty": "Dewiswch a ydych chi hefyd yn symud unrhyw anifeiliaid 42 diwrnod oed neu hŷn"
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "calvesUnder42DaysOld": {
-        "question": "A fyddwch chi'n symud unrhyw lloi dan 42 diwrnod oed?",
-        "hint": "Mae angen i ni wybod a yw'r lloi dan 42 diwrnod oed ar y dyddiad rydych chi'n bwriadu eu symud",
+        "question": "Fyddwch chi’n symud unrhyw loi dan 42 diwrnod oed?",
+        "hint": "Mae angen i ni wybod a yw’r lloi o dan 42 diwrnod oed ar y dyddiad rydych chi’n bwriadu eu symud",
         "validation": {
-          "empty": "Dewiswch a fyddwch chi'n symud unrhyw lloi dan 42 diwrnod oed"
+          "empty": "Dewiswch a fyddwch chi’n symud lloi dan 42 diwrnod oed"
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "oldestCalfDob": {
-        "question": "Beth yw dyddiad geni'r llo hynaf dan 42 diwrnod oed?",
+        "question": "Beth yw dyddiad geni’r llo hynaf dan 42 diwrnod oed?",
         "hint": "Er enghraifft, 7 3 2025",
         "validation": {
-          "missingDate": "Nodwch ddyddiad geni'r llo hynaf",
-          "missingDay": "Rhaid i ddyddiad geni'r llo hynaf gynnwys diwrnod",
-          "missingMonth": "Rhaid i ddyddiad geni'r llo hynaf gynnwys mis",
-          "missingYear": "Rhaid i ddyddiad geni'r llo hynaf gynnwys blwyddyn",
-          "invalidDay": "Rhaid i'r diwrnod geni fod yn ddyddiad go iawn",
-          "invalidMonth": "Rhaid i fis geni'r llo hynaf fod yn rhif rhwng 1 a 12",
-          "invalidYear": "Rhaid i flwyddyn geni fod yn ddyddiad go iawn",
-          "nonFourDigitYear": "Rhaid i flwyddyn geni gynnwys 4 rhif",
-          "invalidDate": "Rhaid i'r diwrnod geni fod yn ddyddiad go iawn",
-          "futureDate": "Rhaid i ddyddiad geni'r llo hynaf fod heddiw neu yn y gorffennol"
+          "missingDate": "Rhowch ddyddiad geni’r llo hynaf",
+          "missingDay": "Rhaid i ddyddiad geni’r llo hynaf gynnwys diwrnod",
+          "missingMonth": "Rhaid i ddyddiad geni’r llo hynaf gynnwys mis",
+          "missingYear": "Rhaid i ddyddiad geni’r llo hynaf gynnwys blwyddyn",
+          "invalidDay": "Rhaid i’r diwrnod geni fod yn ddyddiad go iawn",
+          "invalidMonth": "Rhaid i fis geni’r llo hynaf fod yn rhif rhwng 1 a 12",
+          "invalidYear": "Rhaid i’r flwyddyn geni fod yn ddyddiad go iawn",
+          "nonFourDigitYear": "Rhaid i’r flwyddyn geni gynnwys 4 rhif",
+          "invalidDate": "Rhaid i’r diwrnod geni fod yn ddyddiad go iawn",
+          "futureDate": "Rhaid i ddyddiad geni’r llo hynaf fod heddiw neu yn y gorffennol"
         }
       },
       "earTags": {
-        "question": "Nodwch y rhifau clust-dag",
+        "question": "Rhowch rifau’r tagiau clust",
         "validation": {
-          "empty": "Nodwch rifau clust-dag yr anifeiliaid rydych chi'n bwriadu eu symud",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch rifau tagiau clust yr anifeiliaid rydych chi’n bwriadu eu symud",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         },
-        "heading": "Rhifau clust-dag swyddogol ar gyfer anifeiliaid sy'n cael eu symud",
-        "hint": "Mae angen i chi nodi pob rhif clust-dag ar linell ar wahân",
-        "identifyIntro": "Mae angen i chi adnabod yr anifeiliaid gan ddefnyddio'r clustdagiau swyddogol a brynwyd gan gyflenwr cymeradwy.",
-        "earTagFormat": "Rhaid i'r clustdag gynnwys cod y wlad, rhif y fuches a rhif clustdag swyddogol chwe digid. Er enghraifft, UK12345678910."
+        "heading": "Rhifau tagiau clust swyddogol yr anifeiliaid sy’n cael eu symud",
+        "hint": "Mae angen i chi roi rhif pob tag clust ar linell ar wahân",
+        "identifyIntro": "Mae angen i chi adnabod yr anifeiliaid gan ddefnyddio’r tagiau clust swyddogol a brynwyd gan gyflenwr cymeradwy.",
+        "earTagFormat": "Rhaid i’r tag clust gynnwys cod y wlad, rhif y fuches a rhif y tag clust swyddogol chwe digid. Er enghraifft, UK12345678910."
       },
       "earTagsCalves": {
-        "question": "Nodwch rifau clust-dag y lloi dan 42 diwrnod oed rydych chi'n bwriadu eu symud",
+        "question": "Rhowch rifau tagiau clust y lloi o dan 42 diwrnod oed rydych chi’n bwriadu eu symud",
         "validation": {
-          "empty": "Nodwch rifau clust-dag y lloi dan 42 diwrnod oed rydych chi'n bwriadu eu symud",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch rifau tagiau clust y lloi o dan 42 diwrnod oed rydych chi’n bwriadu eu symud",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         },
-        "heading": "Rhifau clust-dag swyddogol ar gyfer lloi dan 42 diwrnod oed",
-        "hint": "Mae angen i chi nodi pob rhif clust-dag ar linell ar wahân",
-        "identifyIntro": "Mae angen i chi adnabod y lloi gan ddefnyddio'r clustdagiau swyddogol a brynwyd gan gyflenwr cymeradwy.",
-        "earTagFormat": "Rhaid i'r clustdag gynnwys cod y wlad, rhif y fuches a rhif clustdag swyddogol chwe digid. Er enghraifft, UK12345678910."
+        "heading": "Rhifau tagiau clust swyddogol ar gyfer lloi o dan 42 diwrnod oed",
+        "hint": "Mae angen i chi roi rhif pob tag clust ar linell ar wahân",
+        "identifyIntro": "Mae angen i chi adnabod y lloi gan ddefnyddio’r tagiau clust swyddogol a brynwyd gan gyflenwr cymeradwy.",
+        "earTagFormat": "Rhaid i’r tag clust gynnwys cod y wlad, rhif y fuches a rhif y tag clust swyddogol chwe digid. Er enghraifft, UK12345678910."
       },
       "earTagsOver42DaysOld": {
-        "question": "Nodwch y rhifau clust-dag ar gyfer yr anifeiliaid hyn",
+        "question": "Rhowch rifau tagiau clust yr anifeiliaid hyn",
         "validation": {
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         },
-        "heading": "Rhifau clust-dag swyddogol ar gyfer anifeiliaid 42 diwrnod oed neu'n hŷn",
-        "hint": "Mae angen i chi nodi pob rhif clust-dag ar linell ar wahân"
+        "heading": "Rhifau tagiau clust swyddogol ar gyfer anifeiliaid 42 diwrnod oed neu hŷn",
+        "hint": "Mae angen i chi roi rhif pob tag clust ar linell ar wahân"
       },
       "testingDates": {
-        "heading": "Dyddiadau profion TB",
-        "question": "Beth yw dyddiadau'r profion TB diwethaf ar gyfer yr anifeiliaid sy'n 42 diwrnod oed neu'n hŷn?",
+        "heading": "Dyddiadau profi",
+        "question": "Beth yw dyddiadau’r profion TB diwethaf ar gyfer yr anifeiliaid 42 diwrnod oed neu hŷn?",
         "validation": {
-          "empty": "Nodwch y dyddiadau pan gafodd anifeiliaid dros 42 diwrnod oed eu profi ddiwethaf am TB",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch y dyddiadau pan gafodd anifeiliaid dros 42 diwrnod oed eu profi ddiwethaf am TB",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         },
-        "negativeTestIntro": "Rhaid i'r anifeiliaid fod wedi profi'n negyddol i brawf croen TB o fewn 30 diwrnod i'r dyddiad symud arfaethedig.",
-        "enterInjectionDate": "Mae angen i chi nodi'r dyddiad y cawsant eu pigo ar eu prawf croen TB diweddaraf."
+        "negativeTestIntro": "Rhaid i’r anifeiliaid fod wedi cael canlyniad negatif am brawf croen TB o fewn 30 diwrnod i ddyddiad y symud arfaethedig.",
+        "enterInjectionDate": "Mae angen i chi nodi’r dyddiad y cawsant eu chwistrellu adeg eu prawf croen TB diweddaraf."
       },
       "warning": {
         "title": "Efallai na fydd eich cais yn llwyddiannus",
-        "possibleAgeWarning": "Mae'n bosibl y bydd y llo yn 42 diwrnod oed neu'n hŷn tra byddwn yn adolygu eich cais.",
-        "testingRequirement": "Rhaid profi lloi 42 diwrnod oed neu'n hŷn am TB er mwyn i drwydded gael ei rhoi."
+        "possibleAgeWarning": "Mae’n bosibl y bydd y llo yn 42 diwrnod oed neu’n hŷn tra byddwn yn adolygu eich cais.",
+        "testingRequirement": "Rhaid profi lloi 42 diwrnod oed neu hŷn am TB er mwyn cael trwydded."
       }
     },
     "biosecurity": {
       "title": "Manylion bioddiogelwch",
       "buildingsAnyShared": {
-        "question": "A fydd yr anifeiliaid sy'n dod i mewn yn cael eu cadw dan do?",
+        "question": "A fydd yr anifeiliaid sy’n dod i mewn yn cael eu cadw dan do?",
         "validation": {
           "empty": "Dewiswch a fydd yr anifeiliaid yn cael eu cadw dan do"
         },
-        "hint": "Mae hyn yn cynnwys mannau a rennir fel llociau",
+        "hint": "Mae hyn yn cynnwys mannau a rennir fel corlannau",
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "buildingsHowMinimiseContamination": {
-        "question": "Pa fesurau sy'n cael eu cymryd i leihau lledaeniad TB yn ystod cadw dan do?",
+        "question": "Pa fesurau sy’n cael eu cymryd i leihau lledaeniad TB tra bydd yr anifeiliaid yn cael eu cadw dan do?",
         "validation": {
-          "empty": "Nodwch sut y byddwch yn lleihau'r risg o ledaenu TB o'r fuches breswyl i'r anifeiliaid sy'n dod i mewn yn ystod cadw dan do"
+          "empty": "Nodwch sut byddwch chi’n lleihau’r risg o ledaenu TB o’r fuches breswyl i’r anifeiliaid sy’n dod i mewn tra byddant yn cael eu cadw dan do"
         },
-        "hint": "Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.",
+        "hint": "Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.",
         "options": {
           "cleaning": {
-            "label": "Glanhau a diheintio adeiladau a rennir cyn i'r anifeiliaid gyrraedd"
+            "label": "Glanhau a diheintio adeiladau a rennir cyn i’r anifeiliaid gyrraedd"
           },
           "isolation": {
-            "label": "Ynysu anifeiliaid sy'n dod i mewn mewn adeilad, sied neu lloc ar wahân wrth gyrraedd"
+            "label": "Gwahanu’r anifeiliaid sy’n dod i mewn drwy eu cadw mewn adeilad, sied neu gorlan ar wahân ar ôl cyrraedd"
           },
           "incoming": {
-            "label": "Bydd anifeiliaid sy'n dod i mewn yn cael eu cadw dan do yn barhaol"
+            "label": "Bydd yr anifeiliaid sy’n dod i mewn yn cael eu cadw dan do yn barhaol"
           },
           "disinfection": {
-            "label": "Pwyntiau diheintio wedi'u lleoli wrth fynedfeydd ac allanfeydd y tai"
+            "label": "Mannau diheintio wrth fynedfeydd ac allanfeydd y siediau"
           },
           "other": {
             "label": "Mesurau eraill"
@@ -745,28 +745,28 @@
         }
       },
       "equipmentAnyShared": {
-        "question": "A fydd yr anifeiliaid sy'n dod i mewn yn rhannu unrhyw offer a pheiriannau gyda'r fuches breswyl?",
+        "question": "A fydd yr anifeiliaid sy’n dod i mewn yn rhannu unrhyw gyfarpar a pheiriannau â’r fuches breswyl?",
         "validation": {
-          "empty": "Dewiswch a fydd yr anifeiliaid sy'n dod i mewn yn rhannu unrhyw offer a pheiriannau gyda'r fuches breswyl"
+          "empty": "Dewiswch a fydd yr anifeiliaid sy’n dod i mewn yn rhannu unrhyw gyfarpar a pheiriannau â’r fuches breswyl"
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "equipmentHowMinimiseContamination": {
-        "question": "Pa fesurau sydd ar waith i lanhau a diheintio offer i leihau'r risg o ledaenu TB?",
+        "question": "Pa fesurau sydd ar waith i lanhau a diheintio cyfarpar i leihau’r risg o ledaenu TB?",
         "validation": {
-          "empty": "Dewiswch pa fesurau sydd ar waith i lanhau a diheintio offer i leihau'r risg o ledaenu TB"
+          "empty": "Dewiswch pa fesurau sydd ar waith i lanhau a diheintio cyfarpar i leihau’r risg o ledaenu TB"
         },
-        "hint": "Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.",
+        "hint": "Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.",
         "options": {
           "designatedDisinfectionPoints": {
-            "label": "Pwyntiau diheintio penodedig"
+            "label": "Mannau diheintio dynodedig"
           },
           "disinfectingMachinery": {
             "label": "Glanhau a diheintio peiriannau a rennir"
@@ -775,7 +775,7 @@
             "label": "Glanhau a diheintio cyfleusterau godro a thrin a rennir"
           },
           "equipmentNotShared": {
-            "label": "Nid yw offer yn cael ei rannu rhwng yr anifeiliaid sy'n dod i mewn a'r fuches breswyl"
+            "label": "Nid yw’r anifeiliaid sy’n dod i mewn yn rhannu cyfarpar â’r fuches breswyl"
           },
           "other": {
             "label": "Mesurau glanhau a diheintio eraill"
@@ -783,15 +783,15 @@
         }
       },
       "grazingFieldHowSeparated": {
-        "question": "Pa fesurau sy'n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?",
-        "hint": "Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.",
+        "question": "Pa fesurau sy’n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?",
+        "hint": "Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.",
         "options": {
           "separated-by-roads": {
-            "label": "Mae ffyrdd yn creu ffin rhwng yr anifeiliaid"
+            "label": "Ffyrdd yn creu ffin rhwng yr anifeiliaid"
           },
           "separated-by-three-meters": {
-            "label": "Bydd o leiaf 3 metr yn gwahanu'r anifeiliaid",
-            "hint": "Fel trwy wrychoedd, ffensio dwbl neu waliau"
+            "label": "Bydd o leiaf 3 metr yn gwahanu’r anifeiliaid",
+            "hint": "Er enghraifft, drwy wrychoedd, dyblu ffensys neu waliau"
           },
           "other": {
             "label": "Mesurau gwahanu eraill"
@@ -799,86 +799,86 @@
         }
       },
       "grazing": {
-        "question": "A fydd yr anifeiliaid sy'n dod i mewn yn pori?",
+        "question": "A fydd yr anifeiliaid sy’n dod i mewn yn pori?",
         "validation": {
-          "empty": "Dewiswch a fydd yr anifeiliaid sy'n dod i mewn yn pori"
+          "empty": "Dewiswch a fydd yr anifeiliaid sy’n dod i mewn yn pori"
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "grazingOther": {
-        "question": "Pa fesurau eraill sy'n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?",
+        "question": "Pa fesurau eraill sy’n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?",
         "validation": {
-          "empty": "Nodwch fanylion am y mesurau eraill sy'n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch fanylion y mesurau eraill sy’n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "housingOther": {
-        "question": "Pa fesurau eraill sy'n cael eu cymryd i leihau lledaeniad TB yn ystod cadw dan do?",
+        "question": "Pa fesurau eraill sy’n cael eu cymryd i leihau lledaeniad TB tra bydd yr anifeiliaid yn cael eu cadw dan do?",
         "validation": {
-          "empty": "Nodwch fanylion am y mesurau eraill sy'n cael eu cymryd i leihau lledaeniad TB yn ystod cadw dan do",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch fanylion y mesurau eraill sy’n cael eu cymryd i leihau lledaeniad TB tra bydd yr anifeiliaid yn cael eu cadw dan do",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "keptSeparately": {
-        "question": "A fyddwch chi'n gwahanu'r anifeiliaid sy'n dod i mewn oddi wrth y fuches breswyl?",
+        "question": "A fyddwch chi’n gwahanu’r anifeiliaid sy’n dod i mewn oddi wrth y fuches breswyl?",
         "validation": {
-          "empty": "Dewiswch a fydd yr anifeiliaid sy'n dod i mewn yn cael eu cadw ar wahân"
+          "empty": "Dewiswch a fydd yr anifeiliaid sy’n dod i mewn yn cael eu cadw ar wahân"
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "lastGrazed": {
-        "question": "Pa mor hir yn ôl y cafodd y cae ei bori ddiwethaf gan y fuches breswyl?",
+        "question": "Pryd cafodd y cae ei bori ddiwethaf gan y fuches breswyl?",
         "validation": {
-          "empty": "Nodwch pryd y cafodd y cae ei bori ddiwethaf gan y fuches breswyl",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Nodwch pryd cafodd y cae ei bori ddiwethaf gan y fuches breswyl",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "manureAndSlurry": {
-        "question": "A oes unrhyw dail neu slyri wedi'i roi ar y cae pori yn ystod y 60 diwrnod diwethaf?",
+        "question": "A oes unrhyw wrtaith neu slyri wedi cael ei roi ar y cae pori yn ystod y 60 diwrnod diwethaf?",
         "validation": {
-          "empty": "Dewiswch a yw tail neu slyri wedi'i roi ar y cae pori yn ystod y 60 diwrnod diwethaf"
+          "empty": "Dewiswch a oes gwrtaith neu slyri wedi cael ei roi ar y cae pori yn ystod y 60 diwrnod diwethaf"
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         }
       },
       "manureAndSlurryDetails": {
-        "question": "Sut y byddwch yn rheoli slyri a thail?",
+        "question": "Sut byddwch chi’n rheoli slyri a gwrtaith?",
         "validation": {
-          "empty": "Nodwch sut y byddwch yn rheoli tail a slyri"
+          "empty": "Nodwch sut byddwch chi’n rheoli gwrtaith a slyri"
         },
-        "hint": "Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.",
+        "hint": "Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.",
         "options": {
           "not-purchased": {
-            "label": "Nid yw tail yn cael ei brynu o ffermydd eraill"
+            "label": "Nid yw gwrtaith yn cael ei brynu o ffermydd eraill"
           },
           "stored": {
-            "label": "Mae tail a slyri'n cael eu storio'n ddiogel fel na all anifeiliaid domestig a gwyllt gael mynediad atynt"
+            "label": "Caiff gwrtaith a slyri eu storio’n ddiogel fel nad yw anifeiliaid domestig a gwyllt yn gallu cael gafael arnynt"
           },
           "three-weeks": {
-            "label": "Mae tail yn cael ei storio am o leiaf 3 wythnos cyn ei daenu ar borfa"
+            "label": "Caiff gwrtaith ei storio am o leiaf 3 wythnos cyn ei wasgaru ar borfa"
           },
           "six-months": {
-            "label": "Mae slyri'n cael ei storio am o leiaf 6 mis cyn ei daenu ar borfa"
+            "label": "Caiff slyri ei storio am o leiaf 6 mis cyn ei wasgaru ar borfa"
           },
           "other": {
             "label": "Mesurau eraill"
@@ -886,41 +886,41 @@
         }
       },
       "otherEquipmentMeasures": {
-        "question": "Pa fesurau eraill sydd ar waith i lanhau a diheintio offer i leihau'r risg o ledaenu TB?",
+        "question": "Pa fesurau eraill sydd ar waith i lanhau a diheintio cyfarpar i leihau’r risg o ledaenu TB?",
         "validation": {
-          "empty": "Nodwch ba fesurau eraill sydd ar waith i lanhau a diheintio offer i leihau'r risg o ledaenu TB",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Dewiswch pa fesurau eraill sydd ar waith i lanhau a diheintio cyfarpar i leihau’r risg o ledaenu TB",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "otherStaffMeasures": {
-        "question": "Pa fesurau eraill mae staff yn eu cymryd i leihau'r risg o ledaenu TB?",
+        "question": "Pa fesurau eraill y mae staff yn eu cymryd i leihau’r risg o ledaenu TB?",
         "validation": {
-          "empty": "Nodwch ba fesurau eraill mae staff yn eu cymryd i leihau'r risg o ledaenu TB",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Nodwch pa fesurau eraill y mae staff yn eu cymryd i leihau’r risg o ledaenu TB",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "otherWildlifeMeasures": {
-        "question": "Pa fesurau eraill rydych chi'n eu cymryd i leihau'r risg o ledaenu TB?",
+        "question": "Pa fesurau eraill ydych chi’n eu cymryd i leihau’r risg o ledaenu TB?",
         "validation": {
-          "empty": "Nodwch wybodaeth am ba fesurau eraill rydych chi'n eu cymryd i leihau'r risg o ledaenu TB",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch wybodaeth am ba fesurau eraill rydych chi’n eu cymryd i leihau’r risg o ledaenu TB",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "peopleDisinfection": {
-        "question": "Pa fesurau mae staff yn eu cymryd i leihau'r risg o ledaenu TB?",
-        "hint": "Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.",
+        "question": "Pa fesurau y mae staff yn eu cymryd i leihau’r risg o ledaenu TB?",
+        "hint": "Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.",
         "options": {
           "ppe": {
-            "label": "Dillad penodol a chyfarpar diogelu personol (PPE)"
+            "label": "Dillad pwrpasol a chyfarpar diogelu personol (PPE)"
           },
           "disinfectingBoots": {
-            "label": "Glanhau a diheintio welingtonau, gan gynnwys trochfeydd traed"
+            "label": "Glanhau a diheintio esgidiau glaw, gan gynnwys dipiau traed"
           },
           "disinfectingOnArrivalAndDeparture": {
             "label": "Mesurau glanhau a diheintio pan fydd contractwr yn cyrraedd ac yn gadael"
           },
           "dedicatedStaff": {
-            "label": "Staff penodol yn gofalu am yr anifeiliaid sy'n dod i mewn"
+            "label": "Staff penodedig sy’n gofalu am yr anifeiliaid sy’n dod i mewn"
           },
           "other": {
             "label": "Mesurau glanhau a diheintio eraill"
@@ -928,144 +928,144 @@
         }
       },
       "slurryManureOther": {
-        "question": "Pa fesurau eraill sy'n cael eu cymryd i reoli slyri a thail?",
+        "question": "Pa fesurau eraill sy’n cael eu cymryd i reoli slyri a gwrtaith?",
         "validation": {
-          "empty": "Nodwch fanylion am y mesurau eraill sy'n cael eu cymryd i reoli slyri a thail",
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "empty": "Rhowch fanylion y mesurau eraill sy’n cael eu cymryd i reoli slyri a gwrtaith",
+          "maxLength": "Ni ddylai eich ateb fod yn hirach na 5000 o nodau"
         }
       },
       "disinfectant": {
-        "question": "Pa ddiheintydd rydych chi'n ei ddefnyddio?",
+        "question": "Pa ddiheintydd ydych chi’n ei ddefnyddio?",
         "validation": {
-          "empty": "Nodwch 2 lythyren gyntaf y diheintydd rydych yn ei ddefnyddio",
+          "empty": "Rhowch 2 lythyren gyntaf y diheintydd rydych chi’n ei ddefnyddio",
           "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
         },
         "heading": "Diheintydd",
-        "intro": "Rhaid i chi ddefnyddio diheintydd sydd wedi'i gymeradwyo gan Defra ar gyfer TB.",
+        "intro": "Rhaid i chi ddefnyddio diheintydd a gymeradwywyd gan Defra ar gyfer TB.",
         "view": "Gweld diheintyddion cymeradwy"
       },
       "badgers": {
-        "question": "Pa fesurau rydych chi'n eu cymryd i leihau'r risg o haint gan fywyd gwyllt?",
-        "hint": "Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.",
+        "question": "Pa gamau ydych chi’n eu cymryd i leihau’r risg o gael eich heintio gan fywyd gwyllt?",
+        "hint": "Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.",
         "options": {
           "badgerProofFencing": {
-            "label": "Ffensio sy'n atal moch daear, fel ffensys weiren, gatiau alwminiwm solet a ffensys rheiliau neu ffensys trydan ôl-dynadwy"
+            "label": "Ffensys i atal moch daear, fel ffensys gwifrog, gatiau dalennog alwminiwm solet a ffensys rheilffordd neu ffensys trydanol sy’n gallu agor a chau"
           },
           "aluminiumFeedBins": {
-            "label": "Biniau bwydo alwminiwm"
+            "label": "Biniau alwminiwm i ddal bwyd anifeiliaid"
           },
           "limitAccessToBadgerHabitat": {
-            "label": "Cyfyngu mynediad i letrinau a thwlciau moch daear"
+            "label": "Cyfyngu ar fynediad at garthfeydd a brochfeydd moch daear"
           },
           "troughsAbove90cm": {
-            "label": "Cafnau bwyd a dŵr wedi'u codi uwchben 90cm"
+            "label": "Cafnau bwyd a diod wedi’u codi dros 90cm"
           },
           "securedFeedStores": {
-            "label": "Mae storfeydd bwyd yn ddiogel"
+            "label": "Storfeydd bwyd anifeiliaid wedi’u diogelu"
           },
           "licksOutOfReach": {
-            "label": "Llyfiadau mwynau yn cael eu cadw allan o gyrraedd bywyd gwyllt"
+            "label": "Cadw torthau mwynau allan o gyrraedd bywyd gwyllt"
           },
           "other": {
-            "label": "Mesurau eraill i leihau'r risg o haint"
+            "label": "Mesurau eraill i leihau’r risg o haint"
           }
         },
-        "guidanceIntro": "Os oes mesurau nad ydych yn eu cymryd ond yr hoffech ddysgu mwy amdanynt,",
-        "guidanceLinkText": "darllenwch y canllawiau ar y TB Hub",
+        "guidanceIntro": "Os oes mesurau nad ydych chi’n eu cymryd ond eich bod am gael rhagor o wybodaeth,",
+        "guidanceLinkText": "darllenwch y canllawiau ar yr Hwb TB",
         "guidanceSuffix": "(yn agor mewn tab newydd)."
       },
       "obligations": {
-        "question": "Bioddiogelwch ar eich fferm neu safle",
+        "question": "Bioddiogelwch ar eich fferm neu ar eich safle",
         "intro": "Rhaid i chi ateb y cwestiynau yn yr adran hon mor gywir ag y gallwch.",
-        "importance": "Mae'n bwysig eich bod yn treulio amser yn ystyried eich mesurau bioddiogelwch a'r camau rydych yn eu cymryd i atal lledaeniad TB.",
+        "importance": "Mae’n bwysig eich bod yn cymryd yr amser i ystyried eich mesurau bioddiogelwch a’r camau rydych chi’n eu cymryd i atal TB rhag lledaenu.",
         "vetReview": "Bydd milfeddyg yn adolygu eich atebion ac yn penderfynu ar ganlyniad eich cais.",
-        "guidance": "Canllawiau ar fioddiogelwch",
+        "guidance": "Canllawiau bioddiogelwch",
         "guidancePreLink": "Darllenwch y canllawiau GOV.UK ar",
-        "guidanceLink": "sut i warchod gwartheg rhag haint TB"
+        "guidanceLink": "sut i ddiogelu gwartheg rhag haint TB"
       },
       "dilutionRate": {
         "heading": "Cyfradd gwanhau diheintydd",
-        "question": "Cadarnhad o'r gyfradd gwanhau",
+        "question": "Cadarnhau’r gyfradd gwanhau",
         "validation": {
-          "empty": "Mae angen i chi dicio'r blwch cadarnhau"
+          "empty": "Mae angen i chi dicio’r blwch cadarnhau"
         },
         "answer": {
-          "undiluted": "Rwy'n cadarnhau bod y diheintydd yn cael ei ddefnyddio heb ei wanhau ar y fferm neu'r safle",
-          "diluted": "Rwy'n cadarnhau cyfradd gwanhau o 1:{{{dilutionRate}}} yn cael ei ddefnyddio ar y fferm neu'r safle",
-          "confirmationOption": "Rwy'n cadarnhau mai dyma'r gyfradd gwanhau a ddefnyddir ar y fferm neu'r safle"
+          "undiluted": "Rwy’n cadarnhau bod y diheintydd yn cael ei ddefnyddio heb ei wanhau ar y fferm neu’r safle",
+          "diluted": "Rwy’n cadarnhau cyfradd gwanhau o 1:{{{dilutionRate}}} yn cael ei defnyddio ar y fferm neu’r safle",
+          "confirmationOption": "Rwy’n cadarnhau mai dyma’r gyfradd gwanhau a ddefnyddir ar y fferm neu’r safle"
         },
         "page": {
-          "intro": "Yn ôl y gyfraith rhaid i chi ddefnyddio diheintydd a gymeradwywyd gan Defra pan fo achos o TB. Mae hyn yn cynnwys defnyddio'r gyfradd gwanhau gywir.",
+          "intro": "Yn ôl y gyfraith, rhaid i chi ddefnyddio diheintydd sydd wedi’i gymeradwyo gan Defra pan fydd brigiad o achosion o TB. Mae hyn yn cynnwys defnyddio’r gyfradd gwanhau gywir.",
           "approvedDiluted": "Y gyfradd gwanhau gymeradwy ar gyfer {{{disinfectant}}} yw 1:{{{dilutionRate}}}.",
           "approvedUndiluted": "Y gyfradd gwanhau gymeradwy ar gyfer {{{disinfectant}}} yw heb ei wanhau",
           "undiluted": "heb ei wanhau",
-          "explanation": "Mae hyn yn golygu am bob 1 {{{disinfectantUnit}}} o {{{disinfectant}}}, rydych yn ei ddefnyddio {{{dilutionRate}}} {{{dilutantUnit}}} o ddŵr.",
+          "explanation": "Mae hyn yn golygu, am bob 1 {{{disinfectantUnit}}} o {{{disinfectant}}}, rydych chi’n defnyddio {{{dilutionRate}}} {{{dilutantUnit}}} o ddŵr.",
           "units": {
-            "litres": "litrau",
-            "millilitres": "mililitrau",
+            "litres": "litr",
+            "millilitres": "mililitr",
             "litre": "litr",
             "gram": "gram"
           },
-          "selectFirst": "Rhaid i chi ddewis diheintydd cyn cadarnhau'r gyfradd gwanhau.",
-          "selectDisinfectantButton": "Dewiswch ddiheintydd"
+          "selectFirst": "Rhaid i chi ddewis diheintydd cyn cadarnhau’r gyfradd gwanhau.",
+          "selectDisinfectantButton": "Dewis diheintydd"
         }
       }
     },
     "home": {
-      "intro": "Defnyddiwch y gwasanaeth hwn i wneud cais am drwydded symud TB. Rhaid i chi gael trwydded cyn symud gwartheg i mewn i neu allan o fferm neu safle gyda chyfyngiadau TB.",
-      "checkExistingLicence": "Gwiriwch a yw APHA eisoes wedi anfon trwydded symud TB atoch cyn i chi wneud cais.",
-      "whoCanUseThisService": "Pwy all ddefnyddio'r gwasanaeth hwn",
-      "youCanUseThisService": "Gallwch ddefnyddio'r gwasanaeth hwn i wneud cais am drwydded os ydych yn symud gwartheg:",
+      "intro": "Defnyddiwch y gwasanaeth hwn i wneud cais am drwydded symud TB. Rhaid i chi gael trwydded cyn symud gwartheg i fferm neu safle sydd â chyfyngiadau TB neu oddi arnynt.",
+      "checkExistingLicence": "Cadarnhewch a yw APHA eisoes wedi anfon trwydded symud TB atoch cyn i chi wneud cais.",
+      "whoCanUseThisService": "Pwy all ddefnyddio’r gwasanaeth hwn",
+      "youCanUseThisService": "Gallwch ddefnyddio’r gwasanaeth hwn i wneud cais am drwydded os ydych chi’n symud gwartheg:",
       "movingCattleReasons": {
-        "reason-1": "o fferm neu farchnad dirwystr i fferm neu safle cyfyngedig TB",
-        "reason-2": "o fferm neu safle cyfyngedig TB i:",
+        "reason-1": "o fferm neu farchnad heb gyfyngiadau i fferm neu safle dan gyfyngiadau TB",
+        "reason-2": "o fferm neu safle dan gyfyngiadau TB i:",
         "reason-2-options": {
-          "option-1": "fferm neu safle cyfyngedig TB",
-          "option-2": "uned bwrcasu gymeradwy (AFU), gan gynnwys wedi'i wella â phori (AFUE)",
-          "option-3": "lladd neu gasgliad lladd TB (marchnad goch), oni bai ei fod wedi'i gwmpasu gan drwydded gyffredinol",
-          "option-4": "gwerthiant TB penodol (marchnad oren)"
+          "option-1": "fferm neu safle dan gyfyngiadau TB",
+          "option-2": "uned besgi gymeradwy (AFU), gan gynnwys rhai uwch gyda thir pori (AFUE)",
+          "option-3": "lladd-dy neu gasgliad cigydda TB (marchnad goch), oni bai fod trwydded gyffredinol yn cwmpasu hyn",
+          "option-4": "arwerthiant TB penodedig (marchnad oren)"
         },
         "reason-3": "o AFU (gan gynnwys AFUE) i AFU (gan gynnwys AFUE)"
       },
       "whenYouDoNotNeedThisService": "Pryd nad oes angen y gwasanaeth hwn arnoch",
-      "generalLicenceNotice": "Nid oes angen i chi wneud cais os yw trwydded gyffredinol eisoes yn caniatáu'r symudiad.",
-      "generalLicenceCheck": "Gwiriwch y drwydded gyffredinol a anfonodd APHA atoch pan osodwyd eich buches dan gyfyngiad TB. Bydd trwydded gyffredinol yn caniatáu i chi symud gwartheg:",
+      "generalLicenceNotice": "Does dim rhaid i chi wneud cais os yw trwydded gyffredinol eisoes yn caniatáu’r symud.",
+      "generalLicenceCheck": "Edrychwch ar y drwydded gyffredinol a anfonodd APHA atoch pan roddwyd eich buches dan gyfyngiadau TB. Bydd trwydded gyffredinol yn caniatáu i chi symud gwartheg:",
       "generalLicenceMovements": {
-        "movement-1": "yn uniongyrchol i gael eu lladd",
-        "movement-2": "drwy gasgliad lladd TB (marchnad goch) os cafodd ei chyhoeddi ar ôl 30 Medi 2024"
+        "movement-1": "yn syth i’w lladd",
+        "movement-2": "drwy gasgliad cigydda TB (marchnad goch) os cafodd ei chyhoeddi ar ôl 30 Medi 2024"
       },
-      "movingBetweenRestrictedPremises": "Symud gwartheg rhwng ffermydd neu safleoedd cyfyngedig TB",
-      "movingBetweenRestrictedPremisesIntro": "Os yw gwartheg yn symud o fferm neu safle cyfyngedig TB i fferm neu safle cyfyngedig TB arall, rhaid i'r fferm neu'r safle cyrchfan wneud cais am y drwydded. Mae hyn oherwydd bod angen manylion arnom am eu gweithdrefnau bioddiogelwch TB.",
-      "cannotApplyIntro": "Os na all y fferm neu'r safle cyrchfan wneud cais, defnyddiwch",
+      "movingBetweenRestrictedPremises": "Symud gwartheg rhwng ffermydd neu safleoedd dan gyfyngiadau TB",
+      "movingBetweenRestrictedPremisesIntro": "Os yw gwartheg yn symud o fferm neu safle dan gyfyngiadau TB i fferm neu safle arall dan gyfyngiadau TB, rhaid i’r fferm neu’r safle cyrchfan wneud cais am y drwydded. Y rheswm am hyn yw bod angen manylion arnom am eu gweithdrefnau bioddiogelwch TB.",
+      "cannotApplyIntro": "Os nad yw’r fferm neu’r safle cyrchfan yn gallu gwneud cais, defnyddiwch",
       "cannotApplyLinkText": "y ffurflen gais hon",
       "cannotApplySuffix": "yn lle hynny.",
-      "beforeYouStart": "Cyn i chi ddechrau",
+      "beforeYouStart": "Cyn I chi ddechrau",
       "guidanceIntro": "Darllenwch y canllawiau:",
-      "guidanceLinkText": "Twbercwlosis Buchol: profi eich gwartheg yn Lloegr",
+      "guidanceLinkText": "TB buchol: profi eich gwartheg yn Lloegr",
       "cannotProcessIf": "Ni all APHA brosesu eich cais os:",
       "cannotProcessReasons": {
-        "reason-1": "oes adweithyddion yn dal ar eich fferm neu safle",
-        "reason-2": "oes gwartheg yn aros am ganlyniadau prawf croen neu waed TB",
-        "reason-3": "yw profi TB yn hwyr"
+        "reason-1": "yw’r adweithyddion yn dal ar eich fferm neu’ch safle",
+        "reason-2": "yw’r gwartheg yn aros am ganlyniadau profion gwaed neu groen TB",
+        "reason-3": "nad ydych wedi cynnal eich profion TB o hyd"
       },
-      "contactVet": "Cysylltwch â'ch milfeddyg os nad ydych yn siŵr a yw canlyniadau'r prawf wedi'u cyflwyno. Gall oedi ddigwydd os nad yw APHA wedi'u derbyn.",
-      "whatYouNeedToApply": "Beth sydd angen arnoch i wneud cais",
-      "youWillNeed": "Bydd angen arnoch:",
+      "contactVet": "Cysylltwch â’ch milfeddyg os nad ydych chi’n siŵr a yw canlyniadau’r profion wedi cael eu cyflwyno. Gall oedi ddigwydd os nad yw APHA wedi’u derbyn.",
+      "whatYouNeedToApply": "Beth sydd ei angen arnoch i wneud cais",
+      "youWillNeed": "Bydd angen y canlynol arnoch:",
       "requirements": {
-        "requirement-1": "rif daliad plwyf sirol (CPH) a chyfeiriad y lle mae'r gwartheg yn symud ohono",
-        "requirement-2": "rif CPH a manylion ynghylch ble mae'r gwartheg yn symud iddo (er enghraifft, y math o farchnad)",
-        "requirement-3": "gyfeiriad e-bost rydych am i'r drwydded gael ei anfon ato"
+        "requirement-1": "rhif a chyfeiriad daliad y plwyf sirol (CPH) y mae’r gwartheg yn symud ohono",
+        "requirement-2": "rhif CPH a manylion i ble y mae’r gwartheg yn symud (er enghraifft, y math o farchnad)",
+        "requirement-3": "cyfeiriad e-bost ar gyfer anfon y drwydded iddo"
       },
-      "movingOntoFarm": "Os yw gwartheg yn symud i mewn i'ch fferm, rhaid i chi hefyd:",
+      "movingOntoFarm": "Os oes gwartheg yn symud i’ch fferm, rhaid i chi hefyd wneud y canlynol:",
       "movingOntoFarmRequirements": {
-        "requirement-1": "ddarparu manylion am eich gweithdrefnau bioddiogelwch TB",
-        "requirement-2": "lwytho map bioddiogelwch i fyny"
+        "requirement-1": "rhoi manylion eich gweithdrefnau bioddiogelwch TB",
+        "requirement-2": "lanlwytho map bioddiogelwch"
       },
       "getHelp": "Cael help",
-      "applicationProcessingTime": "Gall geisiadau gymryd hyd at 5 diwrnod gwaith i'w prosesu.",
-      "processingDelay": "Gall gymryd mwy o amser os oes angen gwiriadau milfeddygol neu os oes angen mwy o wybodaeth arnom.",
-      "callUs": "Ffoniwch 03000 200 301 a dewiswch yr opsiwn ar gyfer TB mewn anifeiliaid.",
-      "openingHours": "Mae'r llinellau ar agor o ddydd Llun i ddydd Gwener, 8:30am i 5pm."
+      "applicationProcessingTime": "Gall gymryd hyd at 5 diwrnod gwaith i brosesu ceisiadau.",
+      "processingDelay": "Gall gymryd mwy o amser os oes angen archwiliadau milfeddygol, neu os oes angen gwybodaeth arnom.",
+      "callUs": "Ffoniwch 03000 200 301 a dewis yr opsiwn ar gyfer TB mewn anifeiliaid.",
+      "openingHours": "Mae llinellau ar agor o ddydd Llun i ddydd Gwener, rhwng 8:30am a 5pm."
     },
     "taskList": {
       "title": "Eich cais am drwydded symud Twbercwlosis Buchol (TB)",
@@ -1074,45 +1074,45 @@
     "biosecurityMap": {
       "title": "Map bioddiogelwch",
       "uploadPlan": {
-        "question": "Llwythwch fap bioddiogelwch i fyny",
+        "question": "Lanlwytho map bioddiogelwch",
         "mapUploaded": "Map wedi'i lwytho i fyny",
         "skipped": "Colli map bioddiogelwch",
-        "intro": "Mae angen i chi lwytho map o'r fferm neu'r safle i fyny.",
-        "preference": "Mae'n well gennym fap clir a manwl, megis map Google gydag anodiadau neu fap wedi'i baratoi ymlaen llaw gan asiant neu syrfëwr.",
+        "intro": "Mae angen i chi lanlwytho map o’r fferm neu’r safle.",
+        "preference": "Mae’n well gennym fap clir a manwl, fel map Google gydag anodiadau neu fap wedi’i baratoi ymlaen llaw gan asiant neu syrfëwr.",
         "itNeedsToInclude": "Mae angen iddo gynnwys:",
-        "isolationLocation": "lle bydd y gwartheg sy'n dod i mewn yn cael eu hynysu",
-        "residentAndNeighbouringCattle": "lleoliad y gwartheg preswyl a gwartheg cyfagos",
-        "minimumDistances": "pellterau lleiaf rhwng y gwartheg sy'n dod i mewn ac unrhyw wartheg preswyl a chyfagos",
-        "cattleMovements": "symudiadau'r gwartheg, gan gynnwys lle byddant yn pori, yn cael eu godro, ac yn cael eu llwytho",
-        "handlingFacility": "lleoliad y cyfleuster trin",
-        "manureStorage": "lleoliad storio tail neu slyri",
-        "biosecurityPoints": "lleoliad pwyntiau bioddiogelwch, gan gynnwys ffensio sy'n atal moch daear",
-        "fileRequirements": "Rhaid i'r ffeil a ddewiswyd fod yn PNG, JPEG, JPG neu PDF ac yn llai na 10 MB.",
-        "uploading": "Llwytho'r map bioddiogelwch i fyny",
-        "uploadingSubTitle": "Gall hyn gymryd ychydig funudau.",
-        "uploadFile": "Llwytho ffeil",
+        "isolationLocation": "lle bydd y gwartheg sy’n dod i mewn yn cael eu gwahanu",
+        "residentAndNeighbouringCattle": "lleoliad y gwartheg preswyl a’r gwartheg cyfagos",
+        "minimumDistances": "y pellter lleiaf rhwng y gwartheg sy’n dod i mewn ac unrhyw wartheg preswyl a gwartheg cyfagos",
+        "cattleMovements": "symudiadau’r gwartheg, gan gynnwys lle byddant yn pori, yn cael eu godro, ac yn cael eu llwytho",
+        "handlingFacility": "lleoliad y cyfleuster trin a thrafod",
+        "manureStorage": "lleoliad y storfa gwrtaith neu slyri",
+        "biosecurityPoints": "lleoliad mannau bioddiogelwch, gan gynnwys ffensys atal moch daear",
+        "fileRequirements": "Rhaid i’r ffeil a ddewisir fod yn PNG, JPEG, JPG neu’n PDF ac yn llai na 10 MB.",
+        "uploading": "Lanlwytho’r map bioddiogelwch",
+        "uploadingSubTitle": "Gall hyn gymryd rhai munudau.",
+        "uploadFile": "Lanlwytho ffeil",
         "chooseFile": "Dewis ffeil",
         "dropFile": "neu ollwng ffeil",
-        "dropZoneEntered": "Mewnosodwyd y parth cwympo",
-        "dropZoneLeft": "Gadael y parth cwympo",
-        "noFile": "Dim ffeil wedi'i dewis",
+        "dropZoneEntered": "Wedi cyrraedd y man gollwng",
+        "dropZoneLeft": "Wedi gadael y man gollwng",
+        "noFile": "Dim ffeil wedi ei dewis",
         "validation": {
           "required": "Mae angen i chi lwytho eich map bioddiogelwch i fyny"
         },
         "errorCodes": {
-          "FILE_VIRUS": "Mae'r ffeil yn cynnwys firws",
+          "FILE_VIRUS": "Mae’r ffeil a ddewiswyd yn cynnwys feirws",
           "FILE_EMPTY": "Mae'r ffeil a ddewiswyd yn wag",
-          "FILE_TOO_LARGE": "Rhaid i'r ffeil fod yn llai na 10 MB",
-          "FILE_INVALID_TYPE": "Rhaid i'r ffeil fod yn PNG, JPEG neu PDF",
-          "FILE_UPLOAD_FAILED": "Ni ellir llwytho'r ffeil i fyny - ceisiwch eto",
-          "FILE_DOWNLOAD_FAILED": "Ni ellir lawrlwytho'r ffeil"
+          "FILE_TOO_LARGE": "Rhaid i’r ffeil a ddewiswyd fod yn llai na 10 MB",
+          "FILE_INVALID_TYPE": "Rhaid i'r ffeil a ddewiswyd fod yn PNG, JPEG neu’n PDF",
+          "FILE_UPLOAD_FAILED": "Doedd dim modd lanlwytho’r ffeil a ddewiswyd - rhowch gynnig arall arni",
+          "FILE_DOWNLOAD_FAILED": "Doedd dim modd lawrlwytho’r ffeil a ddewiswyd"
         }
       },
       "sizeError": {
         "title": "Problem wrth lwytho'r map bioddiogelwch",
-        "emailInstruction": "Rhaid i chi e-bostio eich map bioddiogelwch i csc.tblicensing@apha.gov.uk",
-        "cphInstruction": "Yn eich e-bost cynhwyswch eich rhif daliad plwyf sirol (CPH).",
-        "processingNotice": "Ni ellir prosesu eich cais nes i ni dderbyn eich map bioddiogelwch."
+        "emailInstruction": "Rhaid i chi anfon eich map bioddiogelwch drwy e-bost i csc.tblicensing@apha.gov.uk",
+        "cphInstruction": "Yn eich e-bost, cofiwch gynnwys rhif eich daliad plwyf sirol (CPH).",
+        "processingNotice": "Ni ellir prosesu eich cais nes byddwn yn derbyn eich map bioddiogelwch."
       }
     },
     "licence": {
@@ -1129,7 +1129,7 @@
         }
       },
       "ownerFullName": {
-        "question": "Beth yw enw'r person a gofrestrwyd fel ceidwad yr anifeiliaid?",
+        "question": "Beth yw enw’r person a gofrestrwyd fel ceidwad yr anifeiliaid?",
         "validation": {
           "firstName": {
             "empty": "Nodwch enw cyntaf y person a gofrestrwyd fel ceidwad yr anifeiliaid"
@@ -1140,7 +1140,7 @@
         }
       },
       "fullNameFuture": {
-        "question": "Beth yw enw'r person a fydd yn geidwad cofrestredig yr anifeiliaid?",
+        "question": "Beth yw enw’r person a fydd yn geidwad cofrestredig yr anifeiliaid?",
         "validation": {
           "firstName": {
             "empty": "Nodwch enw cyntaf y person a fydd yn geidwad cofrestredig yr anifeiliaid"
@@ -1151,29 +1151,26 @@
         }
       },
       "emailAddress": {
-        "question": "Pa gyfeiriad e-bost hoffech chi i'r drwydded gael ei hanfon ato?",
+        "question": "I ba gyfeiriad e-bost hoffech chi i’r drwydded gael ei hanfon?",
         "validation": {
           "pattern": "Nodwch gyfeiriad e-bost yn y fformat cywir, fel enw@enghraifft.com",
           "maxLength": "Nodwch gyfeiriad e-bost yn y fformat cywir, fel enw@enghraifft.com",
-          "empty": "Nodwch y cyfeiriad e-bost yr hoffech i'r drwydded gael ei hanfon ato"
+          "empty": "Rhowch y cyfeiriad e-bost yr hoffech i’r drwydded gael ei hanfon iddo"
         }
       },
       "destinationEmailAddress": {
         "question": "Beth yw eich cyfeiriad e-bost?",
         "validation": {
-          "empty": "Nodwch eich cyfeiriad e-bost"
+          "empty": "Rhowch eich cyfeiriad e-bost"
         }
       },
       "originEmailAddress": {
-        "question": "Beth yw cyfeiriad e-bost y safle tarddiad?",
+        "question": "Beth yw’r cyfeiriad e-bost ar gyfer y safle gwreiddiol?",
         "validation": {
-          "empty": "Nodwch gyfeiriad e-bost y safle tarddiad"
+          "empty": "Rhowch y cyfeiriad e-bost ar gyfer y safle gwreiddiol"
         }
       },
-      "checkAnswers": "Gwiriwch eich atebion cyn i chi barhau â'ch cais"
-    },
-    "submit": {
-      "confirmationTitle": "Eich cais am drwydded symud clefyd anifeiliaid"
+      "checkAnswers": "Gwiriwch eich atebion cyn bwrw ymlaen â’ch cais"
     }
   },
   "fmd": {
@@ -1212,8 +1209,8 @@
       "moveToSlaughter": {
         "question": "A yw'r anifeiliaid yn symud i gael eu lladd?",
         "options": {
-          "yes": "Iawn",
-          "no": "Na"
+          "yes": "Ydw",
+          "no": "Nac ydw"
         },
         "validation": {
           "empty": "Dewiswch a yw'r anifeiliaid yn symud i gael eu lladd"
@@ -1319,16 +1316,16 @@
         "question": "Sawl anifail rydych chi'n bwriadu eu symud?",
         "validation": {
           "empty": "Nodwch sawl anifail rydych chi'n bwriadu eu symud",
-          "max": "Nodwch rif %{value} neu is",
-          "min": "Nodwch rif %{value} neu uwch"
+          "max": "Nodwch rif {{value}} neu is",
+          "min": "Nodwch rif {{value}} neu uwch"
         }
       },
       "slaughteredNumber": {
         "question": "Sawl anifail fydd yn cael eu lladd?",
         "validation": {
           "empty": "Nodwch sawl anifail fydd yn cael eu lladd",
-          "max": "Nodwch rif %{value} neu is",
-          "min": "Nodwch rif %{value} neu uwch"
+          "max": "Nodwch rif {{value}} neu is",
+          "min": "Nodwch rif {{value}} neu uwch"
         }
       },
       "movementOnExit": {
@@ -1404,10 +1401,10 @@
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         },
         "validation": {
@@ -1504,7 +1501,7 @@
         "question": "A ydych chi'n symud y celanedd?",
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "noThirdParty": {
             "label": "Na, bydd trydydd parti yn eu symud"
@@ -1518,10 +1515,10 @@
         "question": "A ydych chi'n gwybod cyfeiriad y safle cyrchfan?",
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         },
         "validation": {
@@ -1532,10 +1529,10 @@
         "question": "A oes gan y safle cyrchfan rif daliad plwyf sirol (CPH)?",
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         },
         "validation": {
@@ -1554,10 +1551,10 @@
         },
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         },
         "validation": {
@@ -1721,10 +1718,10 @@
         "question": "A fydd y symudiad yn cael ei ailadrodd o fewn cyfnod o 2 wythnos?",
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "no": {
-            "label": "Na"
+            "label": "Nac ydw"
           }
         },
         "errors": {
@@ -1847,7 +1844,7 @@
         "question": "A fyddwch chi'n gwaredu'r anifail cyfan?",
         "options": {
           "yes": {
-            "label": "Iawn"
+            "label": "Ydw"
           },
           "noPartsOnly": {
             "label": "Na, dim ond rhannau o'r anifail (fel sgil-gynhyrchion anifeiliaid)"

@@ -103,7 +103,7 @@ class TaskListPage extends Page {
     )
     await this.verifyStatus({
       position: 1,
-      taskTitle: 'Tarddiad y symudiad',
+      taskTitle: 'Tarddiad y symud',
       expectedStatus: 'Anghyflawn'
     })
     await page.validateElementVisibleAndText(

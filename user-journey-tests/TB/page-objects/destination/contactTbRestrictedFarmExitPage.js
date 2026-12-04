@@ -14,8 +14,8 @@ class ContactTbRestrictedFarmExitPage extends Page {
         "Mae angen i chi gysylltu â'r fferm gyfyngedig TB y mae'r anifeiliaid yn symud iddi",
       welsh: [
         'cyfrifoldeb y fferm honno yw gwneud cais am drwydded.',
-        "Mae angen i ni wybod manylion am eu harferion bioddiogelwch er mwyn prosesu'r drwydded.",
-        'Os na all y fferm gyrchfan wneud cais, llenwch a'
+        'I brosesu’r drwydded, mae angen i ni gael manylion eu harferion bioddiogelwch.',
+        'Os na all y fferm gyrchfan wneud cais, llenwch'
       ],
       english: [
         'responsibility of',
@@ -27,7 +27,7 @@ class ContactTbRestrictedFarmExitPage extends Page {
         {
           selector: 'main a',
           href: 'https://www.gov.uk/government/publications/tb-movement-licence-moving-animals-between-restricted-premises-in-england',
-          text: 'anfonwch y ffurflen gais hon i APHA (yn agor mewn tab newydd)'
+          text: 'y ffurflen gais hon a’i hanfon at APHA (yn agor mewn tab newydd)'
         }
       ]
     })

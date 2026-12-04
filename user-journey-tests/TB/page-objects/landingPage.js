@@ -4,7 +4,7 @@ import { Page } from './page.js'
 import * as page from '../helpers/page.js'
 
 const pageHeadingAndTitle = 'Move animals under disease controls'
-const welshPageHeadingAndTitle = 'Symud anifeiliaid dan reolaethau clefydau'
+const welshPageHeadingAndTitle = 'Symud anifeiliaid o dan reolaethau clefydau'
 
 class LandingPage extends Page {
   pagePath = '/'
@@ -37,14 +37,16 @@ class LandingPage extends Page {
       this.introText,
       'Defnyddiwch y gwasanaeth hwn i wneud cais am drwydded symud TB.'
     )
-    await this.verifyFeedbackLink('rhoi eich adborth (yn agor mewn tab newydd)')
+    await this.verifyFeedbackLink(
+      'rhowch eich adborth (yn agor mewn tab newydd)'
+    )
     await page.validateElementVisibleAndText(
       this.getFeedbackBannerText(),
-      "Mae hwn yn wasanaeth newydd. Helpwch ni i'w wella a rhoi eich adborth (yn agor mewn tab newydd)."
+      'Mae hwn yn wasanaeth newydd. Helpwch ni i’w wella a rhowch eich adborth (yn agor mewn tab newydd).'
     )
     await page.validateElementVisibleAndText(
       this.getHelpFooterText(),
-      "Os oes angen help arnoch gyda'r gwasanaeth gallwch ffonio 03000 200 301."
+      'Os oes angen help arnoch gyda’r gwasanaeth, ffoniwch 03000 200 301.'
     )
   }
 

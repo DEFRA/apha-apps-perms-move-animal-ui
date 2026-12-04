@@ -12,7 +12,7 @@ class PrivacyPage extends Page {
     await super.verifyPolicyTranslations(
       () => this.getPrivacyFooterLink(),
       'Polisi Preifatrwydd',
-      "Mae'r hysbysiad preifatrwydd yn cwmpasu holl waith",
+      'Mae’r hysbysiad preifatrwydd yn cynnwys holl waith',
       'The privacy notice covers all of Animal and Plant Health Agency’s work.',
       'Preifatrwydd'
     )

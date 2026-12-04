@@ -203,13 +203,13 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <p>
-          Yn ôl y gyfraith rhaid i chi ddefnyddio diheintydd a gymeradwywyd gan Defra pan fo achos o TB. Mae hyn yn cynnwys defnyddio'r gyfradd gwanhau gywir.
+          Yn ôl y gyfraith, rhaid i chi ddefnyddio diheintydd sydd wedi’i gymeradwyo gan Defra pan fydd brigiad o achosion o TB. Mae hyn yn cynnwys defnyddio’r gyfradd gwanhau gywir.
         </p>
         <p>
             Y gyfradd gwanhau gymeradwy ar gyfer Agrichlor yw 1:10.
         </p>
           <p>
-            Mae hyn yn golygu am bob 1 litr o Agrichlor, rydych yn ei ddefnyddio 10 litrau o ddŵr.
+            Mae hyn yn golygu, am bob 1 litr o Agrichlor, rydych chi’n defnyddio 10 litr o ddŵr.
           </p>
       </div>
     </div>
@@ -222,13 +222,13 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
 <div class="govuk-form-group">
   <fieldset class="govuk-fieldset">
   <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-    Cadarnhad o'r gyfradd gwanhau
+    Cadarnhau’r gyfradd gwanhau
   </legend>
   <div class="govuk-checkboxes" data-module="govuk-checkboxes">
     <div class="govuk-checkboxes__item">
       <input class="govuk-checkboxes__input" id="dilutionRate" name="dilutionRate" type="checkbox" value="10" data-testid="dilutionRateConfirmed-checkbox">
       <label class="govuk-label govuk-checkboxes__label" for="dilutionRate">
-        Rwy'n cadarnhau cyfradd gwanhau o 1:10 yn cael ei ddefnyddio ar y fferm neu'r safle
+        Rwy’n cadarnhau cyfradd gwanhau o 1:10 yn cael ei defnyddio ar y fferm neu’r safle
       </label>
     </div>
   </div>
@@ -236,7 +236,7 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
 </div>
 
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>
@@ -255,13 +255,13 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <p>
-          Yn ôl y gyfraith rhaid i chi ddefnyddio diheintydd a gymeradwywyd gan Defra pan fo achos o TB. Mae hyn yn cynnwys defnyddio'r gyfradd gwanhau gywir.
+          Yn ôl y gyfraith, rhaid i chi ddefnyddio diheintydd sydd wedi’i gymeradwyo gan Defra pan fydd brigiad o achosion o TB. Mae hyn yn cynnwys defnyddio’r gyfradd gwanhau gywir.
         </p>
         <p>
             Y gyfradd gwanhau gymeradwy ar gyfer Interkokask yw 1:150.
         </p>
           <p>
-            Mae hyn yn golygu am bob 1 gram o Interkokask, rydych yn ei ddefnyddio 150 mililitrau o ddŵr.
+            Mae hyn yn golygu, am bob 1 gram o Interkokask, rydych chi’n defnyddio 150 mililitr o ddŵr.
           </p>
       </div>
     </div>
@@ -274,13 +274,13 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
 <div class="govuk-form-group">
   <fieldset class="govuk-fieldset">
   <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-    Cadarnhad o'r gyfradd gwanhau
+    Cadarnhau’r gyfradd gwanhau
   </legend>
   <div class="govuk-checkboxes" data-module="govuk-checkboxes">
     <div class="govuk-checkboxes__item">
       <input class="govuk-checkboxes__input" id="dilutionRate" name="dilutionRate" type="checkbox" value="150" data-testid="dilutionRateConfirmed-checkbox">
       <label class="govuk-label govuk-checkboxes__label" for="dilutionRate">
-        Rwy'n cadarnhau cyfradd gwanhau o 1:150 yn cael ei ddefnyddio ar y fferm neu'r safle
+        Rwy’n cadarnhau cyfradd gwanhau o 1:150 yn cael ei defnyddio ar y fferm neu’r safle
       </label>
     </div>
   </div>
@@ -288,7 +288,7 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
 </div>
 
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>
@@ -307,7 +307,7 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <p>
-          Yn ôl y gyfraith rhaid i chi ddefnyddio diheintydd a gymeradwywyd gan Defra pan fo achos o TB. Mae hyn yn cynnwys defnyddio'r gyfradd gwanhau gywir.
+          Yn ôl y gyfraith, rhaid i chi ddefnyddio diheintydd sydd wedi’i gymeradwyo gan Defra pan fydd brigiad o achosion o TB. Mae hyn yn cynnwys defnyddio’r gyfradd gwanhau gywir.
         </p>
         <p>
             Y gyfradd gwanhau gymeradwy ar gyfer Undiluted Mock yw heb ei wanhau
@@ -323,13 +323,13 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
 <div class="govuk-form-group">
   <fieldset class="govuk-fieldset">
   <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-    Cadarnhad o'r gyfradd gwanhau
+    Cadarnhau’r gyfradd gwanhau
   </legend>
   <div class="govuk-checkboxes" data-module="govuk-checkboxes">
     <div class="govuk-checkboxes__item">
       <input class="govuk-checkboxes__input" id="dilutionRate" name="dilutionRate" type="checkbox" value="0" data-testid="dilutionRateConfirmed-checkbox">
       <label class="govuk-label govuk-checkboxes__label" for="dilutionRate">
-        Rwy'n cadarnhau bod y diheintydd yn cael ei ddefnyddio heb ei wanhau ar y fferm neu'r safle
+        Rwy’n cadarnhau bod y diheintydd yn cael ei ddefnyddio heb ei wanhau ar y fferm neu’r safle
       </label>
     </div>
   </div>
@@ -337,7 +337,7 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
 </div>
 
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>
@@ -356,12 +356,12 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <p>
-          Rhaid i chi ddewis diheintydd cyn cadarnhau'r gyfradd gwanhau.
+          Rhaid i chi ddewis diheintydd cyn cadarnhau’r gyfradd gwanhau.
         </p>
       </div>
     </div>
     <a href="/biosecurity/disinfectant" role="button" draggable="false" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Dewiswch ddiheintydd
+  Dewis diheintydd
 </a>
         "
 `;
@@ -376,12 +376,12 @@ exports[`DisinfectantDilutionPage disinfectantDilutionPage.content.welsh should 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <p>
-          Rhaid i chi ddewis diheintydd cyn cadarnhau'r gyfradd gwanhau.
+          Rhaid i chi ddewis diheintydd cyn cadarnhau’r gyfradd gwanhau.
         </p>
       </div>
     </div>
     <a href="/biosecurity/disinfectant" role="button" draggable="false" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Dewiswch ddiheintydd
+  Dewis diheintydd
 </a>
         "
 `;

@@ -370,7 +370,7 @@
       },
       "fiftyPercentWarning": {
         "title": "Reduction in TB compensation",
-        "reductionWarning": "Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50% reduction in compensation.",
+        "reductionWarning": "Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50%% reduction in compensation.",
         "doesNotApply": "This does not apply if:",
         "exceptions": {
           "exception-1": "the destination herd is registered to a Bovine TB health scheme. Accreditation from the Cattle Health Certification Standards (CHECS) must be in place before the breakdown began",
@@ -1316,16 +1316,16 @@
         "question": "How many animals are you planning to move?",
         "validation": {
           "empty": "Enter how many animals you are planning to move",
-          "max": "Enter a number %{value} or below",
-          "min": "Enter a number %{value} or above"
+          "max": "Enter a number {{value}} or below",
+          "min": "Enter a number {{value}} or above"
         }
       },
       "slaughteredNumber": {
         "question": "How many animals will be slaughtered?",
         "validation": {
           "empty": "Enter how many animals will be slaughtered",
-          "max": "Enter a number %{value} or below",
-          "min": "Enter a number %{value} or above"
+          "max": "Enter a number {{value}} or below",
+          "min": "Enter a number {{value}} or above"
         }
       },
       "movementOnExit": {

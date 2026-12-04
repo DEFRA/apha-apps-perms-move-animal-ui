@@ -75,12 +75,12 @@ exports[`OriginAddressPage originFarmAddressPage.content.welsh should render exp
 <fieldset class="govuk-fieldset">
   <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
     <h1 class="govuk-fieldset__heading">
-      Beth yw cyfeiriad y fferm neu'r safle y mae'r anifeiliaid yn symud oddi arno?
+      Beth yw cyfeiriad y fferm neu’r safle y mae’r anifeiliaid yn symud oddi arnynt?
     </h1>
   </legend>
   <div class="govuk-form-group">
   <label class="govuk-label" for="addressLine1">
-    Nodwch linell gyfeiriad 1
+    Llinell cyfeiriad 1
   </label>
   <input class="govuk-input" id="addressLine1" name="addressLine1" type="text" autocomplete="address-line1">
 </div>
@@ -88,7 +88,7 @@ exports[`OriginAddressPage originFarmAddressPage.content.welsh should render exp
 
   <div class="govuk-form-group">
   <label class="govuk-label" for="addressLine2">
-    Nodwch linell gyfeiriad 2 (dewisol)
+    Llinell cyfeiriad 2 (dewisol)
   </label>
   <input class="govuk-input" id="addressLine2" name="addressLine2" type="text" autocomplete="address-line2">
 </div>
@@ -96,7 +96,7 @@ exports[`OriginAddressPage originFarmAddressPage.content.welsh should render exp
 
   <div class="govuk-form-group">
   <label class="govuk-label" for="addressTown">
-    Nodwch dref neu ddinas
+    Tref neu ddinas
   </label>
   <input class="govuk-input govuk-!-width-two-thirds" id="addressTown" name="addressTown" type="text" autocomplete="address-level2">
 </div>
@@ -120,7 +120,7 @@ exports[`OriginAddressPage originFarmAddressPage.content.welsh should render exp
 
 </fieldset>
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>

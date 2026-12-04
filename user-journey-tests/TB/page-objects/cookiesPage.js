@@ -11,7 +11,7 @@ class CookiesPage extends Page {
     await super.verifyPolicyTranslations(
       () => this.getCookiesFooterLink(),
       'Cwcis',
-      "Mae cwcis yn ffeiliau bach sy'n cael eu cadw",
+      "Ffeiliau bach yw cwcis sydd wedi'u cadw",
       'Cookies are small files saved on your phone'
     )
   }

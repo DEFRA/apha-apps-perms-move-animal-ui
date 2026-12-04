@@ -14,12 +14,12 @@ import { loginAndSaveSession } from '../helpers/authSessionManager.js'
 import signInPage from '../page-objects/signInPage.js'
 import privacyPage from '../page-objects/privacyPage.js'
 
-const welshPageHeadingAndTitle = 'Symud anifeiliaid dan reolaethau clefydau'
-const welshFeedback = 'rhoi eich adborth (yn agor mewn tab newydd)'
+const welshPageHeadingAndTitle = 'Symud anifeiliaid o dan reolaethau clefydau'
+const welshFeedback = 'rhowch eich adborth (yn agor mewn tab newydd)'
 const welshFeedbackBanner =
-  "Mae hwn yn wasanaeth newydd. Helpwch ni i'w wella a rhoi eich adborth (yn agor mewn tab newydd)."
+  'Mae hwn yn wasanaeth newydd. Helpwch ni i’w wella a rhowch eich adborth (yn agor mewn tab newydd).'
 const welshHelpText =
-  "Os oes angen help arnoch gyda'r gwasanaeth gallwch ffonio 03000 200 301."
+  'Os oes angen help arnoch gyda’r gwasanaeth, ffoniwch 03000 200 301.'
 
 const expectedLinks = [
   'https://www.gov.uk/',

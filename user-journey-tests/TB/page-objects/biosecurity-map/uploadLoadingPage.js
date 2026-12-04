@@ -11,7 +11,7 @@ class UploadLoadingPage extends Page {
   async verifyWelshTranslation() {
     await validateElementVisibleAndText(
       this.getPageHeading(),
-      "Llwytho'r map bioddiogelwch i fyny"
+      'Lanlwytho’r map bioddiogelwch'
     )
   }
 }

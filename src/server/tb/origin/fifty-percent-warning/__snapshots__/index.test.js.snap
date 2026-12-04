@@ -6,21 +6,18 @@ exports[`FiftyPercentWarningPage should render the expected content 1`] = `
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">Reduction in TB compensation</h1>
       <p>
-        Animals that enter a TB breakdown herd and are later removed as TB
-        reactors or direct contacts before the herd is officially TB-free will
-        receive a 50% reduction in compensation.
+        Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50% reduction in compensation.
       </p>
 
-      <p>This does not apply if:</p>
+      <p>
+        This does not apply if:
+      </p>
       <ul class="govuk-list govuk-list--bullet">
         <li>
-          the destination herd is registered to a Bovine TB health scheme.
-          Accreditation from the Cattle Health Certification Standards (CHECS)
-          must be in place before the breakdown began
+          the destination herd is registered to a Bovine TB health scheme. Accreditation from the Cattle Health Certification Standards (CHECS) must be in place before the breakdown began
         </li>
         <li>
-          the animals are moving to any type of approved or licenced finishing
-          unit, or to a TB isolation unit
+          the animals are moving to any type of approved or licenced finishing unit, or to a TB isolation unit
         </li>
       </ul>
       <p>
@@ -31,6 +28,41 @@ exports[`FiftyPercentWarningPage should render the expected content 1`] = `
       <form action="/origin/check-answers" method="get" novalidate="">
         <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
           Continue
+        </button>
+      </form>
+    </div>
+  </div>
+        "
+`;
+
+exports[`FiftyPercentWarningPage.welsh should render the expected content 1`] = `
+"
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Chewch chi ddim symud mwy na 50% o’r fuches</h1>
+      <p>
+        Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50% mewn iawndal.
+      </p>
+
+      <p>
+        Nid yw hyn yn berthnasol i’r canlynol:
+      </p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          os yw’r fuches gyrchfan wedi’i chofrestru â chynllun iechyd TB Buchol. Rhaid bod Achrediad o’r Safonau Ardystio Iechyd Gwartheg (CHECS) ar waith cyn i’r achosion ddechrau
+        </li>
+        <li>
+          os yw’r anifeiliaid yn symud i unrhyw fath o uned besgi gymeradwy neu drwyddedig, neu i uned wahanu TB
+        </li>
+      </ul>
+      <p>
+        I gael rhagor o wybodaeth, darllenwch yr adran ar ladd ac iawndal ar
+        <a target="_blank" href="https://www.gov.uk/guidance/bovine-tb-getting-your-cattle-tested-in-england#slaughter-and-compensation">dudalen canllawiau TB Buchol GOV.UK</a>
+        (yn agor mewn tab newydd).
+      </p>
+      <form action="/origin/check-answers" method="get" novalidate="">
+        <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
+          Bwrw ymlaen
         </button>
       </form>
     </div>

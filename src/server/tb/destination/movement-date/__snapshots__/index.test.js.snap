@@ -68,7 +68,7 @@ exports[`MovementDatePage content.welsh should render expected response and cont
   <fieldset class="govuk-fieldset" role="group" aria-describedby="date-hint">
     <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
       <h1 class="govuk-fieldset__heading">
-        Pa ddyddiad fydd yr anifeiliaid yn symud oddi ar y fferm neu'r safle?
+        Ar ba ddyddiad fydd yr anifeiliaid yn symud oddi ar y fferm neu’r safle?
       </h1>
     </legend>
     <div id="date-hint" class="govuk-hint">
@@ -78,7 +78,7 @@ exports[`MovementDatePage content.welsh should render expected response and cont
       <div class="govuk-date-input__item">
         <div class="govuk-form-group">
           <label class="govuk-label govuk-date-input__label" for="date-day">
-            Dydd
+            Diwrnod
           </label>
           <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="date-day" name="day" type="text" inputmode="numeric">
         </div>
@@ -104,7 +104,7 @@ exports[`MovementDatePage content.welsh should render expected response and cont
 </div>
 
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>
