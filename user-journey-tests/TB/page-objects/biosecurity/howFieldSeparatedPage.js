@@ -38,15 +38,15 @@ class HowFieldSeparatedPage extends CheckboxBasePage {
     await page.selectElement(this.getLanguageLink('cy'))
     await page.validateElementVisibleAndText(
       this.measuresHint,
-      'Dewiswch yn unig y mesurau rydych yn eu cymryd. Nid oes angen i chi ddewis pob un ohonynt i gael eich trwydded.'
+      'Dewiswch y mesurau rydych chi’n eu cymryd yn unig. Does dim angen i chi ddewis pob un ohonynt i dderbyn eich trwydded.'
     )
     await page.validateElementVisibleAndText(
       this.separationLabel,
-      "Bydd o leiaf 3 metr yn gwahanu'r anifeiliaid"
+      'Bydd o leiaf 3 metr yn gwahanu’r anifeiliaid'
     )
     await page.validateElementVisibleAndText(
       this.separationHint,
-      'Fel trwy wrychoedd, ffensio dwbl neu waliau'
+      'Er enghraifft, drwy wrychoedd, dyblu ffensys neu waliau'
     )
     await page.selectElement(this.separationLabel)
     await expect(this['separated-by-three-meters']).toBeSelected()

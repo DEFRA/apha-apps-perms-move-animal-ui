@@ -30,8 +30,8 @@ class CattleOver42DaysPage extends YesNoRadioPage {
 
   async verifyWelshAndEnglishTranslations() {
     await page.selectElement(this.getLanguageLink('cy'))
-    await page.validateElementVisibleAndText(this.yesLabel, 'Iawn')
-    await page.validateElementVisibleAndText(this.noLabel, 'Na')
+    await page.validateElementVisibleAndText(this.yesLabel, 'Ydw')
+    await page.validateElementVisibleAndText(this.noLabel, 'Nac ydw')
     await page.selectElement(this.yesLabel)
     await expect(this.yesRadio).toBeSelected()
 
