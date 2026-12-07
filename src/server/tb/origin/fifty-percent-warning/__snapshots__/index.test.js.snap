@@ -39,7 +39,7 @@ exports[`FiftyPercentWarningPage.welsh should render the expected content 1`] = 
 "
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Chewch chi ddim symud mwy na 50% o’r fuches</h1>
+      <h1 class="govuk-heading-l">Gostyngiad mewn iawndal TB</h1>
       <p>
         Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50% mewn iawndal.
       </p>
