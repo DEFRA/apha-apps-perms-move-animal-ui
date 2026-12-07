@@ -122,14 +122,20 @@ export class CheckboxAnswer extends AnswerModel {
   }
 
   get displayText() {
+    return this.getDisplayText()
+  }
+
+  /** @param {AnswerViewModelOptions['translate']} [translate] */
+  getDisplayText(translate) {
     const data = ensureArray(this._data?.[this.config.payloadKey])
 
     if (data.length === 0) {
-      return 'None'
+      return translate?.('common.answer.checkbox.none', 'None') ?? 'None'
     }
     return Object.values(data)
       .map((item) => {
-        return this.config.options[item].label
+        const option = this.config.options[item]
+        return translate?.(option.labelI18nKey, option.label) ?? option.label
       })
       .join('\n\n')
   }
@@ -166,7 +172,7 @@ export class CheckboxAnswer extends AnswerModel {
       items: Object.entries(options).map(([value, option]) => {
         if (value === 'divider') {
           return {
-            divider: option.label
+            divider: translate(option.labelI18nKey, option.label)
           }
         }
 

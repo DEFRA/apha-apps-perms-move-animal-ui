@@ -88,15 +88,15 @@ describe('numberSchema', () => {
 
     it.each([
       ['en', '', 'Enter how many animals you are planning to move'],
-      ['cy', '', "Nodwch sawl anifail rydych chi'n bwriadu eu symud"],
+      ['cy', '', 'Nodwch faint o anifeiliaid rydych chi’n bwriadu eu symud'],
       ['en', 'abc', 'Enter a number'],
-      ['cy', 'abc', 'Nodwch rif'],
+      ['cy', 'abc', 'Rhowch rif'],
       ['en', '1.5', 'Enter a whole number'],
-      ['cy', '1.5', 'Nodwch rif cyfan'],
+      ['cy', '1.5', 'Rhowch rif cyfan'],
       ['en', '0', 'Enter a number 1 or above'],
-      ['cy', '0', 'Nodwch rif 1 neu uwch'],
+      ['cy', '0', 'Rhowch rif 1 neu uwch'],
       ['en', '5001', 'Enter a number 5000 or below'],
-      ['cy', '5001', 'Nodwch rif 5000 neu is']
+      ['cy', '5001', 'Rhowch rif 5000 neu is']
     ])(
       'should translate %s validation for %s',
       async (locale, value, expectedMessage) => {
@@ -122,8 +122,8 @@ describe('numberSchema', () => {
     )
 
     it.each([
-      ['0', 'Nodwch rif 1 neu uwch'],
-      ['5001', 'Nodwch rif 5000 neu is']
+      ['0', 'Rhowch rif 1 neu uwch'],
+      ['5001', 'Rhowch rif 5000 neu is']
     ])(
       'should interpolate maximum-animal limits in Welsh',
       (value, message) => {

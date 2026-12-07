@@ -1,6 +1,7 @@
 import { config } from '~/src/config/config.js'
 import { Page } from '../../model/page/page-model.js'
 import { PageController } from '../page-controller/page-controller.js'
+import { translate } from '../../helpers/i18n/index.js'
 
 /**
  * @import { ServerRegisterPluginObject } from '@hapi/hapi'
@@ -33,8 +34,13 @@ export class ConfirmationPage extends Page {
 
   async viewProps(req) {
     const { reference } = req.yar.get(`${this.namespace}-confirmation-details`)
+    const translatedText = translate(
+      req,
+      'common.confirmation.yourReference',
+      'Your reference number'
+    )
     return Promise.resolve({
-      referenceHTML: `Your reference number<br /><b>${reference}</b>`
+      referenceHTML: `${translatedText}<br /><b>${reference}</b>`
     })
   }
 }

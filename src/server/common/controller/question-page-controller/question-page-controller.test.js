@@ -206,7 +206,7 @@ describe('QuestionPageController', () => {
       expect(response.statusCode).toBe(statusCodes.ok)
       const document = parseDocument(response.payload)
       expectValidationError(document, {
-        message: 'Nodwch rif 1 neu uwch',
+        message: 'Rhowch rif 1 neu uwch',
         href: '#howManyAnimals',
         input: { selector: '#howManyAnimals', value: '0' }
       })
@@ -247,7 +247,7 @@ describe('QuestionPageController', () => {
       expect(storedError.errors[questionKey].text).toBe('Enter a number')
 
       for (const [language, message] of [
-        ['cy', 'Nodwch rif'],
+        ['cy', 'Rhowch rif'],
         ['en', 'Enter a number']
       ]) {
         const result = await server.inject(
@@ -393,7 +393,7 @@ describe('QuestionPageController', () => {
             isValid: false,
             errors: {
               [questionKey]: {
-                text: translate(questionI18nKey, question)
+                text: translate('common.change', 'Change')
               }
             }
           }
@@ -403,7 +403,7 @@ describe('QuestionPageController', () => {
         withCsrfProtection(
           {
             method: 'POST',
-            url: questionUrl,
+            url: `${questionUrl}?lang=cy`,
             payload: { [questionKey]: questionValue }
           },
           { Cookie: session.sessionID }
@@ -413,7 +413,7 @@ describe('QuestionPageController', () => {
       expect(response.statusCode).toBe(statusCodes.redirect)
       expect(validateSpy).toHaveBeenCalledWith(expect.any(Function))
       const error = await session.getState(controller.errorKey)
-      expect(error.errors[questionKey].text).toBe(translatedQuestion)
+      expect(error.errors[questionKey].text).toBe('Newid')
     })
 
     it('should redirect to next page, storing question state & preserving the rest of the section state', async () => {
@@ -584,7 +584,7 @@ describe('QuestionPageController', () => {
 
       it.each([
         { language: 'en', title: 'Error', message: 'There is a problem' },
-        { language: 'cy', title: 'Gwall', message: 'Mae problem wedi codi' }
+        { language: 'cy', title: 'Gwall', message: 'Mae problem' }
       ])(
         'should render the $language error title, summary and field message',
         async ({ language, title, message }) => {

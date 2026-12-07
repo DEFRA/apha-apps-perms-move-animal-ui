@@ -15,6 +15,8 @@ export class DestinationGeneralLicencePage extends Page {
 
   pageTitle = 'Check if you have a general licence'
   pageHeading = 'Check if you have a general licence'
+  headingI18nKey = 'tb.destination.generalLicence.title'
+  titleI18nKey = 'tb.destination.generalLicence.title'
 
   overrideRedirects = true
 

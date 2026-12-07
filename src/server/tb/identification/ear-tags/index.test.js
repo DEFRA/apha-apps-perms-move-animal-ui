@@ -73,7 +73,7 @@ describe('EarTagsPage', () => {
       expect(statusCode).toBe(statusCodes.ok)
       expect(
         parseDocument(payload).querySelector('#earTags-hint')?.textContent
-      ).toContain('Mae angen i chi nodi pob rhif clust-dag ar linell ar wahân')
+      ).toContain('Mae angen i chi roi rhif pob tag clust ar linell ar wahân')
     } finally {
       await server.stop({ timeout: 0 })
     }

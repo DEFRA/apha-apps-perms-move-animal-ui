@@ -96,16 +96,22 @@ export class DilutionRateAnswer extends CheckboxAnswer {
   }
 
   get displayText() {
+    return this.getDisplayText()
+  }
+
+  /** @param {AnswerViewModelOptions['translate']} [translate] */
+  getDisplayText(translate) {
     const data = ensureArray(this._data?.[this.config.payloadKey])
 
     if (data.length === 0) {
-      return 'None'
+      return translate?.('common.answer.checkbox.none', 'None') ?? 'None'
     }
     return Object.values(data)
       .map((value) => {
+        const fallbackTranslate = (_key, fallback) => fallback
         return value !== 'Undiluted'
-          ? `I confirm a dilution rate of 1:${value} is used on the farm or premises`
-          : 'I confirm the disinfectant is used undiluted on the farm or premises'
+          ? this.formatDilutionRateText(value, translate ?? fallbackTranslate)
+          : this.formatUndilutedText(translate ?? fallbackTranslate)
       })
       .join('\n\n')
   }

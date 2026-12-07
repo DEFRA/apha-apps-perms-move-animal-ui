@@ -15,13 +15,13 @@ class ServiceUnavailablePage extends Page {
 
   async verifyWelshAndEnglishTranslations(afu) {
     await verifyStaticPageTranslations(this, {
-      title: "Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad",
+      title: 'Cadarnhau a yw APHA eisoes wedi anfon trwydded atoch',
       welsh: [
         afu
           ? "Os yw'r AFU eisoes wedi'i sefydlu"
           : "Os yw'r uned ynysu TB eisoes wedi'i sefydlu",
-        "gwiriwch a allwch symud anifeiliaid gyda'r drwydded a gyhoeddwyd gyda'r cymeradwyaeth.",
-        "os nad yw eich symudiad yn bodloni telerau'r drwydded bresennol."
+        'cadarnhau a allwch chi symud anifeiliaid gyda’r drwydded a roddwyd gyda’r gymeradwyaeth.',
+        'os nad yw eich trefniadau symud yn bodloni telerau’r drwydded bresennol.'
       ],
       english: [
         afu

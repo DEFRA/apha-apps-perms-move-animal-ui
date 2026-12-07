@@ -264,7 +264,9 @@ describe('DateAnswer.validate (invalid day, month or year)', () => {
     const { isValid, errors, subfields } = answer.validate()
     expect(isValid).toBe(false)
     expect(errors).toStrictEqual({
-      'date-month': { text: dateConfig.validation.invalidMonth.message }
+      'date-month': {
+        text: dateConfig.validation.invalidMonth.message
+      }
     })
     expect(subfields).toEqual(['month'])
   })
@@ -469,6 +471,21 @@ describe('DateAnswer.html', () => {
     const answer = new TestDateAnswer({ day: '12', month: '1', year: '2024' })
     expect(answer.html).toBe('12 January 2024')
   })
+
+  it.each([
+    ['1', 'Ionawr'],
+    ['2', 'Chwefror'],
+    ['12', 'Rhagfyr']
+  ])(
+    'renders month %s in Welsh without changing stored display text',
+    (month, name) => {
+      const answer = new TestDateAnswer({ day: '12', month, year: '2024' })
+
+      expect(answer.getHtml(undefined, 'cy')).toBe(`12 ${name} 2024`)
+      expect(answer.data.displayText).toBe(answer.displayText)
+      expect(answer.getHtml(undefined, 'en')).toBe(answer.html)
+    }
+  )
 })
 
 describe('DateAnswer.viewModel', () => {
@@ -578,7 +595,8 @@ describe('DateAnswer.viewModel', () => {
         text: hint
       },
       errorMessage: {
-        text: dateConfig.validation.missingDate.message
+        text: dateConfig.validation.missingDate.message,
+        visuallyHiddenText: 'Error'
       },
       items: [
         {
@@ -625,7 +643,8 @@ describe('DateAnswer.viewModel', () => {
         text: hint
       },
       errorMessage: {
-        text: dateConfig.validation.missingMonth.message
+        text: dateConfig.validation.missingMonth.message,
+        visuallyHiddenText: 'Error'
       },
       items: [
         {

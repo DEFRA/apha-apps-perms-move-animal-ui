@@ -44,7 +44,7 @@ exports[`CphNumberPage cphNumberPage.content.welsh should render expected respon
   <div class="govuk-form-group">
   <h1 class="govuk-label-wrapper">
     <label class="govuk-label govuk-label--l" for="cphNumber">
-      Beth yw rhif daliad plwyf sirol (CPH) eich fferm neu'ch safle y mae'r anifeiliaid yn symud oddi arno?
+      Beth yw rhif daliad plwyf sirol (CPH) eich fferm neu’ch safle y mae’r anifeiliaid yn symud oddi arnynt?
     </label>
   </h1>
   <div id="cphNumber-hint" class="govuk-hint">
@@ -56,7 +56,7 @@ exports[`CphNumberPage cphNumberPage.content.welsh should render expected respon
 
 </fieldset>
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
-  Parhau
+  Bwrw ymlaen
 </button>
         </div>
       </div>

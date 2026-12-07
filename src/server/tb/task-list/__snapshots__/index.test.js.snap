@@ -66,7 +66,7 @@ exports[`TbTaskListController TbTaskListController.welsh should have the expecte
         <h1 class="govuk-heading-l">Eich cais am drwydded symud Twbercwlosis Buchol (TB)</h1>
           <p>
             <span data="test-id-task-to-complete-count">
-              Mae gennych 3 allan o 3 adran ar ôl i'w cwblhau.
+              Mae gennych 3 allan o 3 adran ar ôl i’w llenwi.
             </span>
           </p>
         
@@ -74,7 +74,7 @@ exports[`TbTaskListController TbTaskListController.welsh should have the expecte
   <li class="govuk-task-list__item govuk-task-list__item--with-link">
     <div class="govuk-task-list__name-and-hint">
       <a class="govuk-link govuk-task-list__link" href="/origin/to-or-from-own-premises" aria-describedby="task-list-1-status">
-        Tarddiad y symudiad
+        Tarddiad y symud
       </a>
     </div>
     <div class="govuk-task-list__status" id="task-list-1-status">
@@ -86,7 +86,7 @@ exports[`TbTaskListController TbTaskListController.welsh should have the expecte
   <li class="govuk-task-list__item">
     <div class="govuk-task-list__name-and-hint">
       <div>
-        Cyrchfan symud
+        Cyrchfan y symudiad
       </div>
     </div>
     <div class="govuk-task-list__status govuk-task-list__status--cannot-start-yet" id="task-list-2-status">

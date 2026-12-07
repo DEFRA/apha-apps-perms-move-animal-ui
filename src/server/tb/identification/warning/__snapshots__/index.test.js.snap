@@ -1,0 +1,47 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`IdentificationWarningPage content should render expected response and content 1`] = `
+"
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-body" data-testid="app-page-body">
+        <h1 class="govuk-heading-l">Your application might be unsuccessful</h1>
+        <p class="govuk-body">
+          There’s a possibility the calf will be 42 days old or older while we review your application.
+        </p>
+        <p class="govuk-body">
+          Calves 42 days old or older must be tested for TB for a licence to be granted.
+        </p>
+        <form action="/identification/enter-ear-tags-calves" method="get" novalidate="">
+          <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
+            Continue
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+        "
+`;
+
+exports[`IdentificationWarningPage content.welsh should render expected response and content 1`] = `
+"
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-body" data-testid="app-page-body">
+        <h1 class="govuk-heading-l">Efallai na fydd eich cais yn llwyddiannus</h1>
+        <p class="govuk-body">
+          Mae’n bosibl y bydd y llo yn 42 diwrnod oed neu’n hŷn tra byddwn yn adolygu eich cais.
+        </p>
+        <p class="govuk-body">
+          Rhaid profi lloi 42 diwrnod oed neu hŷn am TB er mwyn cael trwydded.
+        </p>
+        <form action="/identification/enter-ear-tags-calves" method="get" novalidate="">
+          <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
+            Bwrw ymlaen
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+        "
+`;

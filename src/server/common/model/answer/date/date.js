@@ -16,7 +16,10 @@ import {
   isZeroPaddedDigitBetween,
   isValidDate
 } from './date-validation-utils.js'
-import { resolveValidationMessage } from '../validation.js'
+import {
+  buildVisuallyHiddenText,
+  resolveValidationMessage
+} from '../validation.js'
 
 /** @import {AnswerViewModelOptions} from '../answer-model.js' */
 /** @import {AnswerValidationResult, ValidationMessage} from '../validation.js' */
@@ -80,8 +83,17 @@ export class DateAnswer extends AnswerModel {
   }
 
   get displayText() {
+    return this.getDisplayText()
+  }
+
+  /**
+   * @param {AnswerViewModelOptions['translate']} [_translate]
+   * @param {string} [locale]
+   * @returns {string}
+   */
+  getDisplayText(_translate, locale) {
     const date = toBSTDate(this.value)
-    return `${date.getDate()} ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`
+    return `${date.getDate()} ${date.toLocaleString(locale ?? 'default', { month: 'long' })} ${date.getFullYear()}`
   }
 
   get template() {
@@ -266,7 +278,8 @@ export class DateAnswer extends AnswerModel {
           text:
             errors['date-day']?.text ??
             errors['date-month']?.text ??
-            errors['date-year']?.text
+            errors['date-year']?.text,
+          visuallyHiddenText: buildVisuallyHiddenText(translate)
         }
 
     const isPageHeading = this.config.isPageHeading ?? true

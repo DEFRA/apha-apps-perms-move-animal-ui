@@ -67,16 +67,16 @@ exports[`#CheckExistingLicenceExitPage CheckExistingLicenceExitPage.content.wels
 "
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad</h1>
+      <h1 class="govuk-heading-l">Cadarnhau a yw APHA eisoes wedi anfon trwydded atoch</h1>
       <div class="govuk-body" data-testid="app-page-body">
         <p>
           Os yw'r AFU eisoes wedi'i sefydlu,
-          gwiriwch a allwch symud anifeiliaid gyda'r drwydded a gyhoeddwyd gyda'r cymeradwyaeth.
+          cadarnhau a allwch chi symud anifeiliaid gyda’r drwydded a roddwyd gyda’r gymeradwyaeth.
         </p>
         <p>
-          Cysylltwch â
+          Cysylltu
           <a href="mailto:CSCTBUnits@apha.gov.uk">CSCTBUnits@apha.gov.uk</a>
-          os nad yw eich symudiad yn bodloni telerau'r drwydded bresennol.
+          os nad yw eich trefniadau symud yn bodloni telerau’r drwydded bresennol.
         </p>
       </div>
     </div>
@@ -88,16 +88,16 @@ exports[`#CheckExistingLicenceExitPage CheckExistingLicenceExitPage.content.wels
 "
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad</h1>
+      <h1 class="govuk-heading-l">Cadarnhau a yw APHA eisoes wedi anfon trwydded atoch</h1>
       <div class="govuk-body" data-testid="app-page-body">
         <p>
           Os yw'r AFU eisoes wedi'i sefydlu,
-          gwiriwch a allwch symud anifeiliaid gyda'r drwydded a gyhoeddwyd gyda'r cymeradwyaeth.
+          cadarnhau a allwch chi symud anifeiliaid gyda’r drwydded a roddwyd gyda’r gymeradwyaeth.
         </p>
         <p>
-          Cysylltwch â
+          Cysylltu
           <a href="mailto:CSCTBUnits@apha.gov.uk">CSCTBUnits@apha.gov.uk</a>
-          os nad yw eich symudiad yn bodloni telerau'r drwydded bresennol.
+          os nad yw eich trefniadau symud yn bodloni telerau’r drwydded bresennol.
         </p>
       </div>
     </div>
@@ -109,16 +109,16 @@ exports[`#CheckExistingLicenceExitPage CheckExistingLicenceExitPage.content.wels
 "
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Nid yw'r gwasanaeth hwn ar gael ar gyfer eich math o symudiad</h1>
+      <h1 class="govuk-heading-l">Cadarnhau a yw APHA eisoes wedi anfon trwydded atoch</h1>
       <div class="govuk-body" data-testid="app-page-body">
         <p>
           Os yw'r uned ynysu TB eisoes wedi'i sefydlu,
-          gwiriwch a allwch symud anifeiliaid gyda'r drwydded a gyhoeddwyd gyda'r cymeradwyaeth.
+          cadarnhau a allwch chi symud anifeiliaid gyda’r drwydded a roddwyd gyda’r gymeradwyaeth.
         </p>
         <p>
-          Cysylltwch â
+          Cysylltu
           <a href="mailto:CSCTBUnits@apha.gov.uk">CSCTBUnits@apha.gov.uk</a>
-          os nad yw eich symudiad yn bodloni telerau'r drwydded bresennol.
+          os nad yw eich trefniadau symud yn bodloni telerau’r drwydded bresennol.
         </p>
       </div>
     </div>

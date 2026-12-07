@@ -8,6 +8,7 @@
     "startNow": "Start now",
     "continue": "Continue",
     "change": "Change",
+    "newTab": "(opens in new tab)",
     "taskList": {
       "progress": {
         "incomplete": "You have {{remaining}} out of {{total}} sections left to complete.",
@@ -41,6 +42,8 @@
     },
     "confirmation": {
       "title": "Your animal disease movement licence application",
+      "heading": "Application submitted",
+      "yourReference": "Your reference number",
       "email": "We have sent you a confirmation email. It will include your application reference number.",
       "emailFollowUp": "If approved, your licence will also be sent by email. You can contact the Animal and Plant Health Agency (APHA) helpline on 03000 200 301 if you have any issues receiving it.",
       "whatHappensNext": "What happens next",
@@ -231,6 +234,9 @@
       "charterText": "APHA processes personal data."
     },
     "answer": {
+      "checkbox": {
+        "none": "None"
+      },
       "number": {
         "validation": {
           "base": "Enter a number",
@@ -364,7 +370,7 @@
       },
       "fiftyPercentWarning": {
         "title": "Reduction in TB compensation",
-        "reductionWarning": "Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50% reduction in compensation.",
+        "reductionWarning": "Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50%% reduction in compensation.",
         "doesNotApply": "This does not apply if:",
         "exceptions": {
           "exception-1": "the destination herd is registered to a Bovine TB health scheme. Accreditation from the Cattle Health Certification Standards (CHECS) must be in place before the breakdown began",
@@ -692,7 +698,7 @@
         "enterInjectionDate": "You need to enter the date they were injected on their most recent TB skin test."
       },
       "warning": {
-        "title": "Official ear tag numbers for animals being moved",
+        "title": "Your application might be unsuccessful",
         "possibleAgeWarning": "There’s a possibility the calf will be 42 days old or older while we review your application.",
         "testingRequirement": "Calves 42 days old or older must be tested for TB for a licence to be granted."
       }
@@ -974,6 +980,7 @@
         "importance": "It is important you take the time to consider your biosecurity measures and the steps you are taking to prevent the spread of TB.",
         "vetReview": "A vet will review your answers and decide on the outcome of your application.",
         "guidance": "Guidance on biosecurity",
+        "guidancePreLink": "Read the GOV.UK guidance on",
         "guidanceLink": "how to protect cattle against TB infection"
       },
       "dilutionRate": {
@@ -1068,6 +1075,8 @@
       "title": "Biosecurity map",
       "uploadPlan": {
         "question": "Upload a biosecurity map",
+        "mapUploaded": "Map uploaded",
+        "skipped": "Missing biosecurity map. Applicant needs to email it to csc.tblicensing@apha.gov.uk",
         "intro": "You need to upload a map of the farm or premises.",
         "preference": "We prefer a clear and detailed map, such as a Google map with annotations or a pre-prepared map from an agent or surveyor.",
         "itNeedsToInclude": "It needs to include:",
@@ -1162,9 +1171,6 @@
         }
       },
       "checkAnswers": "Check your answers before you continue your application"
-    },
-    "submit": {
-      "confirmationTitle": "Your animal disease movement licence application"
     }
   },
   "fmd": {
@@ -1310,16 +1316,16 @@
         "question": "How many animals are you planning to move?",
         "validation": {
           "empty": "Enter how many animals you are planning to move",
-          "max": "Enter a number %{value} or below",
-          "min": "Enter a number %{value} or above"
+          "max": "Enter a number {{value}} or below",
+          "min": "Enter a number {{value}} or above"
         }
       },
       "slaughteredNumber": {
         "question": "How many animals will be slaughtered?",
         "validation": {
           "empty": "Enter how many animals will be slaughtered",
-          "max": "Enter a number %{value} or below",
-          "min": "Enter a number %{value} or above"
+          "max": "Enter a number {{value}} or below",
+          "min": "Enter a number {{value}} or above"
         }
       },
       "movementOnExit": {

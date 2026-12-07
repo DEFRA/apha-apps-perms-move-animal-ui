@@ -3,7 +3,11 @@ import { ExitPage } from '~/src/server/common/model/page/exit-page-model.js'
 import SummaryPage from '~/src/server/common/model/page/summary-page/SummaryPageModel.js'
 import { HiddenAnswer } from '../../answer/hidden/hidden.js'
 import { SectionModel } from './section-model.js'
-import { translate } from '../../../helpers/i18n/index.js'
+import {
+  createRequestTranslator,
+  getLocale,
+  translate
+} from '../../../helpers/i18n/index.js'
 
 /**
  * @import { Request } from '@hapi/hapi'
@@ -134,22 +138,30 @@ export class SectionModelV1 extends SectionModel {
   }
 
   /**
-   * @param {Request} _req
+   * @param {Request} req
    * @param {string} redirectUri
    * @returns {summaryViewModelData[]}
    */
-  summaryViewModel(_req, redirectUri) {
+  summaryViewModel(req, redirectUri) {
     return this._questionPageAnswers
       .filter(({ page }) => !page.isInterstitial)
-      .map(({ page, answer }) => ({
-        key: page.question,
-        value: answer.html,
-        url: `${page.urlPath}?returnUrl=${redirectUri}`,
-        visuallyHiddenKey: page.question,
-        attributes: {
-          'data-testid': `${page.questionKey}-change-link`
+      .map(({ page, answer }) => {
+        const translatedQuestion = translate(
+          req,
+          page.questionI18nKey,
+          page.question
+        )
+        return {
+          key: translatedQuestion,
+          value: answer.getHtml(createRequestTranslator(req), getLocale(req)),
+          changeText: translate(req, 'common.change', 'Change'),
+          url: `${page.urlPath}?returnUrl=${redirectUri}`,
+          visuallyHiddenKey: translatedQuestion,
+          attributes: {
+            'data-testid': `${page.questionKey}-change-link`
+          }
         }
-      }))
+      })
   }
 
   /**

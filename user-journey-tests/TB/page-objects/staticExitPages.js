@@ -30,9 +30,9 @@ export const staticExitPages = [
     {
       title: welshUnavailableTitle,
       welsh: [
-        "Mae'r gwasanaeth hwn yn caniatáu symudiadau oddi ar uned bwrcasu gymeradwy (AFU) yn unig i:",
-        'lladd-dy',
-        'unedau bwrcasu cymeradwy (AFU)'
+        'Mae’r gwasanaeth hwn yn caniatáu symud anifeiliaid oddi ar uned besgi gymeradwy (AFU) i wneud y canlynol yn unig:',
+        'lladd',
+        'uned besgi gymeradwy (AFU)'
       ],
       english: [
         'This service only allows movements off an approved finishing unit (AFU) to:',
@@ -47,7 +47,7 @@ export const staticExitPages = [
     {
       title: welshUnavailableTitle,
       welsh: [
-        "Nid yw'r gwasanaeth hwn yn caniatáu symudiadau i'ch safle o uned bwrcasu gymeradwy (AFU) oni bai bod eich safle yn AFU."
+        'Nid yw’r gwasanaeth hwn yn caniatáu i chi symud anifeiliaid i’ch safle o uned besgi gymeradwy (AFU) oni bai fod eich safle yn AFU.'
       ],
       english: [
         'This service does not allow movements onto your premises from approved finishing unit (AFU) unless your premises is an AFU.'
@@ -60,10 +60,10 @@ export const staticExitPages = [
     {
       title: "Problem wrth lwytho'r map bioddiogelwch",
       welsh: [
-        'Rhaid i chi e-bostio eich map bioddiogelwch i csc.tblicensing@apha.gov.uk',
-        'Yn eich e-bost cynhwyswch eich rhif daliad plwyf sirol (CPH).',
-        'Ni ellir prosesu eich cais nes i ni dderbyn eich map bioddiogelwch.',
-        'Parhau'
+        'Rhaid i chi anfon eich map bioddiogelwch drwy e-bost i csc.tblicensing@apha.gov.uk',
+        'Yn eich e-bost, cofiwch gynnwys rhif eich daliad plwyf sirol (CPH).',
+        'Ni ellir prosesu eich cais nes byddwn yn derbyn eich map bioddiogelwch.',
+        'Bwrw ymlaen'
       ],
       english: [
         'You must email your biosecurity map to csc.tblicensing@apha.gov.uk',

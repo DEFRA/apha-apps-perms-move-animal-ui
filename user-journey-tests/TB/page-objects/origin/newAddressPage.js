@@ -22,11 +22,11 @@ class NewAddressPage extends AddressBasePage {
     await page.selectElement(this.getLanguageLink('cy'))
     await page.validateElementVisibleAndText(
       this.lineOneLabel,
-      'Nodwch linell gyfeiriad 1'
+      'Llinell cyfeiriad 1'
     )
     await page.validateElementVisibleAndText(
       this.lineTwoLabel,
-      'Nodwch linell gyfeiriad 2 (dewisol)'
+      'Llinell cyfeiriad 2 (dewisol)'
     )
 
     await page.selectLinkAndVerifyTitle(

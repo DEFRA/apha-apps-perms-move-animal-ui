@@ -144,7 +144,7 @@ describe('DisinfectantDilutionPage', () => {
           expect(approved?.textContent?.trim()).toBe(expected)
           expect(approved?.querySelector('em')).toBeNull()
           const explanation = paragraphs.find((paragraph) =>
-            ['10 litres', '10 litrau'].some((unit) =>
+            ['10 litres', '10 litr'].some((unit) =>
               paragraph.textContent?.includes(unit)
             )
           )

@@ -48,3 +48,9 @@ describePageSnapshot({
   it: 'should render the expected content',
   pageUrl: page.urlPath
 })
+
+describePageSnapshot({
+  describes: 'DestinationGeneralLicenceController.welsh',
+  it: 'should render the expected content in welsh',
+  pageUrl: `${page.urlPath}?lang=cy`
+})

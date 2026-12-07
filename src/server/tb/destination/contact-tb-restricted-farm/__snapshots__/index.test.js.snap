@@ -30,15 +30,15 @@ exports[`ContactTbRestrictedFarmPage ContactTbRestrictedFarmPage.content.welsh s
       <h1 class="govuk-heading-l">Mae angen i chi gysylltu â'r fferm gyfyngedig TB y mae'r anifeiliaid yn symud iddi</h1>
       <div class="govuk-body" data-testid="app-page-body">
         <p>
-          Pan fydd yr anifeiliaid yn symud i fferm sydd â chyfyngiadau TB, cyfrifoldeb y fferm honno yw gwneud cais am drwydded.
+          Pan fydd anifeiliaid yn symud i fferm dan gyfyngiadau TB, cyfrifoldeb y fferm honno yw gwneud cais am drwydded.
         </p>
         <p>
-          Mae angen i ni wybod manylion am eu harferion bioddiogelwch er mwyn prosesu'r drwydded.
+          I brosesu’r drwydded, mae angen i ni gael manylion eu harferion bioddiogelwch.
         </p>
         <p>
-          Os na all y fferm gyrchfan wneud cais, llenwch a
+          Os na all y fferm gyrchfan wneud cais, llenwch
           <a href="https://www.gov.uk/government/publications/tb-movement-licence-moving-animals-between-restricted-premises-in-england" target="_blank">
-            anfonwch y ffurflen gais hon i APHA (yn agor mewn tab newydd)</a>.
+            y ffurflen gais hon a’i hanfon at APHA (yn agor mewn tab newydd)</a>.
         </p>
       </div>
     </div>

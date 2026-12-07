@@ -395,7 +395,9 @@ exports[`#SubmitPageController content should render expected response and conte
       </div>
     </div>
   </div>
-  <h2 class="govuk-heading-m">You must tick one declaration box</h2>
+  <h2 class="govuk-heading-m">
+    You must tick one declaration box
+  </h2>
     <form method="POST" novalidate="">
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -427,6 +429,442 @@ exports[`#SubmitPageController content should render expected response and conte
 
             <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
   Continue
+</button>
+        </div>
+      </div>
+    </form>
+        "
+`;
+
+exports[`#SubmitPageController content.welsh should render expected response and content 1`] = `
+"
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Gwiriwch eich atebion cyn i chi anfon eich cais</h1>
+    </div>
+  </div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-body" data-testid="app-page-body">
+          <h2 class="govuk-heading-m">Tarddiad y symud</h2>
+          
+  <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Ydych chi’n symud yr anifeiliaid ar eich fferm neu’ch safle neu oddi arnynt?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Ar y fferm neu’r safle
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/origin/to-or-from-own-premises?returnUrl=/tb/submit/check-answers" data-testid="onOffFarm-change-link">Newid<span class="govuk-visually-hidden"> Ydych chi’n symud yr anifeiliaid ar eich fferm neu’ch safle neu oddi arnynt?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Oddi ar ba fath o safle y mae’r anifeiliaid yn symud?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Fferm gyfyngedig TB
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/origin/type-of-origin?returnUrl=/tb/submit/check-answers" data-testid="originType-change-link">Newid<span class="govuk-visually-hidden"> Oddi ar ba fath o safle y mae’r anifeiliaid yn symud?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw rhif daliad plwyf sirol (CPH) y fferm neu’r safle y mae’r anifeiliaid yn symud oddi arnynt?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      12/345/6789
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/origin/origin-farm-cph?returnUrl=/tb/submit/check-answers" data-testid="cphNumber-change-link">Newid<span class="govuk-visually-hidden"> Beth yw rhif daliad plwyf sirol (CPH) y fferm neu’r safle y mae’r anifeiliaid yn symud oddi arnynt?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw cyfeiriad y fferm neu’r safle y mae’r anifeiliaid yn symud oddi arnynt?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Starfleet Headquarters<br>San Francisco<br>RG24 8RR
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/origin/origin-farm-address?returnUrl=/tb/submit/check-answers" data-testid="address-change-link">Newid<span class="govuk-visually-hidden"> Beth yw cyfeiriad y fferm neu’r safle y mae’r anifeiliaid yn symud oddi arnynt?</span></a>
+    </dd>
+  </div>
+</dl>
+
+          <h2 class="govuk-heading-m">Cyrchfan y symudiad</h2>
+          
+  <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      I ble mae’r anifeiliaid yn mynd?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Fferm dan gyfyngiadau TB
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/destination/type-of-destination?returnUrl=/tb/submit/check-answers" data-testid="destinationType-change-link">Newid<span class="govuk-visually-hidden"> I ble mae’r anifeiliaid yn mynd?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw rhif daliad plwyf sirol (CPH) y fferm neu’r safle y mae’r anifeiliaid yn mynd iddynt?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      12/345/6789
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/destination/destination-farm-cph?returnUrl=/tb/submit/check-answers" data-testid="destinationFarmCph-change-link">Newid<span class="govuk-visually-hidden"> Beth yw rhif daliad plwyf sirol (CPH) y fferm neu’r safle y mae’r anifeiliaid yn mynd iddynt?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw cyfeiriad y fferm neu’r safle y mae’r anifeiliaid yn mynd iddynt?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Starfleet Headquarters<br>San Francisco<br>RG24 8RR
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/destination/destination-farm-address?returnUrl=/tb/submit/check-answers" data-testid="destinationFarmAddress-change-link">Newid<span class="govuk-visually-hidden"> Beth yw cyfeiriad y fferm neu’r safle y mae’r anifeiliaid yn mynd iddynt?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Faint o anifeiliaid ydych chi’n bwriadu eu symud?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      1
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/destination/how-many-animals?returnUrl=/tb/submit/check-answers" data-testid="howManyAnimals-change-link">Newid<span class="govuk-visually-hidden"> Faint o anifeiliaid ydych chi’n bwriadu eu symud?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw’r rheswm dros symud?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Lles
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/destination/reason-for-movement?returnUrl=/tb/submit/check-answers" data-testid="reasonForMovement-change-link">Newid<span class="govuk-visually-hidden"> Beth yw’r rheswm dros symud?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Rhowch unrhyw wybodaeth ychwanegol (dewisol)
+    </dt>
+    <dd class="govuk-summary-list__value">
+      
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/destination/any-additional-info?returnUrl=/tb/submit/check-answers" data-testid="additionalInfo-change-link">Newid<span class="govuk-visually-hidden"> Rhowch unrhyw wybodaeth ychwanegol (dewisol)</span></a>
+    </dd>
+  </div>
+</dl>
+
+          <h2 class="govuk-heading-m">Derbyn y drwydded</h2>
+          
+  <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw enw’r person a gofrestrwyd fel ceidwad yr anifeiliaid?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Kathryn Janeway
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/receiving-the-licence/licence-name?returnUrl=/tb/submit/check-answers" data-testid="fullName-change-link">Newid<span class="govuk-visually-hidden"> Beth yw enw’r person a gofrestrwyd fel ceidwad yr anifeiliaid?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw eich enw?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Jean-Luc Picard
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/receiving-the-licence/your-name?returnUrl=/tb/submit/check-answers" data-testid="yourName-change-link">Newid<span class="govuk-visually-hidden"> Beth yw eich enw?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw’r cyfeiriad e-bost ar gyfer y safle gwreiddiol?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      origin@starfleet.com
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/receiving-the-licence/origin-email-address?returnUrl=/tb/submit/check-answers" data-testid="originEmail-change-link">Newid<span class="govuk-visually-hidden"> Beth yw’r cyfeiriad e-bost ar gyfer y safle gwreiddiol?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw eich cyfeiriad e-bost?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      destination@starfleet.com
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/receiving-the-licence/destination-email-address?returnUrl=/tb/submit/check-answers" data-testid="destinationEmail-change-link">Newid<span class="govuk-visually-hidden"> Beth yw eich cyfeiriad e-bost?</span></a>
+    </dd>
+  </div>
+</dl>
+
+          <h2 class="govuk-heading-m">Manylion adnabod yr anifail</h2>
+          
+  <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Fyddwch chi’n symud unrhyw loi dan 42 diwrnod oed?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Nac ydw
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/identification/any-calves?returnUrl=/tb/submit/check-answers" data-testid="calvesUnder42DaysOld-change-link">Newid<span class="govuk-visually-hidden"> Fyddwch chi’n symud unrhyw loi dan 42 diwrnod oed?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Beth yw dyddiadau’r profion TB diwethaf ar gyfer yr anifeiliaid 42 diwrnod oed neu hŷn?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      01/01/2025
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/identification/enter-testing-dates?returnUrl=/tb/submit/check-answers" data-testid="testingDates-change-link">Newid<span class="govuk-visually-hidden"> Beth yw dyddiadau’r profion TB diwethaf ar gyfer yr anifeiliaid 42 diwrnod oed neu hŷn?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Rhowch rifau tagiau clust yr anifeiliaid hyn
+    </dt>
+    <dd class="govuk-summary-list__value">
+      123456
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/identification/enter-ear-tags-over-42-days?returnUrl=/tb/submit/check-answers" data-testid="earTags-change-link">Newid<span class="govuk-visually-hidden"> Rhowch rifau tagiau clust yr anifeiliaid hyn</span></a>
+    </dd>
+  </div>
+</dl>
+
+          <h2 class="govuk-heading-m">Manylion bioddiogelwch</h2>
+          
+  <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      A fyddwch chi’n gwahanu’r anifeiliaid sy’n dod i mewn oddi wrth y fuches breswyl?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Ydw
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/kept-separately?returnUrl=/tb/submit/check-answers" data-testid="keptSeparately-change-link">Newid<span class="govuk-visually-hidden"> A fyddwch chi’n gwahanu’r anifeiliaid sy’n dod i mewn oddi wrth y fuches breswyl?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      A fydd yr anifeiliaid sy’n dod i mewn yn pori?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Ydw
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/grazing?returnUrl=/tb/submit/check-answers" data-testid="grazing-change-link">Newid<span class="govuk-visually-hidden"> A fydd yr anifeiliaid sy’n dod i mewn yn pori?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Pryd cafodd y cae ei bori ddiwethaf gan y fuches breswyl?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      yesterday
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/last-grazed?returnUrl=/tb/submit/check-answers" data-testid="lastGrazed-change-link">Newid<span class="govuk-visually-hidden"> Pryd cafodd y cae ei bori ddiwethaf gan y fuches breswyl?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      A oes unrhyw wrtaith neu slyri wedi cael ei roi ar y cae pori yn ystod y 60 diwrnod diwethaf?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Ydw
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/manure-and-slurry?returnUrl=/tb/submit/check-answers" data-testid="manureAndSlurry-change-link">Newid<span class="govuk-visually-hidden"> A oes unrhyw wrtaith neu slyri wedi cael ei roi ar y cae pori yn ystod y 60 diwrnod diwethaf?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Pa fesurau sy’n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Bydd o leiaf 3 metr yn gwahanu’r anifeiliaid
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/grazing-field-how-separated?returnUrl=/tb/submit/check-answers" data-testid="grazingFieldHowSeparated-change-link">Newid<span class="govuk-visually-hidden"> Pa fesurau sy’n cael eu cymryd i leihau lledaeniad TB pan fydd yr anifeiliaid yn pori?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Sut byddwch chi’n rheoli slyri a gwrtaith?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Caiff gwrtaith a slyri eu storio’n ddiogel fel nad yw anifeiliaid domestig a gwyllt yn gallu cael gafael arnynt
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/manure-and-slurry-details?returnUrl=/tb/submit/check-answers" data-testid="manureAndSlurryDetails-change-link">Newid<span class="govuk-visually-hidden"> Sut byddwch chi’n rheoli slyri a gwrtaith?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Pa ddiheintydd ydych chi’n ei ddefnyddio?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      some disinfectant
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/disinfectant?returnUrl=/tb/submit/check-answers" data-testid="disinfectant-change-link">Newid<span class="govuk-visually-hidden"> Pa ddiheintydd ydych chi’n ei ddefnyddio?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Cadarnhau’r gyfradd gwanhau
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Rwy’n cadarnhau cyfradd gwanhau o 1:15 yn cael ei defnyddio ar y fferm neu’r safle
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/disinfectant-dilution?returnUrl=/tb/submit/check-answers" data-testid="dilutionRate-change-link">Newid<span class="govuk-visually-hidden"> Cadarnhau’r gyfradd gwanhau</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      A fydd yr anifeiliaid sy’n dod i mewn yn rhannu unrhyw gyfarpar a pheiriannau â’r fuches breswyl?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Ydw
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/equipment-any-shared?returnUrl=/tb/submit/check-answers" data-testid="equipmentShared-change-link">Newid<span class="govuk-visually-hidden"> A fydd yr anifeiliaid sy’n dod i mewn yn rhannu unrhyw gyfarpar a pheiriannau â’r fuches breswyl?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Pa fesurau sydd ar waith i lanhau a diheintio cyfarpar i leihau’r risg o ledaenu TB?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Mannau diheintio dynodedig
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/equipment-how-minimise-contamination?returnUrl=/tb/submit/check-answers" data-testid="equipmentHowMinimiseContamination-change-link">Newid<span class="govuk-visually-hidden"> Pa fesurau sydd ar waith i lanhau a diheintio cyfarpar i leihau’r risg o ledaenu TB?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      A fydd yr anifeiliaid sy’n dod i mewn yn cael eu cadw dan do?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Ydw
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/buildings-any-shared?returnUrl=/tb/submit/check-answers" data-testid="animalsHoused-change-link">Newid<span class="govuk-visually-hidden"> A fydd yr anifeiliaid sy’n dod i mewn yn cael eu cadw dan do?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Pa fesurau sy’n cael eu cymryd i leihau lledaeniad TB tra bydd yr anifeiliaid yn cael eu cadw dan do?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Gwahanu’r anifeiliaid sy’n dod i mewn drwy eu cadw mewn adeilad, sied neu gorlan ar wahân ar ôl cyrraedd
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/buildings-how-minimise-contamination?returnUrl=/tb/submit/check-answers" data-testid="buildingsHowMinimiseContamination-change-link">Newid<span class="govuk-visually-hidden"> Pa fesurau sy’n cael eu cymryd i leihau lledaeniad TB tra bydd yr anifeiliaid yn cael eu cadw dan do?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Pa fesurau y mae staff yn eu cymryd i leihau’r risg o ledaenu TB?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Dillad pwrpasol a chyfarpar diogelu personol (PPE)
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/people-disinfection?returnUrl=/tb/submit/check-answers" data-testid="peopleDisinfection-change-link">Newid<span class="govuk-visually-hidden"> Pa fesurau y mae staff yn eu cymryd i leihau’r risg o ledaenu TB?</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Pa gamau ydych chi’n eu cymryd i leihau’r risg o gael eich heintio gan fywyd gwyllt?
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Ffensys i atal moch daear, fel ffensys gwifrog, gatiau dalennog alwminiwm solet a ffensys rheilffordd neu ffensys trydanol sy’n gallu agor a chau
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity/badgers?returnUrl=/tb/submit/check-answers" data-testid="badgers-change-link">Newid<span class="govuk-visually-hidden"> Pa gamau ydych chi’n eu cymryd i leihau’r risg o gael eich heintio gan fywyd gwyllt?</span></a>
+    </dd>
+  </div>
+</dl>
+
+          <h2 class="govuk-heading-m">Map bioddiogelwch</h2>
+          
+  <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key govuk-!-width-one-half govuk-!-font-weight-regular">
+      Lanlwytho map bioddiogelwch
+    </dt>
+    <dd class="govuk-summary-list__value">
+      Map wedi'i lwytho i fyny
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/biosecurity-map/upload-plan?returnUrl=/tb/submit/check-answers" data-testid="upload-plan-change-link">Newid<span class="govuk-visually-hidden"> Lanlwytho map bioddiogelwch</span></a>
+    </dd>
+  </div>
+</dl>
+
+      </div>
+    </div>
+  </div>
+  <h2 class="govuk-heading-m">
+    Rhaid i chi dicio un blwch datganiad
+  </h2>
+    <form method="POST" novalidate="">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <input type="hidden" name="crumb" value="csrf-value">
+          <input type="hidden" name="nextPage" value="">
+
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+  <legend class="govuk-fieldset__legend">
+    Cyn i chi gyflwyno eich cais, rhaid i chi roi tic yn un o’r blychau datganiad.
+  </legend>
+  <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+    <div class="govuk-checkboxes__item">
+      <input class="govuk-checkboxes__input" id="confirmation" name="confirmation" type="checkbox" value="confirm" data-behaviour="exclusive" data-testid="confirm-checkbox">
+      <label class="govuk-label govuk-checkboxes__label" for="confirmation">
+        Mae manylion fy fferm neu fy safle yn gywir hyd eithaf fy ngwybodaeth
+      </label>
+    </div>
+    <div class="govuk-checkboxes__divider">neu</div>
+    <div class="govuk-checkboxes__item">
+      <input class="govuk-checkboxes__input" id="confirmation-3" name="confirmation" type="checkbox" value="other" data-behaviour="exclusive" data-testid="other-checkbox">
+      <label class="govuk-label govuk-checkboxes__label" for="confirmation-3">
+        Rwy’n cyflwyno ar ran rhywun arall ac yn cadarnhau bod y manylion a roddwyd yn gywir hyd eithaf fy ngwybodaeth
+      </label>
+    </div>
+  </div>
+</fieldset>
+</div>
+
+            <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button" id="continue-button">
+  Bwrw ymlaen
 </button>
         </div>
       </div>

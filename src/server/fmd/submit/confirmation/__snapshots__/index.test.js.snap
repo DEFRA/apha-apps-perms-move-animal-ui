@@ -15,15 +15,14 @@ exports[`FmdConfirmationPage FmdConfirmationPage should have the expected conten
 </div>
 
         <p class="govuk-body">
-          We have sent you a confirmation email. It will include your
-          application reference number.
+          We have sent you a confirmation email. It will include your application reference number.
         </p>
         <p class="govuk-body">
-          If approved, your licence will also be sent by email. You can contact
-          the Animal and Plant Health Agency (APHA) helpline on 03000 200 301 if
-          you have any issues receiving it.
+          If approved, your licence will also be sent by email. You can contact the Animal and Plant Health Agency (APHA) helpline on 03000 200 301 if you have any issues receiving it.
         </p>
-          <h2 class="govuk-heading-m">What happens next</h2>
+          <h2 class="govuk-heading-m">
+            What happens next
+          </h2>
   <p class="govuk-body">
     Licences can take up to 5 days to issue. For welfare cases, we will aim to
     process applications sooner.

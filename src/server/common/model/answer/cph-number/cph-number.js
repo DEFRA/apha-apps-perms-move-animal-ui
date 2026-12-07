@@ -1,7 +1,10 @@
 import { config } from '~/src/config/config.js'
 import { TextAnswer } from '../text/text.js'
 import { matchCph } from '../../../helpers/cph-matching/index.js'
-import { resolveValidationMessage } from '../validation.js'
+import {
+  buildVisuallyHiddenText,
+  resolveValidationMessage
+} from '../validation.js'
 
 /** @import { TextConfig } from '../text/text.js' */
 /** @import { AnswerViewModelOptions } from '../answer-model.js' */
@@ -73,7 +76,8 @@ export class CphNumberAnswer extends TextAnswer {
         isValid: false,
         errors: {
           [this.config.payloadKey]: {
-            text: resolveValidationMessage(unmatchedCphNumberError, translate)
+            text: resolveValidationMessage(unmatchedCphNumberError, translate),
+            visuallyHiddenText: buildVisuallyHiddenText(translate)
           }
         }
       }
@@ -97,7 +101,8 @@ export class CphNumberAnswer extends TextAnswer {
       ...errors,
       [key]: {
         ...errors[key],
-        text: resolveValidationMessage(unmatchedCphNumberError, translate)
+        text: resolveValidationMessage(unmatchedCphNumberError, translate),
+        visuallyHiddenText: buildVisuallyHiddenText(translate)
       }
     }
   }

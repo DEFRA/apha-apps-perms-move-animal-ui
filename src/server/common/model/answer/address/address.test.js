@@ -54,28 +54,28 @@ describe('Address.validate', () => {
       value: '',
       key: 'addressLine1',
       fallback: 'Enter address line 1, typically the building and street',
-      welsh: "Nodwch linell gyfeiriad 1, fel arfer yr adeilad a'r stryd"
+      welsh: 'Rhowch linell cyfeiriad 1, sef yr adeilad a’r stryd fel arfer'
     },
     {
       field: 'addressTown',
       value: '',
       key: 'townOrCity',
       fallback: 'Enter town or city',
-      welsh: 'Nodwch dref neu ddinas'
+      welsh: 'Rhowch y dref neu’r ddinas'
     },
     {
       field: 'addressPostcode',
       value: '',
       key: 'postcode',
       fallback: 'Enter postcode',
-      welsh: 'Nodwch god post'
+      welsh: 'Rhowch y cod post'
     },
     {
       field: 'addressPostcode',
       value: 'invalid postcode',
       key: 'postcodeFormat',
       fallback: 'Enter a full UK postcode',
-      welsh: 'Nodwch god post llawn y DU'
+      welsh: 'Rhowch god post llawn yn y DU'
     },
     {
       field: 'addressLine1',

@@ -19,7 +19,7 @@ class BiosecurityMapUploadPage extends Page {
   pageTitle = pageHeadingAndTitle
   noInputError = 'You need to upload your biosecurity map'
   wrongFileTypeError = 'The selected file must be a PNG, JPEG or PDF'
-  welshFileTypeError = "Rhaid i'r ffeil fod yn PNG, JPEG neu PDF"
+  welshFileTypeError = "Rhaid i'r ffeil a ddewiswyd fod yn PNG, JPEG neu’n PDF"
   fileSizeError = 'The selected file must be smaller than 10 MB'
 
   get fileInput() {
@@ -81,7 +81,7 @@ class BiosecurityMapUploadPage extends Page {
   async selectWelsh() {
     await selectLinkAndVerifyTitle(
       this.getLanguageLink('cy'),
-      'Llwythwch fap bioddiogelwch i fyny'
+      'Lanlwytho map bioddiogelwch'
     )
   }
 
@@ -89,7 +89,7 @@ class BiosecurityMapUploadPage extends Page {
     await this.selectWelsh()
     await validateElementVisibleAndText(
       this.introText,
-      "Mae angen i chi lwytho map o'r fferm neu'r safle i fyny."
+      'Mae angen i chi lanlwytho map o’r fferm neu’r safle.'
     )
     await validateElementVisibleAndText(this.fileUploadControl, 'Dewis ffeil')
 

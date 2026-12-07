@@ -6,6 +6,8 @@ import { DestinationSection } from '~/src/server/tb/destination/section.js'
 export class DestinationSummaryPage extends SummaryPage {
   pageTitle = 'Check your answers before you continue your application'
   pageHeading = 'Check your answers before you continue your application'
+  titleI18nKey = 'common.checkAnswers.sectionHeading'
+  headingI18nKey = 'common.checkAnswers.sectionHeading'
   sectionKey = 'destination'
   urlPath = `/${this.sectionKey}/check-answers`
   sectionFactory = (data) => DestinationSection.fromState(data)

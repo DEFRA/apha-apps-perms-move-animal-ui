@@ -29,11 +29,11 @@ class EarTagsOver42DaysOldPage extends SingleTextInputPage {
     await page.selectElement(this.getLanguageLink('cy'))
     await page.validateElementVisibleAndText(
       this.earTagsLabel,
-      'Nodwch y rhifau clust-dag ar gyfer yr anifeiliaid hyn'
+      'Rhowch rifau tagiau clust yr anifeiliaid hyn'
     )
     await page.validateElementVisibleAndText(
       this.earTagsHint,
-      'Mae angen i chi nodi pob rhif clust-dag ar linell ar wahân'
+      'Mae angen i chi roi rhif pob tag clust ar linell ar wahân'
     )
 
     await page.selectLinkAndVerifyTitle(
