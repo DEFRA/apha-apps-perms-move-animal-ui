@@ -1,4 +1,5 @@
 // External helpers
+import { browser } from '@wdio/globals'
 import {
   loginAndSaveSession,
   restoreSession
@@ -24,8 +25,14 @@ describe('Date Input Page Validation (single error shown)', () => {
   })
 
   beforeEach('Restore session and navigate to page', async () => {
+    await oldestCalfDobPage.open('/')
+    await browser.deleteCookies('language')
     await restoreSession()
     await oldestCalfDobPage.navigateToPageAndVerifyTitle()
+  })
+
+  afterEach('Clear the language preference', async () => {
+    await browser.deleteCookies('language')
   })
 
   it('shows "no input" error when all fields are blank', async () => {
@@ -33,6 +40,10 @@ describe('Date Input Page Validation (single error shown)', () => {
       { day: '', month: '', year: '' },
       oldestCalfDobPage.noInputError
     )
+  })
+
+  it('Should verify Welsh missing-date errors and restore English', async () => {
+    await oldestCalfDobPage.verifyWelshAndEnglishErrorTranslations()
   })
 
   it('shows day error when day is missing', async () => {
@@ -121,5 +132,6 @@ describe('Date Input Page Validation (single error shown)', () => {
 
     await oldestCalfDobPage.enterDateAndContinue(formatDateObject(oldDate))
     await waitForPagePath(identificationWarningPage.pagePath)
+    await identificationWarningPage.verifyWelshAndEnglishTranslations()
   })
 })

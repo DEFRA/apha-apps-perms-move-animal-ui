@@ -34,6 +34,10 @@ describe('origin type page test (off farm)', () => {
     await verifyRadioButtonNumber(5)
     await originTypePage.originTypeErrorTest(1)
   })
+
+  it('Should verify Welsh missing-selection errors and restore English', async () => {
+    await originTypePage.verifyWelshAndEnglishErrorTranslations()
+  })
 })
 
 describe('origin type page test (on farm)', () => {

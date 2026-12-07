@@ -64,6 +64,16 @@ class OriginTypePage extends RadioButtonBasePage {
     await super.selectRadioAndContinue(valueArray[0], nextPage)
   }
 
+  async verifyWelshAndEnglishErrorTranslations() {
+    await page.selectElement(this.getLanguageLink('cy'))
+    await this.selectContinue('Bwrw ymlaen')
+    await this.verifyWelshErrorsAndRestoreEnglish(
+      this.radioFieldError(),
+      'Dewiswch o ble mae’r anifeiliaid yn symud',
+      this.noInputError
+    )
+  }
+
   async selectTbRestrictedFarm(nextPage) {
     await super.selectRadioAndContinue(valueArray[1], nextPage)
   }

@@ -23,6 +23,7 @@ class FinalAnswersPage extends AnswersBasePage {
     destinationAddress: '[data-testid="destinationFarmAddress-change-link"]',
     maxAnimals: '[data-testid="howManyAnimalsMaximum-change-link"]',
     reason: '[data-testid="reasonForMovement-change-link"]',
+    restockAnimals: '[data-testid="restockAnimals-change-link"]',
     additionalInfo: '[data-testid="additionalInfo-change-link"]',
     halfHerd: '[data-testid="movingMoreThanHalfExistingHerd-change-link"]',
 

@@ -3,6 +3,7 @@ import {
   validateElementVisibleAndText,
   validateHrefOfElement
 } from '../../helpers/page.js'
+import { verifyWelshSummaryRow } from '../../helpers/testHelpers/checkAnswers.js'
 import taskListPage from '../../page-objects/taskListPage.js'
 import signInPage from '../../page-objects/signInPage.js'
 import { loginAndSaveSession } from '../../helpers/authSessionManager.js'
@@ -57,6 +58,15 @@ describe('Check your answers test - biosecurity', () => {
         expectedHref
       )
     })
+  })
+
+  it('Should translate the calves summary row into Welsh', async () => {
+    await verifyWelshSummaryRow(
+      identificationAnswersPage,
+      'calvesUnder42',
+      "A fyddwch chi'n symud unrhyw lloi dan 42 diwrnod oed?",
+      'Na'
+    )
   })
 
   it('Should verify continue takes you to task list', async () => {

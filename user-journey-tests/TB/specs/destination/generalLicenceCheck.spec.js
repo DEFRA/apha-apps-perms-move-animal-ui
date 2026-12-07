@@ -10,7 +10,11 @@ describe('General licence page test', () => {
     await generalLicencePage.navigateToPageAndVerifyTitle()
   })
 
-  it('Should verify pressing continue gives takes you to the check answers page', async () => {
+  it('Should translate the general licence guidance and Continue link', async () => {
+    await generalLicencePage.verifyWelshAndEnglishTranslations()
+  })
+
+  it('Should continue to the additional information page', async () => {
     await selectElement(generalLicencePage.continueLink)
     await waitForPagePath(additionalInfoPage.pagePath)
   })

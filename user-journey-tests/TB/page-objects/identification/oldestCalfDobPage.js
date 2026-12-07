@@ -45,6 +45,16 @@ class OldestCalfDOBPage extends Page {
     return super.getErrorLink(id)
   }
 
+  async verifyWelshAndEnglishErrorTranslations() {
+    await page.selectElement(this.getLanguageLink('cy'))
+    await this.selectContinue('Bwrw ymlaen')
+    await this.verifyWelshErrorsAndRestoreEnglish(
+      this.inputFieldError(),
+      'Rhowch ddyddiad geni’r llo hynaf',
+      this.noInputError
+    )
+  }
+
   async enterDateAndContinue({ day = '', month = '', year = '' }, nextPage) {
     if (day !== '') {
       await page.typeIntoElement(this.getDayInput(), day)

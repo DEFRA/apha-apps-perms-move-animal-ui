@@ -5,7 +5,8 @@ import emailPage from '../../page-objects/receiving-the-licence/emailPage.js'
 import taskListPage from '../../page-objects/taskListPage.js'
 import {
   validateAndAdjustEmail,
-  validateAndAdjustOwnerName
+  validateAndAdjustOwnerName,
+  verifyWelshSummaryRow
 } from '../../helpers/testHelpers/checkAnswers.js'
 import signInPage from '../../page-objects/signInPage.js'
 import { loginAndSaveSession } from '../../helpers/authSessionManager.js'
@@ -31,6 +32,15 @@ describe('Check your licence answers test', () => {
       firstNameDefault,
       lastNameDefault,
       true
+    )
+  })
+
+  it('Should translate the keeper name summary row into Welsh', async () => {
+    await verifyWelshSummaryRow(
+      licenceAnswersPage,
+      'name',
+      "Beth yw enw'r person a gofrestrwyd fel ceidwad yr anifeiliaid?",
+      `${firstNameDefault} ${lastNameDefault}`
     )
   })
 
