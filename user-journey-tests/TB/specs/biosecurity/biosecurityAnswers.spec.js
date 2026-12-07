@@ -2,6 +2,7 @@ import {
   validateElementVisibleAndText,
   validateHrefOfElement
 } from '../../helpers/page.js'
+import { verifyWelshSummaryRow } from '../../helpers/testHelpers/checkAnswers.js'
 import completeBiosecurityTask from '../../helpers/testHelpers/biosecurity.js'
 import biosecurityAnswersPage from '../../page-objects/biosecurity/biosecurityAnswersPage.js'
 import taskListPage from '../../page-objects/taskListPage.js'
@@ -105,6 +106,15 @@ describe('Check your answers test - biosecurity', () => {
         expectedHref
       )
     })
+  })
+
+  it('Should translate a selected biosecurity checkbox answer into Welsh', async () => {
+    await verifyWelshSummaryRow(
+      biosecurityAnswersPage,
+      'peopleDisinfection',
+      'Pa fesurau y mae staff yn eu cymryd i leihau’r risg o ledaenu TB?',
+      'Dillad pwrpasol a chyfarpar diogelu personol (PPE)'
+    )
   })
 
   it('Should verify continue takes you to task list', async () => {

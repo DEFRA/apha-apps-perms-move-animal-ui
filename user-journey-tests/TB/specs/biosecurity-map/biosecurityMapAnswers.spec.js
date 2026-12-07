@@ -2,6 +2,7 @@ import {
   validateElementVisibleAndText,
   validateHrefOfElement
 } from '../../helpers/page.js'
+import { verifyWelshSummaryRow } from '../../helpers/testHelpers/checkAnswers.js'
 import completeBiosecurityMapTask from '../../helpers/testHelpers/biosecurityMap.js'
 import biosecurityMapAnswersPage from '../../page-objects/biosecurity-map/biosecurityMapAnswersPage.js'
 import taskListPage from '../../page-objects/taskListPage.js'
@@ -23,6 +24,15 @@ describe('Check your answers test - biosecurity map', () => {
     await validateHrefOfElement(
       await biosecurityMapAnswersPage.getChangeLink('biosecMap'),
       '/biosecurity-map/upload-plan?returnUrl=/biosecurity-map/check-answers'
+    )
+  })
+
+  it('Should translate the uploaded map summary row into Welsh', async () => {
+    await verifyWelshSummaryRow(
+      biosecurityMapAnswersPage,
+      'biosecMap',
+      'Lanlwytho map bioddiogelwch',
+      "Map wedi'i lwytho i fyny"
     )
   })
 

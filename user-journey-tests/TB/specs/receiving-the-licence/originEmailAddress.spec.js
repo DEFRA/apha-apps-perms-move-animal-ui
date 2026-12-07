@@ -1,3 +1,4 @@
+import { browser } from '@wdio/globals'
 import originEmailAddressPage from '../../page-objects/receiving-the-licence/originEmailAddressPage.js'
 import destinationEmailAddressPage from '../../page-objects/receiving-the-licence/destinationEmailAddressPage.js'
 import signInPage from '../../page-objects/signInPage.js'
@@ -16,8 +17,18 @@ describe('Origin email address spec', () => {
   })
 
   beforeEach('Navigate to page', async () => {
+    await originEmailAddressPage.open('/')
+    await browser.deleteCookies('language')
     await restoreSession()
     await originEmailAddressPage.navigateToPageAndVerifyTitle()
+  })
+
+  afterEach('Clear the language preference', async () => {
+    await browser.deleteCookies('language')
+  })
+
+  it('Should verify Welsh invalid-email errors and restore English', async () => {
+    await originEmailAddressPage.verifyWelshAndEnglishErrorTranslations()
   })
 
   it('Should verify error when nothing is submitted', async () => {

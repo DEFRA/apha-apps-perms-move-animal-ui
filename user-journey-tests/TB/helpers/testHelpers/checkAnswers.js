@@ -5,6 +5,7 @@ import toFromFarmPage from '../../page-objects/origin/toFromFarmPage.js'
 import {
   clearElement,
   selectElement,
+  selectLinkAndVerifyTitle,
   validateElementVisibleAndText
 } from '../page.js'
 import finalAnswersPage from '../../page-objects/finalAnswersPage.js'
@@ -12,6 +13,24 @@ import originTypePage from '../../page-objects/origin/originTypePage.js'
 import ownerNamePage from '../../page-objects/receiving-the-licence/ownerNamePage.js'
 import keptSeparatelyPage from '../../page-objects/biosecurity/keptSeparatelyPage.js'
 import emailPage from '../../page-objects/receiving-the-licence/emailPage.js'
+
+export const verifyWelshSummaryRow = async (page, field, question, value) => {
+  await selectElement(page.getLanguageLink('cy'))
+
+  try {
+    await validateElementVisibleAndText(page.getQuestion(field), question)
+    await validateElementVisibleAndText(page.getValue(field), value)
+
+    const link = page.getChangeLink(field)
+    await expect(link).toBeDisplayed()
+    expect(await link.getText()).toMatch(/^Newid(?:\s|$)/)
+    expect(
+      (await link.$('.govuk-visually-hidden').getProperty('textContent')).trim()
+    ).toBe(question)
+  } finally {
+    await selectLinkAndVerifyTitle(page.getLanguageLink('en'), page.pageTitle)
+  }
+}
 
 export const validateOnOffFarm = async (changeLink, valueElement, nextPage) => {
   await selectElement(changeLink)

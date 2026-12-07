@@ -7,7 +7,8 @@ import {
   validateAndAdjustAddress,
   validateAndAdjustParishNumber,
   validateOnOffFarm,
-  validateOriginType
+  validateOriginType,
+  verifyWelshSummaryRow
 } from '../../../helpers/testHelpers/checkAnswers.js'
 import signInPage from '../../../page-objects/signInPage.js'
 import { loginAndSaveSession } from '../../../helpers/authSessionManager.js'
@@ -38,6 +39,15 @@ describe('Check your answers test', () => {
 
   beforeEach('Navigate to check answers page', async () => {
     await checkAnswersPage.navigateToPageAndVerifyTitle(false)
+  })
+
+  it('Should translate the movement direction summary row into Welsh', async () => {
+    await verifyWelshSummaryRow(
+      checkAnswersPage,
+      'onOffFarm',
+      'Ydych chi’n symud yr anifeiliaid ar eich fferm neu’ch safle neu oddi arnynt?',
+      'Oddi ar y fferm neu’r safle'
+    )
   })
 
   it('Should verify the back link is history -1', async () => {

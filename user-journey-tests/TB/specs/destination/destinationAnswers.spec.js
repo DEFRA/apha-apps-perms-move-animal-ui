@@ -3,6 +3,7 @@ import {
   validateElementVisibleAndText,
   waitForPagePath
 } from '../../helpers/page.js'
+import { verifyWelshSummaryRow } from '../../helpers/testHelpers/checkAnswers.js'
 import completeDestinationTask from '../../helpers/testHelpers/destination.js'
 import completeOriginTaskAnswers from '../../helpers/testHelpers/movementOrigin.js'
 import contactTbRestrictedFarmExitPage from '../../page-objects/destination/contactTbRestrictedFarmExitPage.js'
@@ -32,6 +33,13 @@ describe('Check your answers test - destination', () => {
     await validateElementVisibleAndText(
       await destinationAnswersPage.getValue('destinationType'),
       'Slaughter'
+    )
+
+    await verifyWelshSummaryRow(
+      destinationAnswersPage,
+      'destinationType',
+      'I ble mae’r anifeiliaid yn mynd?',
+      'Lladd'
     )
 
     await selectElement(

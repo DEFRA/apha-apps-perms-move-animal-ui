@@ -43,8 +43,8 @@ class Page {
     return $('.govuk-back-link')
   }
 
-  getContinueButton() {
-    return $('button=Continue')
+  getContinueButton(text = 'Continue') {
+    return $(`button=${text}`)
   }
 
   getHelpFooterText() {
@@ -213,8 +213,8 @@ class Page {
     await page.selectElement(this.getBackLink())
   }
 
-  async selectContinue() {
-    await page.selectElement(this.getContinueButton())
+  async selectContinue(text) {
+    await page.selectElement(this.getContinueButton(text))
     if (secureDeviceArray.includes(browser.capabilities?.deviceName)) {
       await page.checkForSecurityPopUpAndResolve()
     }
@@ -236,6 +236,20 @@ class Page {
       this.getErrorSummary(),
       errorMessage
     )
+  }
+
+  async verifyWelshErrorsAndRestoreEnglish(element, welshError, englishError) {
+    const summaryTitle = this.getErrorSummary().$('.govuk-error-summary__title')
+    const prefix = element.$('.govuk-visually-hidden')
+
+    await this.verifyErrorsOnPage(element, welshError)
+    await expect(summaryTitle).toHaveText('Mae problem')
+    expect((await prefix.getProperty('textContent')).trim()).toBe('Gwall:')
+
+    await page.selectElement(this.getLanguageLink('en'))
+    await this.verifyErrorsOnPage(element, englishError)
+    await expect(summaryTitle).toHaveText('There is a problem')
+    expect((await prefix.getProperty('textContent')).trim()).toBe('Error:')
   }
 
   async verifySummaryErrorLink(linkElement, fieldElement) {
