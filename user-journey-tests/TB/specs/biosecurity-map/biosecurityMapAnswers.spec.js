@@ -31,7 +31,7 @@ describe('Check your answers test - biosecurity map', () => {
     await verifyWelshSummaryRow(
       biosecurityMapAnswersPage,
       'biosecMap',
-      'Llwythwch fap bioddiogelwch i fyny',
+      'Lanlwytho map bioddiogelwch',
       "Map wedi'i lwytho i fyny"
     )
   })

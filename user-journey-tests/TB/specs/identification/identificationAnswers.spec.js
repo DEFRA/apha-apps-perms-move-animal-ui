@@ -64,8 +64,8 @@ describe('Check your answers test - biosecurity', () => {
     await verifyWelshSummaryRow(
       identificationAnswersPage,
       'calvesUnder42',
-      "A fyddwch chi'n symud unrhyw lloi dan 42 diwrnod oed?",
-      'Na'
+      'Fyddwch chi’n symud unrhyw loi dan 42 diwrnod oed?',
+      'Nac ydw'
     )
   })
 

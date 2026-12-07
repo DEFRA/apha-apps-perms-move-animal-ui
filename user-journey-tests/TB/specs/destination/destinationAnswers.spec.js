@@ -38,7 +38,7 @@ describe('Check your answers test - destination', () => {
     await verifyWelshSummaryRow(
       destinationAnswersPage,
       'destinationType',
-      "Ble mae'r anifeiliaid yn mynd iddo?",
+      'I ble mae’r anifeiliaid yn mynd?',
       'Lladd'
     )
 

@@ -45,8 +45,8 @@ describe('Check your answers test', () => {
     await verifyWelshSummaryRow(
       checkAnswersPage,
       'onOffFarm',
-      "A ydych chi'n symud yr anifeiliaid i mewn i'ch fferm neu'ch safle neu allan ohono?",
-      "Oddi ar y fferm neu'r safle"
+      'Ydych chi’n symud yr anifeiliaid ar eich fferm neu’ch safle neu oddi arnynt?',
+      'Oddi ar y fferm neu’r safle'
     )
   })
 

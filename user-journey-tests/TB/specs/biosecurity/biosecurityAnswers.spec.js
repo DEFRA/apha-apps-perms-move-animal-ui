@@ -112,8 +112,8 @@ describe('Check your answers test - biosecurity', () => {
     await verifyWelshSummaryRow(
       biosecurityAnswersPage,
       'peopleDisinfection',
-      "Pa fesurau mae staff yn eu cymryd i leihau'r risg o ledaenu TB?",
-      'Dillad penodol a chyfarpar diogelu personol (PPE)'
+      'Pa fesurau y mae staff yn eu cymryd i leihau’r risg o ledaenu TB?',
+      'Dillad pwrpasol a chyfarpar diogelu personol (PPE)'
     )
   })
 

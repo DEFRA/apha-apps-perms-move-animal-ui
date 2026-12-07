@@ -39,7 +39,7 @@ describe('Check your licence answers test', () => {
     await verifyWelshSummaryRow(
       licenceAnswersPage,
       'name',
-      "Beth yw enw'r person a gofrestrwyd fel ceidwad yr anifeiliaid?",
+      'Beth yw enw’r person a gofrestrwyd fel ceidwad yr anifeiliaid?',
       `${firstNameDefault} ${lastNameDefault}`
     )
   })
