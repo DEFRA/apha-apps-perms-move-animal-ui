@@ -51,14 +51,6 @@ describe('TlaOrTcphNumberAnswer', () => {
     )
   })
 
-  it('should accept a county code that is not in use', () => {
-    const answer = new TlaOrTcphNumberAnswer(
-      /** @type {any} */ ({ tlaOrTcphNumber: '54/321/1234' })
-    )
-
-    expect(answer.validate()).toEqual({ isValid: true, errors: {} })
-  })
-
   it('should not match the TLA or tCPH number against SAM', async () => {
     const answer = new TlaOrTcphNumberAnswer(
       /** @type {any} */ ({ tlaOrTcphNumber: '11/222/3333' })

@@ -3,7 +3,7 @@
  * These routes are registered in src/server/router.js.
  */
 
-import { TbCphNumberAnswer } from '../../common/model/answer/tb-cph-number/tb-cph-number.js'
+import { CphNumberAnswer } from '~/src/server/common/model/answer/cph-number/cph-number.js'
 import { QuestionPage } from '../../../common/model/page/question-page-model.js'
 import { TbQuestionPageController } from '../../question-page-controller.js'
 import { originFarmAddressPage } from '../origin-farm-address/index.js'
@@ -19,9 +19,9 @@ export class OriginFarmCphPage extends QuestionPage {
 
   questionKey = 'cphNumber'
 
-  Answer = TbCphNumberAnswer
+  Answer = CphNumberAnswer
 
-  /** @param {TbCphNumberAnswer} _answer */
+  /** @param {CphNumberAnswer} _answer */
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   nextPage(_answer) {
     return originFarmAddressPage

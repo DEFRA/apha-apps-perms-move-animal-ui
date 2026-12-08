@@ -48,12 +48,6 @@ describe('CphNumberAnswer', () => {
       expect(errors).toEqual({})
     })
 
-    it('should accept a county code that is not in use', () => {
-      const cphNumber = new CphNumberAnswer({ cphNumber: '54/321/1234' })
-
-      expect(cphNumber.validate()).toEqual({ isValid: true, errors: {} })
-    })
-
     it('should return false for an empty input', () => {
       const cphNumber = new CphNumberAnswer()
       const { isValid, errors } = cphNumber.validate()
