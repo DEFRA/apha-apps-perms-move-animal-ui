@@ -37,6 +37,7 @@ const KEY_FACT_TYPES = {
   requesterCph: 'text',
   additionalInformation: 'text',
   biosecurityMaps: 'file',
+  earTags: 'text',
   language: 'text'
 }
 
@@ -123,6 +124,23 @@ function addBiosecurityMaps(keyFacts, biosecurityMap) {
   const biosecurityMaps = extractBiosecurityMaps(biosecurityMap)
   if (biosecurityMaps.length > 0) {
     setKeyFact(keyFacts, 'biosecurityMaps', biosecurityMaps)
+  }
+}
+
+/**
+ * Merges the calf and older animal ear tags into one key fact, calves first.
+ * The over-42-days page shares the earTags answer. Joined with CRLF because
+ * that is how browsers submit the line breaks within each answer.
+ * @param {Record<string, any>} keyFacts
+ * @param {SectionModelV1} identification
+ */
+function addEarTags(keyFacts, identification) {
+  const earTags = ['earTagsCalves', 'earTags']
+    .map((key) => identification.getSectionAnswer(key)?.data?.value)
+    .filter(Boolean)
+
+  if (earTags.length > 0) {
+    setKeyFact(keyFacts, 'earTags', earTags.join('\r\n'))
   }
 }
 
@@ -285,6 +303,9 @@ export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
   const biosecurityMap = /** @type {SectionModelV1} */ (
     application.getSection('biosecurity-map')
   )
+  const identification = /** @type {SectionModelV1} */ (
+    application.getSection('identification')
+  )
 
   if (!origin || !destination || !licence) {
     throw new Error('Missing required section(s) for key facts generation')
@@ -311,6 +332,10 @@ export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
 
   if (biosecurityMap) {
     addBiosecurityMaps(keyFacts, biosecurityMap)
+  }
+
+  if (identification) {
+    addEarTags(keyFacts, identification)
   }
 
   setKeyFact(keyFacts, 'language', language)

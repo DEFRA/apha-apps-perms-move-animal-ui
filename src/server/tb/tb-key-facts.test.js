@@ -1,6 +1,9 @@
+import { subDays } from 'date-fns'
 import { LANGUAGE_CODES } from '../common/helpers/i18n/index.js'
 import { DestinationTypeAnswer } from '../common/model/answer/destination-type/destination-type.js'
 import { determineLicenceType, tbKeyFacts } from './tb-key-facts.js'
+import { IdentificationSection } from './identification/section.js'
+import { validIdentificationSectionState } from '../common/test-helpers/journey-state.js'
 
 /** @import { RawApplicationState } from '~/src/server/common/model/state/state-manager.js' */
 /** @import { TbApplicationModel } from './application.js' */
@@ -336,6 +339,119 @@ describe('tbKeyFacts', () => {
 
       expect(generateKeyFacts(skippedState).biosecurityMaps).toBeUndefined()
       expect(generateKeyFacts(emptyState).biosecurityMaps).toBeUndefined()
+    })
+  })
+
+  describe('animal identification', () => {
+    const earTags = 'UK123456700001\r\nUK123456700002'
+    const earTagsCalves = 'UK123456700003\r\n\r\nuk 1234567 00004'
+
+    it('should send ear tags exactly as entered', () => {
+      const state = createState({ identification: { earTags } })
+
+      expect(generateKeyFacts(state).earTags).toEqual({
+        type: 'text',
+        value: earTags
+      })
+    })
+
+    it('should send calf ear tags exactly as entered, as the earTags key fact', () => {
+      const state = createState({ identification: { earTagsCalves } })
+      const result = generateKeyFacts(state)
+
+      expect(result.earTags).toEqual({ type: 'text', value: earTagsCalves })
+      expect(result).not.toHaveProperty('earTagsCalves')
+    })
+
+    it('should merge calf and older animal ear tags into one key fact, calves first', () => {
+      const state = createState({
+        identification: { earTags, earTagsCalves }
+      })
+      const result = generateKeyFacts(state)
+
+      expect(result.earTags).toEqual({
+        type: 'text',
+        value: `${earTagsCalves}\r\n${earTags}`
+      })
+      expect(result).not.toHaveProperty('earTagsCalves')
+    })
+
+    it('should not send ear tags when none were collected', () => {
+      const noSection = generateKeyFacts(createState())
+      const emptySection = generateKeyFacts(
+        createState({ identification: { calvesUnder42DaysOld: 'no' } })
+      )
+
+      for (const result of [noSection, emptySection]) {
+        expect(result).not.toHaveProperty('earTags')
+      }
+    })
+
+    describe('from the real identification section', () => {
+      /** @param {RawApplicationState} state */
+      const earTagsValue = (state) => {
+        const identification = IdentificationSection.fromState(state)
+        const others = createApplication(createState())
+        const keyFacts = tbKeyFacts(
+          /** @type {TbApplicationModel} */ ({
+            getSection: (/** @type {string} */ key) =>
+              key === 'identification' ? identification : others.getSection(key)
+          })
+        )
+        return keyFacts.earTags?.value
+      }
+
+      const calfDob = subDays(new Date(), 10)
+      const withCalves = {
+        calvesUnder42DaysOld: 'yes',
+        oldestCalfDob: {
+          day: calfDob.getDate().toString(),
+          month: (calfDob.getMonth() + 1).toString(),
+          year: calfDob.getFullYear().toString()
+        },
+        earTagsCalves: 'CALF1\r\nCALF2',
+        animals42DaysOldOrOlder: 'yes',
+        testingDates: '01/01/2025',
+        earTags: 'OLDER1\r\nOLDER2'
+      }
+
+      it('should send ear tags from the over 42 days page', () => {
+        expect(
+          earTagsValue({ identification: validIdentificationSectionState })
+        ).toBe(validIdentificationSectionState.earTags)
+      })
+
+      it('should merge calf and older animal ear tags when both were entered', () => {
+        expect(earTagsValue({ identification: withCalves })).toBe(
+          'CALF1\r\nCALF2\r\nOLDER1\r\nOLDER2'
+        )
+      })
+
+      it('should not send older animal ear tags left over after answering no to animals 42 days or older', () => {
+        expect(
+          earTagsValue({
+            identification: { ...withCalves, animals42DaysOldOrOlder: 'no' }
+          })
+        ).toBe('CALF1\r\nCALF2')
+      })
+
+      it('should not send calf ear tags left over after answering no to calves', () => {
+        expect(
+          earTagsValue({
+            identification: { ...withCalves, calvesUnder42DaysOld: 'no' }
+          })
+        ).toBe('OLDER1\r\nOLDER2')
+      })
+
+      it('should send ear tags for an isolation unit movement to slaughter', () => {
+        expect(
+          earTagsValue({
+            origin: { onOffFarm: 'off', originType: 'iso-unit' },
+            destination: { destinationType: 'slaughter' },
+            identification: { earTags: 'ISO1\r\nISO2' }
+          })
+        ).toBe('ISO1\r\nISO2')
+      })
     })
   })
 
