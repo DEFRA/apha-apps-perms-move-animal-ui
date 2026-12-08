@@ -10,7 +10,7 @@ describe('Parish holding page test', () => {
   })
 
   it('Should choose an option and check its maintained', async () => {
-    const validInput = '54/321/1234'
+    const validInput = '55/321/1234'
     await destinationCPHPage.inputParishHoldingNumberAndContinue(
       validInput,
       destinationAddressPage

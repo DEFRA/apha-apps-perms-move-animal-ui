@@ -234,6 +234,64 @@ describe('tbKeyFacts', () => {
     })
   })
 
+  describe('country determination', () => {
+    const englishCph = '12/345/6789'
+    const welshCph = '55/345/6789'
+    const scottishCph = '66/345/6789'
+    const unusedCodeCph = '54/345/6789'
+
+    /**
+     * @param {string} onOffFarm
+     * @param {string} [originCph]
+     * @param {string} [destinationCph]
+     */
+    const movement = (onOffFarm, originCph, destinationCph) =>
+      createState({
+        origin: { onOffFarm, cphNumber: originCph },
+        destination: { destinationFarmCph: destinationCph }
+      })
+
+    it.each([
+      ['off', englishCph, welshCph, 'England'],
+      ['off', welshCph, scottishCph, 'Wales'],
+      ['off', scottishCph, englishCph, 'Scotland'],
+      ['on', welshCph, englishCph, 'England'],
+      ['on', scottishCph, welshCph, 'Wales'],
+      ['on', englishCph, scottishCph, 'Scotland']
+    ])(
+      'should, moving %s farm from %s to %s, be %s',
+      (onOffFarm, originCph, destinationCph, expected) => {
+        const state = movement(onOffFarm, originCph, destinationCph)
+
+        expect(generateKeyFacts(state).country).toEqual({
+          type: 'text',
+          value: expected
+        })
+      }
+    )
+
+    it('should be in English for a Welsh-language application', () => {
+      const keyFacts = generateKeyFacts(movement('off', welshCph), 'cy')
+
+      expect(keyFacts.language.value).toBe(LANGUAGE_CODES.welsh)
+      expect(keyFacts.country).toEqual({ type: 'text', value: 'Wales' })
+    })
+
+    it.each([
+      ['off', unusedCodeCph, englishCph],
+      ['on', englishCph, unusedCodeCph],
+      ['off', undefined, englishCph],
+      ['on', englishCph, undefined]
+    ])(
+      'should be left out when moving %s farm from %s to %s',
+      (onOffFarm, originCph, destinationCph) => {
+        const state = movement(onOffFarm, originCph, destinationCph)
+
+        expect(generateKeyFacts(state)).not.toHaveProperty('country')
+      }
+    )
+  })
+
   describe('keeper name determination', () => {
     const names = {
       fullName: { firstName: 'John', lastName: 'Doe' },
@@ -410,6 +468,7 @@ describe('tbKeyFacts', () => {
           value: { firstName: 'Jane', lastName: 'Smith' }
         },
         requesterCph: { type: 'text', value: '22/222/2222' },
+        country: { type: 'text', value: 'England' },
         biosecurityMaps: { type: 'file', value: ['map-key'] },
         language: { type: 'text', value: 'en' }
       })
@@ -456,6 +515,7 @@ describe('tbKeyFacts', () => {
           },
           originKeeperName: { type: 'name', value: licence.fullName },
           requesterCph: { type: 'text', value: '11/111/1111' },
+          country: { type: 'text', value: 'England' },
           language: { type: 'text', value: 'en' }
         })
       })
@@ -481,6 +541,7 @@ describe('tbKeyFacts', () => {
           destinationCph: { type: 'text', value: '22/222/2222' },
           originKeeperName: { type: 'name', value: licence.fullName },
           requesterCph: { type: 'text', value: '11/111/1111' },
+          country: { type: 'text', value: 'England' },
           language: { type: 'text', value: 'en' }
         })
       })

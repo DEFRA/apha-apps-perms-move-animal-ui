@@ -16,7 +16,7 @@ export const cphNumberRegex = /^(\d{2})\/(\d{3})\/(\d{4})$/i
 const invalidCphNumberError =
   'Enter the CPH number in the correct format, for example, 12/345/6789'
 const emptyCphNumberError = 'Enter the farm or premises CPH number'
-const unmatchedCphNumberError = {
+export const unmatchedCphNumberError = {
   message:
     'The CPH number you entered cannot be found. Check the number and try again',
   i18nKey: 'common.answer.cphNumber.validation.unmatched'

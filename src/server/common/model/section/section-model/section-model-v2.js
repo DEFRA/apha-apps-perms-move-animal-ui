@@ -14,6 +14,7 @@ import { TerminalPageController } from '@defra/forms-engine-plugin/controllers/i
  *  TaskDetailsViewModel,
  *  summaryViewModelData
  * } from './section-model.js'
+ * @import { AnswerData } from '~/src/server/common/model/answer/answer-model.js'
  * @import { RawApplicationState } from '~/src/server/common/model/state/state-manager.js'
  */
 
@@ -28,6 +29,18 @@ export class SectionModelV2 extends SectionModel {
   constructor(data) {
     super(data)
     this._data = data
+  }
+
+  /**
+   * @param {string} questionKey
+   * @returns {{ data: AnswerData } | undefined}
+   */
+  getSectionAnswer(questionKey) {
+    const questionAnswer = mapFormContextToAnswers(this._data).find(
+      (qa) => qa.questionKey === questionKey
+    )
+
+    return questionAnswer && { data: questionAnswer.answer }
   }
 
   /** @returns {SectionValidation} */

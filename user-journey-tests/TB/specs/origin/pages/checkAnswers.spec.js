@@ -13,7 +13,7 @@ import {
 import signInPage from '../../../page-objects/signInPage.js'
 import { loginAndSaveSession } from '../../../helpers/authSessionManager.js'
 
-const defaultCphNumber = '23/678/1234'
+const defaultCphNumber = '24/678/1234'
 const defaultLineOne = 'default line one'
 const defaultTownOrCity = 'default Gotham'
 const defaultPostcode = 'NB2A 1GG'

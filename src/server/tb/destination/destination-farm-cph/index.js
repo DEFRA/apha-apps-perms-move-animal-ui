@@ -1,5 +1,5 @@
 import { TbQuestionPageController } from '../../question-page-controller.js'
-import { CphNumberAnswer } from '../../../common/model/answer/cph-number/cph-number.js'
+import { TbCphNumberAnswer } from '../../common/model/answer/tb-cph-number/tb-cph-number.js'
 import { QuestionPage } from '../../../common/model/page/question-page-model.js'
 import { destinationFarmAddressPage } from '../destination-farm-address/index.js'
 
@@ -13,7 +13,7 @@ export class DestinationFarmCphPage extends QuestionPage {
 
   questionKey = 'destinationFarmCph'
 
-  Answer = CphNumberAnswer
+  Answer = TbCphNumberAnswer
 
   nextPage() {
     return destinationFarmAddressPage

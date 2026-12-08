@@ -1,5 +1,5 @@
 import { destinationFarmCphPage, DestinationFarmCphPage } from './index.js'
-import { CphNumberAnswer } from '../../../common/model/answer/cph-number/cph-number.js'
+import { TbCphNumberAnswer } from '../../common/model/answer/tb-cph-number/tb-cph-number.js'
 import { describePageSnapshot } from '../../../common/test-helpers/snapshot-page.js'
 import { destinationFarmAddressPage } from '../destination-farm-address/index.js'
 
@@ -44,7 +44,7 @@ describe('DestinationFarmCphPage', () => {
   })
 
   it('should have the correct Answer model', () => {
-    expect(page.Answer).toBe(CphNumberAnswer)
+    expect(page.Answer).toBe(TbCphNumberAnswer)
   })
 
   it('nextPage should return address page', () => {

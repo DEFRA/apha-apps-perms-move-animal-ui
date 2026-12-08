@@ -134,6 +134,28 @@ describe('SectionModelV2', () => {
     })
   })
 
+  describe('getSectionAnswer', () => {
+    const answer = { type: 'text', value: 'A1', displayText: 'Answer 1' }
+
+    beforeEach(() => {
+      jest
+        .mocked(mapFormContextToAnswers)
+        .mockReturnValue([{ question: 'Q1', questionKey: 'q1', answer }])
+    })
+
+    it('should return the answer data for the question', () => {
+      const section = new TestSection(mockFormContext)
+
+      expect(section.getSectionAnswer('q1')).toEqual({ data: answer })
+    })
+
+    it('should return undefined for a question that has not been answered', () => {
+      const section = new TestSection(mockFormContext)
+
+      expect(section.getSectionAnswer('does-not-exist')).toBeUndefined()
+    })
+  })
+
   describe('summaryViewModel', () => {
     it('should return summary view model with formatted answers', () => {
       const redirectUri = '/return-url'
