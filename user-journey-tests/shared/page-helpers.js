@@ -195,6 +195,9 @@ export const validateElementVisibleAndText = async (element, text) => {
   }
 }
 
+export const getElementTextContent = async (element) =>
+  element.execute((el) => el.textContent.trim())
+
 export const validateHrefOfElement = async (element, href) => {
   const hrefValue = await element.getAttribute('href')
   expect(hrefValue).toContain(href)

@@ -5,6 +5,7 @@ import { completeApplicationOnFarm } from '../helpers/testHelpers/finalAnswers.j
 import signInPage from '../page-objects/signInPage.js'
 import { loginAndSaveSession } from '../helpers/authSessionManager.js'
 import {
+  getElementTextContent,
   selectLinkAndVerifyTitle,
   validateElementVisibleAndText,
   validateHrefOfElement
@@ -61,11 +62,7 @@ describe('Check your final answers test', () => {
         '/destination/restocking-additional-info-animal-type?returnUrl=/tb/submit/check-answers'
       )
       expect(
-        (
-          await changeLink
-            .$('.govuk-visually-hidden')
-            .getProperty('textContent')
-        ).trim()
+        await getElementTextContent(changeLink.$('.govuk-visually-hidden'))
       ).toBe(animalQuestion)
 
       await validateElementVisibleAndText(
