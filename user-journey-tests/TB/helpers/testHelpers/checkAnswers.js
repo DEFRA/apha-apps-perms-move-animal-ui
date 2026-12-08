@@ -4,6 +4,7 @@ import parishHoldingNumberPage from '../../page-objects/origin/parishHoldingNumb
 import toFromFarmPage from '../../page-objects/origin/toFromFarmPage.js'
 import {
   clearElement,
+  getElementTextContent,
   selectElement,
   selectLinkAndVerifyTitle,
   validateElementVisibleAndText
@@ -24,9 +25,9 @@ export const verifyWelshSummaryRow = async (page, field, question, value) => {
     const link = page.getChangeLink(field)
     await expect(link).toBeDisplayed()
     expect(await link.getText()).toMatch(/^Newid(?:\s|$)/)
-    expect(
-      (await link.$('.govuk-visually-hidden').getProperty('textContent')).trim()
-    ).toBe(question)
+    expect(await getElementTextContent(link.$('.govuk-visually-hidden'))).toBe(
+      question
+    )
   } finally {
     await selectLinkAndVerifyTitle(page.getLanguageLink('en'), page.pageTitle)
   }

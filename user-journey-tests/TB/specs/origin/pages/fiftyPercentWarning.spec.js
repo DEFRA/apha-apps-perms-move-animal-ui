@@ -18,4 +18,8 @@ describe('Fifty percent warning page test', () => {
   it('Should verify that clicking the testing cattle guidance page results in navigating to the selected guidance', async () => {
     await fiftyPercentWarningPage.verifyGetYourCattleTestedLink()
   })
+
+  it('should show the TB compensation title, heading and warning in Welsh and English', async () => {
+    await fiftyPercentWarningPage.verifyWelshAndEnglishTranslations()
+  })
 })

@@ -244,12 +244,12 @@ class Page {
 
     await this.verifyErrorsOnPage(element, welshError)
     await expect(summaryTitle).toHaveText('Mae problem')
-    expect((await prefix.getProperty('textContent')).trim()).toBe('Gwall:')
+    expect(await page.getElementTextContent(prefix)).toBe('Gwall:')
 
     await page.selectElement(this.getLanguageLink('en'))
     await this.verifyErrorsOnPage(element, englishError)
     await expect(summaryTitle).toHaveText('There is a problem')
-    expect((await prefix.getProperty('textContent')).trim()).toBe('Error:')
+    expect(await page.getElementTextContent(prefix)).toBe('Error:')
   }
 
   async verifySummaryErrorLink(linkElement, fieldElement) {
