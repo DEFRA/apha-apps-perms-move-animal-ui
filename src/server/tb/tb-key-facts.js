@@ -1,6 +1,7 @@
 /** @import { TbApplicationModel } from './application.js' */
 /** @import { SectionModelV1 } from '../common/model/section/section-model/section-model-v1.js' */
 
+import { getCountryFromCph } from '../common/helpers/cph-country.js'
 import { LANGUAGE_CODES } from '../common/helpers/i18n/index.js'
 
 // Constants
@@ -35,6 +36,7 @@ const KEY_FACT_TYPES = {
   destinationAddress: 'address',
   destinationKeeperName: 'name',
   requesterCph: 'text',
+  country: 'text',
   additionalInformation: 'text',
   biosecurityMaps: 'file',
   earTags: 'text',
@@ -113,6 +115,17 @@ function addRequesterCph(keyFacts, origin) {
 
   if (!isOnFarm && keyFacts.originCph) {
     setKeyFact(keyFacts, 'requesterCph', keyFacts.originCph.value)
+  }
+}
+
+/**
+ * The country of the requester's CPH, left out if it can't be derived.
+ * @param {Record<string, any>} keyFacts
+ */
+function addCountry(keyFacts) {
+  const country = getCountryFromCph(keyFacts.requesterCph?.value)
+  if (country) {
+    setKeyFact(keyFacts, 'country', country)
   }
 }
 
@@ -329,6 +342,7 @@ export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
 
   addOptionalKeeperNames(keyFacts, origin, licence)
   addRequesterCph(keyFacts, origin)
+  addCountry(keyFacts)
 
   if (biosecurityMap) {
     addBiosecurityMaps(keyFacts, biosecurityMap)
