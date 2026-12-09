@@ -74,8 +74,10 @@ services:
       USE_SINGLE_INSTANCE_CACHE: true
       MOCK_VIRUS_SCAN_ENABLED: true
       MOCK_VIRUS_RESULT_DELAY: 3
+      CONSUMER_BUCKETS: apha
       SQS_ENDPOINT: http://localstack:4566
       S3_ENDPOINT: http://localstack:4566
+      DYNAMODB_ENDPOINT: http://localstack:4566
     networks:
       - cdp-tenant
 
@@ -137,13 +139,21 @@ services:
     environment:
       DEBUG: ${DEBUG:-1}
       LS_LOG: WARN # Localstack DEBUG Level
-      SERVICES: s3,sqs,sns,firehose
+      SERVICES: s3,sqs,sns,firehose,dynamodb
       LOCALSTACK_HOST: 127.0.0.1
     volumes:
       - '${TMPDIR:-/tmp}/localstack:/var/lib/localstack'
       - ./compose/start-localstack.sh:/etc/localstack/init/ready.d/start-localstack.sh
     healthcheck:
-      test: ['CMD', 'curl', 'localhost:4566']
+      test:
+        [
+          'CMD',
+          'awslocal',
+          'dynamodb',
+          'describe-table',
+          '--table-name',
+          'cdp-uploader-session'
+        ]
       interval: 5s
       start_period: 5s
       retries: 3
