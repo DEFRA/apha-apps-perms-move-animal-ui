@@ -225,16 +225,20 @@ describe('tbKeyFacts', () => {
       expect(getKeyFactValue(state, 'requesterCph')).toBe('11/111/1111')
     })
 
-    it('should not set requesterCph when CPH is missing', () => {
-      const stateOnFarm = createState({
-        origin: { onOffFarm: 'on' }
-      })
-      const stateOffFarm = createState({
-        origin: { onOffFarm: 'off' }
-      })
-      expect(generateKeyFacts(stateOnFarm).requesterCph).toBeUndefined()
-      expect(generateKeyFacts(stateOffFarm).requesterCph).toBeUndefined()
-    })
+    it.each([
+      ['on', '11/111/1111', undefined],
+      ['off', undefined, '22/222/2222']
+    ])(
+      'should not set requesterCph when the selected CPH is missing for %s farm',
+      (onOffFarm, originCph, destinationCph) => {
+        const state = createState({
+          origin: { onOffFarm, cphNumber: originCph },
+          destination: { destinationFarmCph: destinationCph }
+        })
+
+        expect(generateKeyFacts(state)).not.toHaveProperty('requesterCph')
+      }
+    )
   })
 
   describe('country determination', () => {

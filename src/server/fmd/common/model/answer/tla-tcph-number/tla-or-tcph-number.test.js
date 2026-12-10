@@ -1,11 +1,14 @@
 import { TextAnswer } from '~/src/server/common/model/answer/text/text.js'
 import { TlaOrTcphNumberAnswer } from './tla-or-tcph-number.js'
-import { matchCph } from '~/src/server/common/helpers/cph-matching/index.js'
-import { cphNumberRegex } from '~/src/server/common/model/answer/cph-number/cph-number.js'
+import { matchCph } from '~/src/server/common/helpers/cph-number/cph-matching/index.js'
+import { cphNumberRegex } from '~/src/server/common/model/answer/cph-number/cph-number-regex.js'
 
-jest.mock('~/src/server/common/helpers/cph-matching/index.js', () => ({
-  matchCph: jest.fn()
-}))
+jest.mock(
+  '~/src/server/common/helpers/cph-number/cph-matching/index.js',
+  () => ({
+    matchCph: jest.fn()
+  })
+)
 
 /** @import {CphNumberPayload} from '~/src/server/common/model/answer/cph-number/cph-number.js' */
 

@@ -1,8 +1,9 @@
 /** @import { TbApplicationModel } from './application.js' */
 /** @import { SectionModelV1 } from '../common/model/section/section-model/section-model-v1.js' */
 
-import { getCountryFromCph } from '../common/helpers/cph-country.js'
+import { getCountryFromCph } from '../common/helpers/cph-number/cph-country/index.js'
 import { LANGUAGE_CODES } from '../common/helpers/i18n/index.js'
+import { getRequesterCph } from './helpers/cph-number/index.js'
 
 // Constants
 const MOVEMENT_ON = 'on'
@@ -103,27 +104,22 @@ function addOptionalKeeperNames(keyFacts, origin, licence) {
 
 /**
  * @param {Record<string, any>} keyFacts
- * @param {SectionModelV1} origin
+ * @param {TbApplicationModel} application
  */
-function addRequesterCph(keyFacts, origin) {
-  const isOnFarm =
-    origin.getSectionAnswer('onOffFarm')?.data?.value === MOVEMENT_ON
-
-  if (isOnFarm && keyFacts.destinationCph) {
-    setKeyFact(keyFacts, 'requesterCph', keyFacts.destinationCph.value)
-  }
-
-  if (!isOnFarm && keyFacts.originCph) {
-    setKeyFact(keyFacts, 'requesterCph', keyFacts.originCph.value)
+function addRequesterCph(keyFacts, application) {
+  const requesterCph = getRequesterCph(application)
+  if (requesterCph) {
+    setKeyFact(keyFacts, 'requesterCph', requesterCph)
   }
 }
 
 /**
  * The country of the requester's CPH, left out if it can't be derived.
  * @param {Record<string, any>} keyFacts
+ * @param {TbApplicationModel} application
  */
-function addCountry(keyFacts) {
-  const country = getCountryFromCph(keyFacts.requesterCph?.value)
+function addCountry(keyFacts, application) {
+  const country = getCountryFromCph(getRequesterCph(application))
   if (country) {
     setKeyFact(keyFacts, 'country', country)
   }
@@ -341,8 +337,8 @@ export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
   )
 
   addOptionalKeeperNames(keyFacts, origin, licence)
-  addRequesterCph(keyFacts, origin)
-  addCountry(keyFacts)
+  addRequesterCph(keyFacts, application)
+  addCountry(keyFacts, application)
 
   if (biosecurityMap) {
     addBiosecurityMaps(keyFacts, biosecurityMap)
