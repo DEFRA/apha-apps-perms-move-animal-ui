@@ -1,7 +1,5 @@
-import {
-  CphNumberAnswer,
-  cphNumberRegex
-} from '~/src/server/common/model/answer/cph-number/cph-number.js'
+import { cphNumberRegex } from '~/src/server/common/model/answer/cph-number/cph-number-regex.js'
+import { CphNumberAnswer } from '~/src/server/common/model/answer/cph-number/cph-number.js'
 
 /** @import {TextConfig} from '~/src/server/common/model/answer/text/text.js' */
 

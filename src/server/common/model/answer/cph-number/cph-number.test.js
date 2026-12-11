@@ -6,9 +6,12 @@ import { spyOnConfig } from '~/src/server/common/test-helpers/config.js'
 
 const mockMatchCph = jest.fn()
 
-jest.mock('../../../helpers/cph-matching/index.js', () => ({
-  matchCph: (...args) => mockMatchCph(...args)
-}))
+jest.mock(
+  '~/src/server/common/helpers/cph-number/cph-matching/index.js',
+  () => ({
+    matchCph: (...args) => mockMatchCph(...args)
+  })
+)
 
 const validPayload = {
   cphNumber: '12/456/7899'

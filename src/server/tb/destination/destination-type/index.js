@@ -1,7 +1,7 @@
 import { DestinationTypeAnswer } from '~/src/server/common/model/answer/destination-type/destination-type.js'
 import { QuestionPage } from '../../../common/model/page/question-page-model.js'
 import { TbQuestionPageController } from '../../question-page-controller.js'
-import { determineLicenceType } from '../../tb-key-facts.js'
+import { determineLicenceType } from '../../helpers/licence-type/index.js'
 import { destinationGeneralLicencePage } from '../general-licence/index.js'
 import { destinationFarmCphPage } from '../destination-farm-cph/index.js'
 import { checkExistingLicenceExitPage } from '../check-existing-licence-exit-page/index.js'
@@ -11,6 +11,8 @@ import { destinationTypeOtherPage } from '../destination-type-other/index.js'
 import { afuOnlyOnExitPage } from '../afu-only-on-exit-page/index.js'
 import { destinationFarmAddressPage } from '../destination-farm-address/index.js'
 import { ownBothOriginAndDestinationPage } from '../own-both-origin-and-destination/index.js'
+import { OriginTypeAnswer } from '~/src/server/common/model/answer/origin-type/origin-type.js'
+import { isScotlandAndEnabled } from '../../helpers/scotland/index.js'
 
 /** @import { AnswerErrors } from "~/src/server/common/model/answer/validation.js" */
 /** @import { RawApplicationState } from '../../../common/model/state/state-manager.js' */
@@ -23,6 +25,19 @@ const offFarmNextPageMapping = {
   'iso-unit': checkExistingLicenceExitPage,
   'afu-or-market': additionalInfoPage,
   other: ownBothOriginAndDestinationPage
+}
+
+/**
+ * @param {string} originType
+ * @param {string} destType
+ * @param {RawApplicationState} context
+ */
+function isScottishRestrictedToSlaughter(originType, destType, context) {
+  return (
+    OriginTypeAnswer.isTbRestricted(originType) &&
+    destType === 'slaughter' &&
+    isScotlandAndEnabled(context)
+  )
 }
 
 export class DestinationTypePage extends QuestionPage {
@@ -46,7 +61,7 @@ export class DestinationTypePage extends QuestionPage {
     if (origin?.onOffFarm === 'on') {
       return this._onFarmNextPage(originType, destType)
     } else {
-      return this._offFarmNextPage(originType, destType)
+      return this._offFarmNextPage(originType, destType, context)
     }
   }
 
@@ -72,7 +87,7 @@ export class DestinationTypePage extends QuestionPage {
     return destinationFarmCphPage
   }
 
-  _offFarmNextPage(originType, destType) {
+  _offFarmNextPage(originType, destType, context) {
     if (originType === 'afu') {
       if (destType === 'slaughter') {
         return checkExistingLicenceExitPage
@@ -92,6 +107,10 @@ export class DestinationTypePage extends QuestionPage {
 
     if (destType === 'afu-or-market') {
       return additionalInfoPage
+    }
+
+    if (isScottishRestrictedToSlaughter(originType, destType, context)) {
+      return destinationFarmCphPage
     }
 
     return offFarmNextPageMapping[destType]
@@ -117,7 +136,11 @@ export class DestinationTypeController extends TbQuestionPageController {
   onAnswerSaved(req, answer, applicationState) {
     const originType = applicationState?.origin?.originType
     const destType = answer.value
-    const licenceType = determineLicenceType(originType, destType)
+    const licenceType = determineLicenceType(
+      originType,
+      destType,
+      applicationState
+    )
 
     req.logger.info(
       { event: 'licence_type_determined', stage: 'destination', licenceType },

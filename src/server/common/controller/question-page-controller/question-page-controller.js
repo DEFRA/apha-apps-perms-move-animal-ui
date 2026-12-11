@@ -145,6 +145,7 @@ export class QuestionPageController extends GenericPageController {
    * @param {Request} _req
    * @param {AnswerModel} _answer
    * @param {RawApplicationState} _applicationState
+   * @returns {void | Promise<void>}
    */
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function
   onAnswerSaved(_req, _answer, _applicationState) {}
@@ -191,7 +192,7 @@ export class QuestionPageController extends GenericPageController {
 
     state.set(this.page, answer)
 
-    this.onAnswerSaved(req, answer, applicationState)
+    await this.onAnswerSaved(req, answer, applicationState)
 
     const nextPage = this.page.nextPage(answer, applicationState)
 

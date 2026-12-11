@@ -1,6 +1,6 @@
-/** @typedef {'England' | 'Wales' | 'Scotland'} Country */
+import { getCountyCodeFromCph } from '../cph-county/index.js'
 
-const cphRegex = /^(\d{2})\/\d{3}\/\d{4}$/
+/** @typedef {'England' | 'Wales' | 'Scotland'} Country */
 
 /**
  * County codes in use, inclusive. Codes outside these ranges are unused.
@@ -21,7 +21,7 @@ const countyCodeRanges = [
  * @returns {Country | undefined} undefined if the county code is unused, or the CPH is missing or malformed
  */
 export const getCountryFromCph = (cph) => {
-  const countyCode = Number(cphRegex.exec(cph ?? '')?.[1])
+  const countyCode = getCountyCodeFromCph(cph)
 
   return countyCodeRanges.find(
     ({ from, to }) => countyCode >= from && countyCode <= to

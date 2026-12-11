@@ -1,4 +1,4 @@
-import { findMatchingCphs } from '../../apis/integration-bridge/index.js'
+import { findMatchingCphs } from '~/src/server/common/apis/integration-bridge/index.js'
 
 /** @import { Logger } from 'pino' */
 

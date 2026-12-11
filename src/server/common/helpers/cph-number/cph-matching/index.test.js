@@ -2,7 +2,7 @@ import { matchCph } from './index.js'
 
 const mockFindMatchingCphs = jest.fn()
 
-jest.mock('../../apis/integration-bridge/index.js', () => ({
+jest.mock('../../../apis/integration-bridge/index.js', () => ({
   findMatchingCphs: (...args) => mockFindMatchingCphs(...args)
 }))
 

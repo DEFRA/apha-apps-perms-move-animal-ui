@@ -218,7 +218,7 @@ describe('TbApplicationModel', () => {
   describe('version', () => {
     it('should return correct version', () => {
       const model = new TbApplicationModel({})
-      expect(model.version).toEqual({ major: 2, minor: 2 })
+      expect(model.version).toEqual({ major: 2, minor: 3 })
     })
   })
 

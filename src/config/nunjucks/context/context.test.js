@@ -76,6 +76,8 @@ describe('#context', () => {
           emailConfirmation: true,
           fmdJourney: true,
           exoticsJourney: true,
+          scotlandEnabled: true,
+          walesEnabled: true,
           pdfUpload: true,
           prototypeMode: false,
           translationEnabled: true
@@ -189,6 +191,8 @@ describe('#context cache', () => {
           exoticsJourney: true,
           fmdJourney: true,
           pdfUpload: true,
+          scotlandEnabled: true,
+          walesEnabled: true,
           prototypeMode: false,
           translationEnabled: true
         },

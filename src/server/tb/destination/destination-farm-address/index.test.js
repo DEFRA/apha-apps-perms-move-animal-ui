@@ -2,6 +2,7 @@ import { AddressAnswer } from '../../../common/model/answer/address/address.js'
 import { describePageSnapshot } from '../../../common/test-helpers/snapshot-page.js'
 import { howManyAnimalsMaximumPage } from '../how-many-animals-maximum/index.js'
 import { howManyAnimalsPage } from '../how-many-animals/index.js'
+import { spyOnConfig } from '../../../common/test-helpers/config.js'
 import {
   destinationFarmAddressPage,
   DestinationFarmAddressPage
@@ -61,6 +62,8 @@ describe('DestinationFarmAddressPage', () => {
     describe('off the farm', () => {
       const context = { origin: { onOffFarm: 'off' } }
 
+      afterEach(() => jest.restoreAllMocks())
+
       it('should return howManyAnimalsPage if coming from iso-unit', () => {
         const nextPage = page.nextPage(null, {
           ...context,
@@ -76,6 +79,26 @@ describe('DestinationFarmAddressPage', () => {
         const nextPage = page.nextPage(null, context)
         expect(nextPage).toBe(howManyAnimalsMaximumPage)
       })
+
+      it.each([
+        [true, howManyAnimalsPage],
+        [false, howManyAnimalsMaximumPage]
+      ])(
+        'returns the expected page for a Scottish origin when the flag is %s',
+        (enabled, expected) => {
+          spyOnConfig('featureFlags', { scotlandEnabled: enabled })
+
+          expect(
+            page.nextPage(null, {
+              origin: {
+                onOffFarm: 'off',
+                originType: 'tb-restricted-farm',
+                cphNumber: '66/345/6789'
+              }
+            })
+          ).toBe(expected)
+        }
+      )
 
       describePageSnapshot({
         describes: 'DestinationFarmAddressPage.content',
