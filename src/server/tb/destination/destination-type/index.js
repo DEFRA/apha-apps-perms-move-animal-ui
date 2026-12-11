@@ -29,6 +29,20 @@ const offFarmNextPageMapping = {
   other: ownBothOriginAndDestinationPage
 }
 
+/**
+ * @param {string} originType
+ * @param {string} destType
+ * @param {RawApplicationState} context
+ */
+function isScottishRestrictedToSlaughter(originType, destType, context) {
+  return (
+    config.get('featureFlags').scotlandEnabled &&
+    OriginTypeAnswer.isTbRestricted(originType) &&
+    destType === 'slaughter' &&
+    getCountryFromCph(getRequesterCph(context)) === 'Scotland'
+  )
+}
+
 export class DestinationTypePage extends QuestionPage {
   urlPath = '/destination/type-of-destination'
   sectionKey = 'destination'
@@ -98,12 +112,7 @@ export class DestinationTypePage extends QuestionPage {
       return additionalInfoPage
     }
 
-    if (
-      config.get('featureFlags').scotlandEnabled &&
-      OriginTypeAnswer.isTbRestricted(originType) &&
-      destType === 'slaughter' &&
-      getCountryFromCph(getRequesterCph(context)) === 'Scotland'
-    ) {
+    if (isScottishRestrictedToSlaughter(originType, destType, context)) {
       return destinationFarmCphPage
     }
 

@@ -39,4 +39,6 @@ export function getRequesterCph(application) {
   if (!isOnFarm && originCph) {
     return originCph
   }
+
+  return undefined
 }
