@@ -11,6 +11,10 @@ import { destinationTypeOtherPage } from '../destination-type-other/index.js'
 import { afuOnlyOnExitPage } from '../afu-only-on-exit-page/index.js'
 import { destinationFarmAddressPage } from '../destination-farm-address/index.js'
 import { ownBothOriginAndDestinationPage } from '../own-both-origin-and-destination/index.js'
+import { OriginTypeAnswer } from '~/src/server/common/model/answer/origin-type/origin-type.js'
+import { getCountryFromCph } from '~/src/server/common/helpers/cph-number/cph-country/index.js'
+import { getRequesterCph } from '../../helpers/cph-number/index.js'
+import { config } from '~/src/config/config.js'
 
 /** @import { AnswerErrors } from "~/src/server/common/model/answer/validation.js" */
 /** @import { RawApplicationState } from '../../../common/model/state/state-manager.js' */
@@ -46,7 +50,7 @@ export class DestinationTypePage extends QuestionPage {
     if (origin?.onOffFarm === 'on') {
       return this._onFarmNextPage(originType, destType)
     } else {
-      return this._offFarmNextPage(originType, destType)
+      return this._offFarmNextPage(originType, destType, context)
     }
   }
 
@@ -72,7 +76,7 @@ export class DestinationTypePage extends QuestionPage {
     return destinationFarmCphPage
   }
 
-  _offFarmNextPage(originType, destType) {
+  _offFarmNextPage(originType, destType, context) {
     if (originType === 'afu') {
       if (destType === 'slaughter') {
         return checkExistingLicenceExitPage
@@ -92,6 +96,16 @@ export class DestinationTypePage extends QuestionPage {
 
     if (destType === 'afu-or-market') {
       return additionalInfoPage
+    }
+
+    if (
+      config.get('featureFlags').scotlandEnabled &&
+      OriginTypeAnswer.isTbRestricted(originType) &&
+      destType === 'slaughter'
+    ) {
+      if (getCountryFromCph(getRequesterCph(context)) === 'Scotland') {
+        return destinationFarmCphPage
+      }
     }
 
     return offFarmNextPageMapping[destType]

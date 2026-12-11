@@ -14,6 +14,7 @@ import { afuOnlyOffExitPage } from '../afu-only-off-exit-page/index.js'
 import { afuOnlyOnExitPage } from '../afu-only-on-exit-page/index.js'
 import { destinationFarmAddressPage } from '../destination-farm-address/index.js'
 import { ownBothOriginAndDestinationPage } from '../own-both-origin-and-destination/index.js'
+import { spyOnConfig } from '../../../common/test-helpers/config.js'
 
 /** @import {DestinationTypeData} from '../../../common/model/answer/destination-type/destination-type.js' */
 
@@ -113,6 +114,52 @@ describe('DestinationTypePage.nextPage', () => {
       const answer = new DestinationTypeAnswer({ destinationType: 'slaughter' })
       const nextPage = page.nextPage(answer, context)
       expect(nextPage).toBe(destinationGeneralLicencePage)
+    })
+
+    describe('Scottish TB-restricted origins going to slaughter', () => {
+      afterEach(() => jest.restoreAllMocks())
+
+      it.each([
+        [true, '66/345/6789', destinationFarmCphPage],
+        [false, '66/345/6789', destinationGeneralLicencePage],
+        [true, '12/345/6789', destinationGeneralLicencePage],
+        [true, undefined, destinationGeneralLicencePage]
+      ])(
+        'uses Scotland flag %s for origin CPH %s',
+        (scotlandEnabled, cphNumber, expected) => {
+          spyOnConfig('featureFlags', { scotlandEnabled })
+          const answer = new DestinationTypeAnswer({
+            destinationType: 'slaughter'
+          })
+
+          expect(
+            page.nextPage(answer, {
+              origin: {
+                onOffFarm: 'off',
+                originType: 'tb-restricted-farm',
+                cphNumber
+              }
+            })
+          ).toBe(expected)
+        }
+      )
+
+      it('does not change routing for a different destination', () => {
+        spyOnConfig('featureFlags', { scotlandEnabled: true })
+        const answer = new DestinationTypeAnswer({
+          destinationType: 'dedicated-sale'
+        })
+
+        expect(
+          page.nextPage(answer, {
+            origin: {
+              onOffFarm: 'off',
+              originType: 'tb-restricted-farm',
+              cphNumber: '66/345/6789'
+            }
+          })
+        ).toBe(additionalInfoPage)
+      })
     })
 
     it('should return the check existing licence exit page when answer is "iso unit"', () => {

@@ -15,6 +15,31 @@ const createApplication = async (state) =>
   )
 
 describe('getRequesterCph', () => {
+  describe('raw application state', () => {
+    it.each([
+      ['on', '11/111/1111', '22/222/2222', '22/222/2222'],
+      ['off', '11/111/1111', '22/222/2222', '11/111/1111'],
+      ['on', '11/111/1111', undefined, undefined],
+      ['off', undefined, '22/222/2222', undefined],
+      ['off', '', '22/222/2222', undefined],
+      [undefined, '11/111/1111', '22/222/2222', '11/111/1111']
+    ])(
+      'selects the CPH for direction %s, origin %s and destination %s',
+      (direction, originCph, destinationCph, expected) => {
+        expect(
+          getRequesterCph({
+            origin: { onOffFarm: direction, cphNumber: originCph },
+            destination: { destinationFarmCph: destinationCph }
+          })
+        ).toBe(expected)
+      }
+    )
+
+    it('returns undefined when the state has no sections', () => {
+      expect(getRequesterCph({})).toBeUndefined()
+    })
+  })
+
   it.each([
     ['on', '22/222/2222'],
     ['off', '11/111/1111']

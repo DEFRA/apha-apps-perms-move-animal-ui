@@ -316,11 +316,17 @@ export const config = convict({
       default: !isProduction,
       env: 'TRANSLATION_ENABLED'
     },
-    nonEnglandCountriesEnabled: {
-      doc: 'Enable non-England countries',
+    scotlandEnabled: {
+      doc: 'Enable Scotland',
       format: Boolean,
       default: !isProduction,
-      env: 'NON_ENGLAND_COUNTRIES_ENABLED'
+      env: 'SCOTLAND_ENABLED'
+    },
+    walesEnabled: {
+      doc: 'Enable Wales',
+      format: Boolean,
+      default: !isProduction,
+      env: 'WALES_ENABLED'
     }
   },
   integrationBridge: {
