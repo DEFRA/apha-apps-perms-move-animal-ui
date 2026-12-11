@@ -4,25 +4,12 @@
 import { getCountryFromCph } from '../common/helpers/cph-number/cph-country/index.js'
 import { LANGUAGE_CODES } from '../common/helpers/i18n/index.js'
 import { getRequesterCph } from './helpers/cph-number/index.js'
+import { determineLicenceType } from './helpers/licence-type/index.js'
+import { OriginTypeAnswer } from '../common/model/answer/origin-type/origin-type.js'
 
 // Constants
 const MOVEMENT_ON = 'on'
 const MOVEMENT_OFF = 'off'
-const ORIGIN_TYPE_TB_RESTRICTED_FARM = 'tb-restricted-farm'
-const ORIGIN_TYPE_AFU = 'afu'
-const ORIGIN_TYPE_ISO_UNIT = 'iso-unit'
-const DESTINATION_TYPE_SLAUGHTER = 'slaughter'
-const DESTINATION_TYPE_AFU = 'afu'
-
-const TB_RESTRICTED_TYPES = new Set([ORIGIN_TYPE_TB_RESTRICTED_FARM, 'other'])
-
-const UNRESTRICTED_ORIGIN_TYPES = new Set(['market', 'unrestricted-farm'])
-
-const SALE_DESTINATION_TYPES = new Set([
-  'dedicated-sale',
-  DESTINATION_TYPE_AFU,
-  'afu-or-market'
-])
 
 /** @type {Record<string, string>} */
 const KEY_FACT_TYPES = {
@@ -84,7 +71,7 @@ function addOptionalKeeperNames(keyFacts, origin, licence) {
   const originType = origin.getSectionAnswer('originType')?.data?.value
   const isOnFarm = onOffFarm === MOVEMENT_ON
   const isOffFarm = onOffFarm === MOVEMENT_OFF
-  const isOriginRestricted = isTbRestricted(originType)
+  const isOriginRestricted = OriginTypeAnswer.isTbRestricted(originType)
   const fullName = licence.getSectionAnswer('fullName')?.data?.value
   const yourName = licence.getSectionAnswer('yourName')?.data?.value
 
@@ -154,82 +141,6 @@ function addEarTags(keyFacts, identification) {
 }
 
 /**
- * @param {string} type
- * @returns {boolean}
- */
-function isTbRestricted(type) {
-  return TB_RESTRICTED_TYPES.has(type)
-}
-
-/**
- * @param {string} originType
- * @returns {boolean}
- */
-function isOriginUnrestricted(originType) {
-  return UNRESTRICTED_ORIGIN_TYPES.has(originType)
-}
-
-/**
- * @param {string} destinationType
- * @returns {boolean}
- */
-function isDestinationSale(destinationType) {
-  return SALE_DESTINATION_TYPES.has(destinationType)
-}
-
-/**
- * @param {string} originType
- * @param {string} destinationType
- * @returns {boolean}
- */
-function isAfuToSpecialDestination(originType, destinationType) {
-  return (
-    originType === ORIGIN_TYPE_AFU &&
-    (destinationType === DESTINATION_TYPE_SLAUGHTER ||
-      isDestinationSale(destinationType))
-  )
-}
-
-/**
- * @param {string} originType
- * @param {string} destinationType
- */
-export function determineLicenceType(originType, destinationType) {
-  const isOriginRestricted = isTbRestricted(originType)
-  const isDestinationRestricted = isTbRestricted(destinationType)
-
-  if (originType === ORIGIN_TYPE_ISO_UNIT) {
-    if (destinationType === DESTINATION_TYPE_SLAUGHTER) {
-      return 'TB24'
-    }
-    if (destinationType === DESTINATION_TYPE_AFU) {
-      return 'TB16'
-    }
-  }
-
-  if (isOriginUnrestricted(originType) && isDestinationRestricted) {
-    return 'TB15'
-  }
-
-  if (isOriginRestricted && isDestinationRestricted) {
-    return 'TB16'
-  }
-
-  if (
-    (isOriginRestricted && isDestinationSale(destinationType)) ||
-    isAfuToSpecialDestination(originType, destinationType)
-  ) {
-    return 'TB16e'
-  }
-
-  if (isOriginRestricted && destinationType === DESTINATION_TYPE_SLAUGHTER) {
-    return 'TB24c'
-  }
-
-  return ''
-}
-
-/**
  * Determines the requester based on movement direction.
  * @param {SectionModelV1} origin
  */
@@ -258,8 +169,9 @@ function extractBiosecurityMaps(biosecurityMap) {
 /**
  * @param {SectionModelV1} origin
  * @param {SectionModelV1} destination
+ * @param {TbApplicationModel} application
  */
-function buildBasicKeyFacts(origin, destination) {
+function buildBasicKeyFacts(origin, destination, application) {
   const originType = origin.getSectionAnswer('originType')?.data?.value
   const destinationType =
     destination.getSectionAnswer('destinationType')?.data?.value
@@ -273,7 +185,7 @@ function buildBasicKeyFacts(origin, destination) {
   setKeyFact(
     keyFacts,
     'licenceType',
-    determineLicenceType(originType, destinationType)
+    determineLicenceType(originType, destinationType, application)
   )
   setKeyFact(keyFacts, 'requester', determineRequester(origin))
   setKeyFact(
@@ -319,7 +231,7 @@ export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
   if (!origin || !destination || !licence) {
     throw new Error('Missing required section(s) for key facts generation')
   }
-  const keyFacts = buildBasicKeyFacts(origin, destination)
+  const keyFacts = buildBasicKeyFacts(origin, destination, application)
 
   addOptionalField(keyFacts, origin, 'originCph', 'cphNumber')
   addOptionalField(keyFacts, origin, 'originAddress', 'address')

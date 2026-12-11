@@ -469,6 +469,25 @@ describe('QuestionPageController', () => {
       )
     })
 
+    it('should wait for onAnswerSaved and surface a rejected promise', async () => {
+      jest
+        .spyOn(controller, 'onAnswerSaved')
+        .mockRejectedValueOnce(new Error('Could not process saved answer'))
+
+      const response = await server.inject(
+        withCsrfProtection(
+          {
+            method: 'POST',
+            url: questionUrl,
+            payload: { [questionKey]: questionValue }
+          },
+          { Cookie: session.sessionID }
+        )
+      )
+
+      expect(response.statusCode).toBe(500)
+    })
+
     it('should not call onAnswerSaved when the answer is invalid', async () => {
       validationSpy.mockReturnValueOnce({ isValid: false, errors: {} })
       const onAnswerSavedSpy = jest.spyOn(controller, 'onAnswerSaved')

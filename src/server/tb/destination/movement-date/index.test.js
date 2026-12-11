@@ -2,6 +2,8 @@ import { describePageSnapshot } from '~/src/server/common/test-helpers/snapshot-
 import { Answer, movementDatePage } from './index.js'
 import { DateAnswer } from '~/src/server/common/model/answer/date/date.js'
 import { AdditionalInfoPage } from '../additional-info/index.js'
+import { differentSlaughterDatePage } from '../different-slaughter-date/index.js'
+import { spyOnConfig } from '../../../common/test-helpers/config.js'
 
 const sectionKey = 'destination'
 const questionKey = 'movementDate'
@@ -115,10 +117,28 @@ describe('MovementDatePage', () => {
   })
 
   describe('nextPage', () => {
-    it('should return AdditionalInfoPage for any value', () => {
-      const nextPage = page.nextPage()
+    afterEach(() => jest.restoreAllMocks())
+
+    it('should return AdditionalInfoPage when no requester CPH is available', () => {
+      const nextPage = page.nextPage(undefined, {})
       expect(nextPage).toBeInstanceOf(AdditionalInfoPage)
     })
+
+    it.each([
+      [true, differentSlaughterDatePage],
+      [false, expect.any(AdditionalInfoPage)]
+    ])(
+      'returns the expected page for a Scottish origin when the flag is %s',
+      (scotlandEnabled, expected) => {
+        spyOnConfig('featureFlags', { scotlandEnabled })
+
+        expect(
+          page.nextPage(undefined, {
+            origin: { onOffFarm: 'off', cphNumber: '66/345/6789' }
+          })
+        ).toEqual(expected)
+      }
+    )
   })
 
   describePageSnapshot({
