@@ -101,11 +101,10 @@ export class DestinationTypePage extends QuestionPage {
     if (
       config.get('featureFlags').scotlandEnabled &&
       OriginTypeAnswer.isTbRestricted(originType) &&
-      destType === 'slaughter'
+      destType === 'slaughter' &&
+      getCountryFromCph(getRequesterCph(context)) === 'Scotland'
     ) {
-      if (getCountryFromCph(getRequesterCph(context)) === 'Scotland') {
-        return destinationFarmCphPage
-      }
+      return destinationFarmCphPage
     }
 
     return offFarmNextPageMapping[destType]
