@@ -3,7 +3,7 @@ import { DateAnswer } from '~/src/server/common/model/answer/date/date.js'
 import { QuestionPage } from '~/src/server/common/model/page/question-page-model.js'
 import { additionalInfoPage } from '../additional-info/index.js'
 import { isScotlandAndEnabled } from '../../helpers/scotland/index.js'
-import { differentSlaughterDatePage } from '../different-slaughter-date/index.js'
+import { sameSlaughterDatePage } from '../same-slaughter-date/index.js'
 
 /** @import { DateConfig } from '~/src/server/common/model/answer/date/date.js' */
 /** @import { ServerRegisterPluginObject } from '@hapi/hapi' */
@@ -81,7 +81,7 @@ export class MovementDatePage extends QuestionPage {
 
   nextPage(_answer, context) {
     if (isScotlandAndEnabled(context)) {
-      return differentSlaughterDatePage
+      return sameSlaughterDatePage
     }
     return additionalInfoPage
   }

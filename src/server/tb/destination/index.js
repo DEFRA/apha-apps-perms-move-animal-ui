@@ -18,6 +18,8 @@ import { afuOnlyOffExit } from './afu-only-off-exit-page/index.js'
 import { afuOnlyOnExit } from './afu-only-on-exit-page/index.js'
 import { movementDate } from './movement-date/index.js'
 import { ownBothOriginAndDestination } from './own-both-origin-and-destination/index.js'
+import { slaughterDate } from './slaughter-date/index.js'
+import { sameSlaughterDate } from './same-slaughter-date/index.js'
 
 /**
  * @satisfies {ServerRegisterPluginObject<void>}
@@ -46,7 +48,9 @@ export const destination = {
         afuOnlyOffExit,
         afuOnlyOnExit,
         movementDate,
-        ownBothOriginAndDestination
+        ownBothOriginAndDestination,
+        sameSlaughterDate,
+        slaughterDate
       ])
     }
   }
