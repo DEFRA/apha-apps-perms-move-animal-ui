@@ -4,6 +4,7 @@ import { OriginTypeAnswer } from '../../../common/model/answer/origin-type/origi
 import { QuestionPage } from '../../../common/model/page/question-page-model.js'
 import { howManyAnimalsMaximumPage } from '../how-many-animals-maximum/index.js'
 import { howManyAnimalsPage } from '../how-many-animals/index.js'
+import { isScotlandAndEnabled } from '../../helpers/scotland/index.js'
 
 /**
  * @import { AnswerModel } from '../../../common/model/answer/answer-model.js'
@@ -32,7 +33,8 @@ export class DestinationFarmAddressPage extends QuestionPage {
       (context.origin?.onOffFarm === 'on' &&
         OriginTypeAnswer.isTbRestricted(context.origin?.originType)) ||
       (context.origin?.onOffFarm === 'off' &&
-        context.origin?.originType === 'iso-unit')
+        (context.origin?.originType === 'iso-unit' ||
+          isScotlandAndEnabled(context)))
     ) {
       return howManyAnimalsPage
     }

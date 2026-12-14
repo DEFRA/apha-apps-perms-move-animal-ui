@@ -1,4 +1,4 @@
-import { getCountryFromCph } from './cph-country.js'
+import { getCountryFromCph } from './index.js'
 
 /** @param {string} countyCode */
 const cphIn = (countyCode) => `${countyCode}/345/6789`

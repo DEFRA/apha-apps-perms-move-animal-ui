@@ -4,6 +4,7 @@ import { HowManyAnimalsAnswer } from '../../../common/model/answer/how-many-anim
 import { reasonForMovementPage } from '../reason-for-movement/index.js'
 import { additionalInfoPage } from '../additional-info/index.js'
 import { movementDatePage } from '../movement-date/index.js'
+import { spyOnConfig } from '../../../common/test-helpers/config.js'
 
 const sectionKey = 'destination'
 const question = 'How many animals are you planning to move?'
@@ -17,6 +18,8 @@ describe('HowManyAnimalsPage', () => {
   beforeEach(() => {
     page = new HowManyAnimalsPage()
   })
+
+  afterEach(() => jest.restoreAllMocks())
 
   it('should have the correct urlPath', () => {
     expect(page.urlPath).toBe(pageUrl)
@@ -61,6 +64,27 @@ describe('HowManyAnimalsPage', () => {
     })
     expect(nextPage).toBe(additionalInfoPage)
   })
+
+  it.each([
+    [true, movementDatePage],
+    [false, reasonForMovementPage]
+  ])(
+    'returns the expected page for a Scottish origin going to slaughter when the flag is %s',
+    (enabled, expected) => {
+      spyOnConfig('featureFlags', { scotlandEnabled: enabled })
+
+      expect(
+        page.nextPage(null, {
+          origin: {
+            onOffFarm: 'off',
+            originType: 'tb-restricted-farm',
+            cphNumber: '66/345/6789'
+          },
+          destination: { destinationType: 'slaughter' }
+        })
+      ).toBe(expected)
+    }
+  )
 
   it('nextPage should return address page as default', () => {
     const nextPage = page.nextPage(null, {})

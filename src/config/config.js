@@ -315,6 +315,18 @@ export const config = convict({
       format: Boolean,
       default: !isProduction,
       env: 'TRANSLATION_ENABLED'
+    },
+    scotlandEnabled: {
+      doc: 'Enable Scotland',
+      format: Boolean,
+      default: !isProduction,
+      env: 'SCOTLAND_ENABLED'
+    },
+    walesEnabled: {
+      doc: 'Enable Wales',
+      format: Boolean,
+      default: !isProduction,
+      env: 'WALES_ENABLED'
     }
   },
   integrationBridge: {

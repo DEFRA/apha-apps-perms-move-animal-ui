@@ -27,7 +27,7 @@ export class TbApplicationModel extends ApplicationModel {
   get version() {
     return {
       major: 2,
-      minor: 2
+      minor: 3
     }
   }
 

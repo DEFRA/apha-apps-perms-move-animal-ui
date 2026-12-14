@@ -1,9 +1,11 @@
 import { subDays } from 'date-fns'
 import { LANGUAGE_CODES } from '../common/helpers/i18n/index.js'
 import { DestinationTypeAnswer } from '../common/model/answer/destination-type/destination-type.js'
-import { determineLicenceType, tbKeyFacts } from './tb-key-facts.js'
+import { tbKeyFacts } from './tb-key-facts.js'
+import { determineLicenceType } from './helpers/licence-type/index.js'
 import { IdentificationSection } from './identification/section.js'
 import { validIdentificationSectionState } from '../common/test-helpers/journey-state.js'
+import { spyOnConfig } from '../common/test-helpers/config.js'
 
 /** @import { RawApplicationState } from '~/src/server/common/model/state/state-manager.js' */
 /** @import { TbApplicationModel } from './application.js' */
@@ -58,13 +60,19 @@ const generateKeyFacts = (state, language) =>
 const getKeyFactValue = (state, field) => generateKeyFacts(state)[field]?.value
 
 describe('determineLicenceType', () => {
+  const application = /** @type {TbApplicationModel} */ (
+    createApplication(createState())
+  )
+
   describe('isolation unit origin', () => {
     it('should return TB24 for iso-unit to slaughter', () => {
-      expect(determineLicenceType('iso-unit', 'slaughter')).toBe('TB24')
+      expect(determineLicenceType('iso-unit', 'slaughter', application)).toBe(
+        'TB24'
+      )
     })
 
     it('should return TB16 for iso-unit to afu', () => {
-      expect(determineLicenceType('iso-unit', 'afu')).toBe('TB16')
+      expect(determineLicenceType('iso-unit', 'afu', application)).toBe('TB16')
     })
 
     // Guard: a destination added to the form for an isolation unit origin
@@ -77,14 +85,18 @@ describe('determineLicenceType', () => {
 
       expect(destinations.length).toBeGreaterThan(0)
       destinations.forEach((destination) => {
-        expect(determineLicenceType('iso-unit', destination)).not.toBe('')
+        expect(
+          determineLicenceType('iso-unit', destination, application)
+        ).not.toBe('')
       })
     })
 
     it.each(['tb-restricted-farm', 'dedicated-sale', 'afu-or-market', 'other'])(
       'should return empty string for iso-unit to %s',
       (destination) => {
-        expect(determineLicenceType('iso-unit', destination)).toBe('')
+        expect(determineLicenceType('iso-unit', destination, application)).toBe(
+          ''
+        )
       }
     )
   })
@@ -112,8 +124,35 @@ describe('determineLicenceType', () => {
       ['afu', 'tb-restricted-farm', ''],
       ['afu', 'iso-unit', '']
     ])('%s to %s should return %p', (origin, destination, expected) => {
-      expect(determineLicenceType(origin, destination)).toBe(expected)
+      expect(determineLicenceType(origin, destination, application)).toBe(
+        expected
+      )
     })
+  })
+
+  describe('Scottish TB-restricted origins', () => {
+    afterEach(() => jest.restoreAllMocks())
+
+    it.each([
+      ['tb-restricted-farm', 'slaughter', '66/345/6789', true, 'TB24'],
+      ['other', 'slaughter', '66/345/6789', true, 'TB24'],
+      ['tb-restricted-farm', 'slaughter', '66/345/6789', false, 'TB24c'],
+      ['tb-restricted-farm', 'slaughter', '12/345/6789', true, 'TB24c'],
+      ['tb-restricted-farm', 'afu', '66/345/6789', true, 'TB16e'],
+      ['afu', 'slaughter', '66/345/6789', true, 'TB16e']
+    ])(
+      'returns %s to %s for CPH %s with Scotland flag %s as %s',
+      (origin, destination, cphNumber, scotlandEnabled, expected) => {
+        spyOnConfig('featureFlags', { scotlandEnabled })
+        const state = createState({
+          origin: { onOffFarm: 'off', originType: origin, cphNumber },
+          destination: { destinationType: destination }
+        })
+
+        expect(getKeyFactValue(state, 'licenceType')).toBe(expected)
+        expect(determineLicenceType(origin, destination, state)).toBe(expected)
+      }
+    )
   })
 })
 
@@ -225,16 +264,20 @@ describe('tbKeyFacts', () => {
       expect(getKeyFactValue(state, 'requesterCph')).toBe('11/111/1111')
     })
 
-    it('should not set requesterCph when CPH is missing', () => {
-      const stateOnFarm = createState({
-        origin: { onOffFarm: 'on' }
-      })
-      const stateOffFarm = createState({
-        origin: { onOffFarm: 'off' }
-      })
-      expect(generateKeyFacts(stateOnFarm).requesterCph).toBeUndefined()
-      expect(generateKeyFacts(stateOffFarm).requesterCph).toBeUndefined()
-    })
+    it.each([
+      ['on', '11/111/1111', undefined],
+      ['off', undefined, '22/222/2222']
+    ])(
+      'should not set requesterCph when the selected CPH is missing for %s farm',
+      (onOffFarm, originCph, destinationCph) => {
+        const state = createState({
+          origin: { onOffFarm, cphNumber: originCph },
+          destination: { destinationFarmCph: destinationCph }
+        })
+
+        expect(generateKeyFacts(state)).not.toHaveProperty('requesterCph')
+      }
+    )
   })
 
   describe('country determination', () => {

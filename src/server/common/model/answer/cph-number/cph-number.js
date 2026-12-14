@@ -1,6 +1,7 @@
 import { config } from '~/src/config/config.js'
 import { TextAnswer } from '../text/text.js'
-import { matchCph } from '../../../helpers/cph-matching/index.js'
+import { matchCph } from '~/src/server/common/helpers/cph-number/cph-matching/index.js'
+import { cphNumberRegex } from './cph-number-regex.js'
 import {
   buildVisuallyHiddenText,
   resolveValidationMessage
@@ -10,8 +11,6 @@ import {
 /** @import { AnswerViewModelOptions } from '../answer-model.js' */
 /** @import { AnswerErrors } from '../validation.js' */
 /** @import { Logger } from 'pino' */
-
-export const cphNumberRegex = /^(\d{2})\/(\d{3})\/(\d{4})$/i
 
 const invalidCphNumberError =
   'Enter the CPH number in the correct format, for example, 12/345/6789'
