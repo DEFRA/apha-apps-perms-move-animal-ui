@@ -462,7 +462,7 @@
       "additionalInfo": {
         "question": "Nodwch unrhyw wybodaeth ychwanegol (dewisol)",
         "validation": {
-          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na 5000 nod"
+          "maxLength": "Rhaid i'ch ateb fod yn ddim hirach na {{value}} nod"
         }
       },
       "reasonForMovement": {

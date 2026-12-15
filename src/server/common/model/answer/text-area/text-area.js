@@ -21,7 +21,9 @@ const textAreaSchema = ({ payloadKey, validation }, translate) => {
     .max(validation.maxLength.value)
 
   const messages = {
-    'string.max': resolveValidationMessage(validation.maxLength, translate),
+    'string.max': resolveValidationMessage(validation.maxLength, translate, {
+      value: validation.maxLength.value
+    }),
     'any.required': '',
     'string.empty': ''
   }
