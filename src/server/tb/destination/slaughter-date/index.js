@@ -52,7 +52,7 @@ export class Answer extends DateAnswer {
       },
       pastDate: {
         message: 'Slaughter date must be in the future',
-        i18nKey: 'tb.destination.slaughterDate.validation.futureDate'
+        i18nKey: 'tb.destination.slaughterDate.validation.pastDate'
       }
     }
   }
