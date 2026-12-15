@@ -2,7 +2,7 @@ import { describePageSnapshot } from '~/src/server/common/test-helpers/snapshot-
 import { Answer, movementDatePage } from './index.js'
 import { DateAnswer } from '~/src/server/common/model/answer/date/date.js'
 import { AdditionalInfoPage } from '../additional-info/index.js'
-import { differentSlaughterDatePage } from '../different-slaughter-date/index.js'
+import { sameSlaughterDatePage } from '../same-slaughter-date/index.js'
 import { spyOnConfig } from '../../../common/test-helpers/config.js'
 
 const sectionKey = 'destination'
@@ -125,7 +125,7 @@ describe('MovementDatePage', () => {
     })
 
     it.each([
-      [true, differentSlaughterDatePage],
+      [true, sameSlaughterDatePage],
       [false, expect.any(AdditionalInfoPage)]
     ])(
       'returns the expected page for a Scottish origin when the flag is %s',

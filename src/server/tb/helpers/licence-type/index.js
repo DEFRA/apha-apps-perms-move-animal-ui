@@ -33,14 +33,6 @@ export function determineLicenceType(originType, destinationType, application) {
     }
   }
 
-  if (
-    isOriginRestricted &&
-    destinationType === 'slaughter' &&
-    isScotlandAndEnabled(application)
-  ) {
-    return 'TB24'
-  }
-
   if (UNRESTRICTED_ORIGIN_TYPES.has(originType) && isDestinationRestricted) {
     return 'TB15'
   }
@@ -58,7 +50,7 @@ export function determineLicenceType(originType, destinationType, application) {
   }
 
   if (isOriginRestricted && destinationType === 'slaughter') {
-    return 'TB24c'
+    return isScotlandAndEnabled(application) ? 'TB24' : 'TB24c'
   }
 
   return ''

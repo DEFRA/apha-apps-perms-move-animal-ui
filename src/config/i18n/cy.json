@@ -608,6 +608,39 @@
         "infoPack": "Dylech gael trwydded gyffredinol yn y pecyn gwybodaeth a anfonwyd atoch gan yr Asiantaeth Iechyd Anifeiliaid a Phlanhigion (APHA). Postiwyd y pecyn atoch pan roddwyd eich buches dan gyfyngiadau TB.",
         "allowsSlaughterMovement": "Mae’r drwydded hon yn caniatáu i chi symud anifeiliaid o fferm dan gyfyngiadau TB i’w lladd.",
         "continueIfNone": "Os nad oes gennych drwydded gyffredinol, gallwch fwrw ymlaen i wneud cais am un newydd."
+      },
+      "sameSlaughterDate": {
+        "question": "A yw’r dyddiad symud yr un peth â’r dyddiad lladd?",
+        "options": {
+          "yes": {
+            "label": "Ydw"
+          },
+          "no": {
+            "label": "Nac ydw"
+          },
+          "notSure": {
+            "label": "Nid wyf yn siŵr"
+          }
+        },
+        "validation": {
+          "empty": "Dewiswch a yw’r dyddiad symud yr un peth â’r dyddiad lladd"
+        }
+      },
+      "slaughterDate": {
+        "question": "Pa ddyddiad fydd yr anifeiliaid yn cael eu lladd?",
+        "hint": "Er enghraifft, 7 10 2025",
+        "validation": {
+          "invalidDate": "Pa ddyddiad fydd yr anifeiliaid yn cael eu lladd?",
+          "missingDate": "Nodwch y dyddiad lladd",
+          "missingDay": "Dyddiad lladd yn colli’r diwrnod",
+          "missingMonth": "Dyddiad lladd yn colli’r mis",
+          "missingYear": "Dyddiad lladd yn colli’r flwyddyn",
+          "invalidDay": "Dyddiad lladd annilys",
+          "invalidMonth": "Mis lladd annilys",
+          "invalidYear": "Blwyddyn lladd annilys",
+          "nonFourDigitYear": "Blwyddyn yn rhaid i gynnwys 4 rhif",
+          "pastDate": "Dyddiad lladd yn y dyfodol"
+        }
       }
     },
     "identification": {
