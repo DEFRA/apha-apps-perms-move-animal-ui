@@ -428,6 +428,12 @@ export const config = convict({
     default: true,
     env: 'CLEAR_SESSION_ON_SEND'
   },
+  additionalInfoMaxLength: {
+    doc: 'Maximum number of characters for the TB additional information answer, in line with the Salesforce field limit',
+    format: 'nat',
+    default: 255,
+    env: 'ADDITIONAL_INFO_MAX_LENGTH'
+  },
   homepage: {
     serviceGovUkDomain: {
       doc: 'The service.gov.uk domain to match for homepage redirect',

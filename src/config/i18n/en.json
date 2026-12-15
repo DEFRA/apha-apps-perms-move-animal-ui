@@ -462,7 +462,7 @@
       "additionalInfo": {
         "question": "Enter any additional information (optional)",
         "validation": {
-          "maxLength": "Your answer must be no longer than 5000 characters"
+          "maxLength": "Your answer must be no longer than {{value}} characters"
         }
       },
       "reasonForMovement": {

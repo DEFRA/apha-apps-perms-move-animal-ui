@@ -151,6 +151,12 @@ CONSUMER_BUCKETS=apha
 MOCK_VIRUS_SCAN_ENABLED=false
 ```
 
+The additional information answer in the TB journey (`/destination/any-additional-info`) is limited to 255 characters, in line with the Salesforce field limit. To change the limit (the error message follows it), set the following environment variable:
+
+```bash
+ADDITIONAL_INFO_MAX_LENGTH=255
+```
+
 To enable domain-based homepage redirects (for multi-domain deployments), set the following environment variables:
 
 ```bash

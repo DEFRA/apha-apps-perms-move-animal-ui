@@ -87,6 +87,24 @@ describe('TextAreaAnswer.validate', () => {
     }
   )
 
+  it('should pass the max length to the translation', () => {
+    class TranslatedTextAreaAnswer extends TextAreaAnswer {
+      static config = {
+        payloadKey: 'textAreaPayload',
+        validation: {
+          maxLength: { value: 4, message: 'Too long', i18nKey: 'test.max' }
+        }
+      }
+    }
+    const translate = jest.fn((_key, fallback) => fallback)
+
+    new TranslatedTextAreaAnswer({ textAreaPayload: '12345' }).validate(
+      translate
+    )
+
+    expect(translate).toHaveBeenCalledWith('test.max', 'Too long', { value: 4 })
+  })
+
   it('should error if max length is exceeded', () => {
     const textAreaAnswer = new TestOptionalTextAreaAnswer({
       textAreaPayload: longAnswer
