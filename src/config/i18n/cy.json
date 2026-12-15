@@ -630,7 +630,7 @@
         "question": "Pa ddyddiad fydd yr anifeiliaid yn cael eu lladd?",
         "hint": "Er enghraifft, 7 10 2025",
         "validation": {
-          "invalidDate": "Dyddiad lladd annilys",
+          "invalidDate": "Pa ddyddiad fydd yr anifeiliaid yn cael eu lladd?",
           "missingDate": "Nodwch y dyddiad lladd",
           "missingDay": "Dyddiad lladd yn colli’r diwrnod",
           "missingMonth": "Dyddiad lladd yn colli’r mis",

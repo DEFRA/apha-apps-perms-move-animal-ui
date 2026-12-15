@@ -630,7 +630,7 @@
         "question": "What date will the animals be slaughtered?",
         "hint": "For example, 7 10 2025",
         "validation": {
-          "invalidDate": "Date the animals will move off the farm or premises must be a real date",
+          "invalidDate": "Slaughter date must be a real date",
           "missingDate": "Enter the date for slaughter ",
           "missingDay": "Slaughter date must include a day",
           "missingMonth": "Slaughter date must include a month",
