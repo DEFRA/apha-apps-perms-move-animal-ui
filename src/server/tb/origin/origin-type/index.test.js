@@ -6,6 +6,8 @@ import { originFarmCphPage } from '../origin-farm-cph/index.js'
 import { fiftyPercentWarningPage } from '../fifty-percent-warning/index.js'
 import { originContactTbRestrictedFarmPage } from '../contact-tb-restricted-farm/index.js'
 import { originTypeOtherPage } from '../origin-type-other/index.js'
+import { scotlandPage } from '../scotland/index.js'
+import { spyOnConfig } from '../../../common/test-helpers/config.js'
 
 /** @import { OriginTypeData } from '../../../common/model/answer/origin-type/origin-type.js' */
 
@@ -95,19 +97,33 @@ describe('#OriginPage.nextPage', () => {
   describe('On to the farm', () => {
     const context = { origin: { onOffFarm: 'on' } }
 
-    const fiftyPercentOriginTypes = ['market', 'unrestricted-farm'].map((v) => [
-      v
-    ])
+    afterEach(jest.restoreAllMocks)
 
-    it.each(fiftyPercentOriginTypes)(
-      `should return 50% warning page for ${fiftyPercentOriginTypes.join(', ')}`,
+    const noCphOriginTypes = ['market', 'unrestricted-farm'].map((v) => [v])
+
+    it.each(noCphOriginTypes)(
+      'should return 50% warning page for %s when Scotland is disabled',
       (testOriginType) => {
+        spyOnConfig('featureFlags', { scotlandEnabled: false })
         const answer = new OriginTypeAnswer(
           { originType: /** @type {OriginTypeData} */ (testOriginType) },
           context
         )
         const nextPage = page.nextPage(answer, context)
         expect(nextPage).toBe(fiftyPercentWarningPage)
+      }
+    )
+
+    it.each(noCphOriginTypes)(
+      'should return Scotland page for %s when Scotland is enabled',
+      (testOriginType) => {
+        spyOnConfig('featureFlags', { scotlandEnabled: true })
+        const answer = new OriginTypeAnswer(
+          { originType: /** @type {OriginTypeData} */ (testOriginType) },
+          context
+        )
+        const nextPage = page.nextPage(answer, context)
+        expect(nextPage).toBe(scotlandPage)
       }
     )
 
