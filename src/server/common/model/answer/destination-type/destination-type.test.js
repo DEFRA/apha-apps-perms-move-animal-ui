@@ -1,5 +1,6 @@
 import { RadioButtonAnswer } from '../radio-button/radio-button.js'
 import { DestinationTypeAnswer } from './destination-type.js'
+import { spyOnConfig } from '../../../test-helpers/config.js'
 /** @import {DestinationTypePayload} from './destination-type.js' */
 
 /** @type {DestinationTypePayload} */
@@ -33,7 +34,38 @@ describe('DestinationType', () => {
 })
 
 describe('DestinationType.config.options', () => {
-  afterEach(jest.resetAllMocks)
+  afterEach(jest.restoreAllMocks)
+
+  it.each([
+    ['tb-restricted-farm', true, '66/345/6789', 'afu'],
+    ['other', true, '66/345/6789', 'afu'],
+    ['tb-restricted-farm', false, '66/345/6789', 'afu-or-market'],
+    ['tb-restricted-farm', true, '12/345/6789', 'afu-or-market']
+  ])(
+    'should set the correct AFU option for %s origin when Scotland is %s and CPH is %s',
+    (originType, scotlandEnabled, cphNumber, expectedAfuOption) => {
+      spyOnConfig('featureFlags', { scotlandEnabled })
+      const context = {
+        origin: { onOffFarm: 'off', originType, cphNumber }
+      }
+
+      const config = new DestinationTypeAnswer(undefined, context).config
+
+      expect(Object.keys(config.options)).toHaveLength(5)
+      expect(config.options[expectedAfuOption].label).toBe(
+        expectedAfuOption === 'afu' ? afuLabel : afuOrMarketLabel
+      )
+      expect(config.options.slaughter.label).toBe(slaughterLabel)
+      expect(config.options['tb-restricted-farm'].label).toBe(
+        tbRestrictedFarmLabel
+      )
+      expect(config.options['iso-unit'].label).toBe('TB isolation unit')
+      expect(config.options.other.label).toBe(otherLabel)
+      expect(
+        config.options[expectedAfuOption === 'afu' ? 'afu-or-market' : 'afu']
+      ).toBeUndefined()
+    }
+  )
 
   it('should have the expected options to select from for off the farm movements when moving from TB restricted', () => {
     const context = {

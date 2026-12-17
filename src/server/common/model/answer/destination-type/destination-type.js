@@ -1,3 +1,4 @@
+import { isScotlandAndEnabled } from '~/src/server/tb/helpers/scotland/index.js'
 import { RadioButtonAnswer } from '../radio-button/radio-button.js'
 /** @import {RadioButtonConfigFactory, RadioOption} from '../radio-button/radio-button.js' */
 
@@ -67,12 +68,22 @@ const getDestinationOptions = (app) => {
   }
 
   if (isOriginTbRestricted) {
-    return {
-      slaughter: slaughterOption,
-      'afu-or-market': AfuOrMarketOption,
-      'tb-restricted-farm': tbRestrictedOption,
-      'iso-unit': isoUnitOption,
-      other: otherOption
+    if (isScotlandAndEnabled(app)) {
+      return {
+        slaughter: slaughterOption,
+        afu: afuOption,
+        'tb-restricted-farm': tbRestrictedOption,
+        'iso-unit': isoUnitOption,
+        other: otherOption
+      }
+    } else {
+      return {
+        slaughter: slaughterOption,
+        'afu-or-market': AfuOrMarketOption,
+        'tb-restricted-farm': tbRestrictedOption,
+        'iso-unit': isoUnitOption,
+        other: otherOption
+      }
     }
   }
 
