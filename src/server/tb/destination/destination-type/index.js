@@ -32,10 +32,10 @@ const offFarmNextPageMapping = {
  * @param {string} destType
  * @param {RawApplicationState} context
  */
-function isScottishRestrictedToSlaughter(originType, destType, context) {
+function isScottishRestrictedToSlaughterOrAFU(originType, destType, context) {
   return (
     OriginTypeAnswer.isTbRestricted(originType) &&
-    destType === 'slaughter' &&
+    (destType === 'slaughter' || destType === 'afu') &&
     isScotlandAndEnabled(context)
   )
 }
@@ -109,7 +109,7 @@ export class DestinationTypePage extends QuestionPage {
       return additionalInfoPage
     }
 
-    if (isScottishRestrictedToSlaughter(originType, destType, context)) {
+    if (isScottishRestrictedToSlaughterOrAFU(originType, destType, context)) {
       return destinationFarmCphPage
     }
 

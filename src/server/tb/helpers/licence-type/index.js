@@ -37,7 +37,11 @@ export function determineLicenceType(originType, destinationType, application) {
     return 'TB15'
   }
 
-  if (isOriginRestricted && isDestinationRestricted) {
+  if (
+    isOriginRestricted &&
+    (isDestinationRestricted ||
+      (destinationType === 'afu' && isScotlandAndEnabled(application)))
+  ) {
     return 'TB16'
   }
 

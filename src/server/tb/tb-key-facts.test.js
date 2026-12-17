@@ -138,7 +138,7 @@ describe('determineLicenceType', () => {
       ['other', 'slaughter', '66/345/6789', true, 'TB24'],
       ['tb-restricted-farm', 'slaughter', '66/345/6789', false, 'TB24c'],
       ['tb-restricted-farm', 'slaughter', '12/345/6789', true, 'TB24c'],
-      ['tb-restricted-farm', 'afu', '66/345/6789', true, 'TB16e'],
+      ['tb-restricted-farm', 'afu', '66/345/6789', true, 'TB16'],
       ['afu', 'slaughter', '66/345/6789', true, 'TB16e']
     ])(
       'returns %s to %s for CPH %s with Scotland flag %s as %s',
