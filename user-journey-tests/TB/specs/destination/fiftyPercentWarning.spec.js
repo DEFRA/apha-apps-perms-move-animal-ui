@@ -1,9 +1,9 @@
-import fiftyPercentWarningPage from '../../../page-objects/origin/fiftyPercentWarningPage.js'
-import signInPage from '../../../page-objects/signInPage.js'
+import fiftyPercentWarningPage from '../../page-objects/destination/fiftyPercentWarningPage.js'
+import signInPage from '../../page-objects/signInPage.js'
 import {
   loginAndSaveSession,
   restoreSession
-} from '../../../helpers/authSessionManager.js'
+} from '../../helpers/authSessionManager.js'
 
 describe('Fifty percent warning page test', () => {
   before(async () => {

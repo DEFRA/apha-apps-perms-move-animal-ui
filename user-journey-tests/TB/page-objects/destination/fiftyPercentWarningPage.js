@@ -5,12 +5,19 @@ import { verifyStaticPageTranslations } from '../../../shared/static-page-transl
 const pageHeadingAndTitle = 'Reduction in TB compensation'
 
 class FiftyPercentWarningPage extends Page {
-  pagePath = '/origin/fifty-percent-warning'
+  pagePath = '/destination/fifty-percent-warning'
   pageHeading = pageHeadingAndTitle
   pageTitle = pageHeadingAndTitle
 
   get getYourCattleTestedLink() {
     return $('a=GOV.UK Bovine TB guidance page')
+  }
+
+  async verifyAndContinue(nextPage) {
+    await page.waitForPagePath(this.pagePath)
+    await this.verifyPageHeadingAndTitle()
+    await this.selectContinue()
+    await page.waitForPagePath(nextPage.pagePath)
   }
 
   async verifyGetYourCattleTestedLink() {

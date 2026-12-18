@@ -4,10 +4,9 @@ import parishHoldingNumberPage from '../../page-objects/origin/parishHoldingNumb
 import newAddressPage from '../../page-objects/origin/newAddressPage.js'
 import taskListPage from '../../page-objects/taskListPage.js'
 
-import { validateElementVisibleAndText, waitForPagePath } from '../page.js'
+import { validateElementVisibleAndText } from '../page.js'
 import checkAnswersPage from '../../page-objects/origin/checkAnswersPage.js'
 import onFarmCPHPage from '../../page-objects/origin/onFarmCPHPage.js'
-import fiftyPercentWarningPage from '../../page-objects/origin/fiftyPercentWarningPage.js'
 import onFarmAddressPage from '../../page-objects/origin/onFarmAddressPage.js'
 import { navigateToTaskList } from './taskListNav.js'
 
@@ -44,9 +43,8 @@ const completeOriginTask = async ({
         townOrCity,
         postcode
       },
-      fiftyPercentWarningPage
+      checkAnswersPage
     )
-    await fiftyPercentWarningPage.selectContinue()
   } else {
     await toFromFarmPage.selectOffFarmAndContinue(originTypePage)
     await originTypePage.selectTbRestrictedFarm(parishHoldingNumberPage)
@@ -54,14 +52,12 @@ const completeOriginTask = async ({
       cphNumber,
       newAddressPage
     )
-    await newAddressPage.fillFormFieldsAndSubmit({
-      lineOne,
-      townOrCity,
-      postcode
-    })
+    await newAddressPage.fillFormFieldsAndSubmit(
+      { lineOne, townOrCity, postcode },
+      checkAnswersPage
+    )
   }
 
-  await waitForPagePath(checkAnswersPage.pagePath)
   await checkAnswersPage.verifyPageHeadingAndTitle()
   await validateElementVisibleAndText(
     checkAnswersPage.getValue('parishNumber'),
@@ -89,7 +85,7 @@ export const completeOriginTaskAnswersCustom = async (
 }
 
 export const destinationVariants = async (onFarm, afu, isoUnit = false) => {
-  const finalPage = onFarm ? fiftyPercentWarningPage : checkAnswersPage
+  const cphPage = onFarm ? onFarmCPHPage : parishHoldingNumberPage
   const addressPageType = onFarm ? onFarmAddressPage : newAddressPage
 
   await navigateToOriginFlow()
@@ -110,18 +106,19 @@ export const destinationVariants = async (onFarm, afu, isoUnit = false) => {
     else await originTypePage.selectTbRestrictedFarm(parishHoldingNumberPage)
   }
 
-  await parishHoldingNumberPage.inputParishHoldingNumberAndContinue(
+  await cphPage.inputParishHoldingNumberAndContinue(
     defaultCphNumber,
     addressPageType
   )
 
-  await newAddressPage.fillFormFieldsAndSubmit({
-    lineOne: defaultLineOne,
-    townOrCity: defaultTownOrCity,
-    postcode: defaultPostcode
-  })
-
-  await waitForPagePath(finalPage.pagePath)
+  await addressPageType.fillFormFieldsAndSubmit(
+    {
+      lineOne: defaultLineOne,
+      townOrCity: defaultTownOrCity,
+      postcode: defaultPostcode
+    },
+    checkAnswersPage
+  )
 }
 
 export default completeOriginTaskAnswers

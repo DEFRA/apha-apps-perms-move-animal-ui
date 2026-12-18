@@ -1,7 +1,8 @@
 import { loginAndSaveSession } from '../../helpers/authSessionManager.js'
-import { waitForElement, waitForPagePath } from '../../helpers/page.js'
+import { waitForElement } from '../../helpers/page.js'
 import additionalInfoPage from '../../page-objects/destination/additionalInfoPage.js'
 import destinationSelectionPage from '../../page-objects/destination/destinationSelectionPage.js'
+import fiftyPercentWarningPage from '../../page-objects/destination/fiftyPercentWarningPage.js'
 import signInPage from '../../page-objects/signInPage.js'
 
 describe('Additional info page test', () => {
@@ -10,9 +11,9 @@ describe('Additional info page test', () => {
     await additionalInfoPage.navigateToPageAndVerifyTitle()
   })
 
-  it('Should input no text and verify next page', async () => {
+  it('Should accept blank additional information and show the warning before the missing destination question', async () => {
     await waitForElement(additionalInfoPage.additionInfoInput)
     await additionalInfoPage.selectContinue()
-    await waitForPagePath(destinationSelectionPage.pagePath)
+    await fiftyPercentWarningPage.verifyAndContinue(destinationSelectionPage)
   })
 })

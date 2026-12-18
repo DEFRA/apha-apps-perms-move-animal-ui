@@ -8,7 +8,7 @@ export const config = {
     './specs/taskList.spec.js',
     './specs/submissionConfirmation.spec.js',
     './specs/origin/pages/checkAnswers.spec.js',
-    './specs/origin/pages/fiftyPercentWarning.spec.js',
+    './specs/destination/fiftyPercentWarning.spec.js',
     './specs/origin/pages/originType.spec.js',
     './specs/receiving-the-licence/**/*.js',
     './specs/biosecurity-map/**/*.js',

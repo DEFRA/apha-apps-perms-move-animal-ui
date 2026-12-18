@@ -9,6 +9,7 @@ import reasonForMovementPage from '../../page-objects/destination/reasonForMovem
 import { navigateToTaskList } from './taskListNav.js'
 import howManyAnimalsPage from '../../page-objects/destination/howManyAnimalsPage.js'
 import additionalInfoPage from '../../page-objects/destination/additionalInfoPage.js'
+import fiftyPercentWarningPage from '../../page-objects/destination/fiftyPercentWarningPage.js'
 import animalTypePage from '../../page-objects/destination/animalTypePage.js'
 import restockingReasonPage from '../../page-objects/destination/restockingReasonPage.js'
 import otherRestockingReasonPage from '../../page-objects/destination/otherRestockingReasonPage.js'
@@ -86,7 +87,7 @@ export const completeDestinationTaskOnFarmForUnrestrictedOrigin = async () => {
     additionalInfoPage
   )
   await additionalInfoPage.selectContinue()
-  await waitForPagePath(destinationAnswersPage.pagePath)
+  await fiftyPercentWarningPage.verifyAndContinue(destinationAnswersPage)
 }
 
 export const completeDestinationTaskOffFarmBetweenRestrictedPremises =
