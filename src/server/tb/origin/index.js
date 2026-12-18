@@ -8,6 +8,7 @@ import { originFarmAddress } from './origin-farm-address/index.js'
 import { fiftyPercentWarning } from './fifty-percent-warning/index.js'
 import { originContactTbRestrictedFarm } from './contact-tb-restricted-farm/index.js'
 import { originTypeOther } from './origin-type-other/index.js'
+import { scotland } from './scotland/index.js'
 
 /**
  * Sets up the routes used in the home page.
@@ -31,7 +32,8 @@ export const origin = {
         address,
         originSummary,
         fiftyPercentWarning,
-        originContactTbRestrictedFarm
+        originContactTbRestrictedFarm,
+        scotland
       ])
     }
   }

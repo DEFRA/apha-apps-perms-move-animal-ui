@@ -379,6 +379,20 @@
         "moreInfoIntro": "For more information, read the slaughter and compensation section on the",
         "moreInfoLinkText": "GOV.UK Bovine TB guidance page",
         "moreInfoSuffix": "(opens in new tab)."
+      },
+      "scotland": {
+        "question": "Is the movement origin in Scotland?",
+        "validation": {
+          "empty": "Select if the movement origin is in Scotland"
+        },
+        "options": {
+          "yes": {
+            "label": "Yes"
+          },
+          "no": {
+            "label": "No"
+          }
+        }
       }
     },
     "destination": {

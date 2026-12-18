@@ -6,6 +6,8 @@ import { originFarmCphPage } from '../origin-farm-cph/index.js'
 import { fiftyPercentWarningPage } from '../fifty-percent-warning/index.js'
 import { originContactTbRestrictedFarmPage } from '../contact-tb-restricted-farm/index.js'
 import { originTypeOtherPage } from '../origin-type-other/index.js'
+import { scotlandPage } from '../scotland/index.js'
+import { config } from '~/src/config/config.js'
 
 /** @import { AnswerErrors } from "~/src/server/common/model/answer/validation.js" */
 /** @import { RawApplicationState } from '../../../common/model/state/state-manager.js' */
@@ -54,7 +56,9 @@ export class OriginTypePage extends QuestionPage {
    */
   _onFarmNextPage(answer) {
     if (answer.value === 'market' || answer.value === 'unrestricted-farm') {
-      return fiftyPercentWarningPage
+      return config.get('featureFlags').scotlandEnabled
+        ? scotlandPage
+        : fiftyPercentWarningPage
     }
 
     if (answer.value === 'other') {

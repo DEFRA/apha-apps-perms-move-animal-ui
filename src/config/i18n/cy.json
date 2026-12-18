@@ -379,6 +379,20 @@
         "moreInfoIntro": "I gael rhagor o wybodaeth, darllenwch yr adran ar ladd ac iawndal ar",
         "moreInfoLinkText": "dudalen canllawiau TB Buchol GOV.UK",
         "moreInfoSuffix": "(yn agor mewn tab newydd)."
+      },
+      "scotland": {
+        "question": "Ydy’r symudiad o’r Alban?",
+        "validation": {
+          "empty": "Dewiswch os yw’r symudiad o’r Alban"
+        },
+        "options": {
+          "yes": {
+            "label": "Ydy"
+          },
+          "no": {
+            "label": "Nac ydy"
+          }
+        }
       }
     },
     "destination": {
