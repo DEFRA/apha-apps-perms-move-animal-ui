@@ -2,7 +2,7 @@ import { describePageSnapshot } from '~/src/server/common/test-helpers/snapshot-
 import { Answer, scotlandPage } from './index.js'
 import { RadioButtonAnswer } from '~/src/server/common/model/answer/radio-button/radio-button.js'
 import { originFarmCphPage } from '../origin-farm-cph/index.js'
-import { fiftyPercentWarningPage } from '../fifty-percent-warning/index.js'
+import { originSummaryPage } from '../summary/index.js'
 
 const sectionKey = 'origin'
 const questionKey = 'scotland'
@@ -64,10 +64,10 @@ describe('ScotlandPage', () => {
       expect(nextPage).toBe(originFarmCphPage)
     })
 
-    it('should return fifty-percent-warning when answer is no', () => {
+    it('should return summary page when answer is no', () => {
       const answer = new Answer({ scotland: 'no' })
       const nextPage = page.nextPage(answer)
-      expect(nextPage).toBe(fiftyPercentWarningPage)
+      expect(nextPage).toBe(originSummaryPage)
     })
   })
 

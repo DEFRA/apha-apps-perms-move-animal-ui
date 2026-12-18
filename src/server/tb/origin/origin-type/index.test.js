@@ -3,11 +3,11 @@ import { OriginTypeAnswer } from '../../../common/model/answer/origin-type/origi
 import { cphNumberPage } from '../cph-number/index.js'
 import { describePageSnapshot } from '../../../common/test-helpers/snapshot-page.js'
 import { originFarmCphPage } from '../origin-farm-cph/index.js'
-import { fiftyPercentWarningPage } from '../fifty-percent-warning/index.js'
 import { originContactTbRestrictedFarmPage } from '../contact-tb-restricted-farm/index.js'
 import { originTypeOtherPage } from '../origin-type-other/index.js'
 import { scotlandPage } from '../scotland/index.js'
 import { spyOnConfig } from '../../../common/test-helpers/config.js'
+import { originSummaryPage } from '../summary/index.js'
 
 /** @import { OriginTypeData } from '../../../common/model/answer/origin-type/origin-type.js' */
 
@@ -102,7 +102,7 @@ describe('#OriginPage.nextPage', () => {
     const noCphOriginTypes = ['market', 'unrestricted-farm'].map((v) => [v])
 
     it.each(noCphOriginTypes)(
-      'should return 50% warning page for %s when Scotland is disabled',
+      'should return summary page for %s when Scotland is disabled',
       (testOriginType) => {
         spyOnConfig('featureFlags', { scotlandEnabled: false })
         const answer = new OriginTypeAnswer(
@@ -110,7 +110,7 @@ describe('#OriginPage.nextPage', () => {
           context
         )
         const nextPage = page.nextPage(answer, context)
-        expect(nextPage).toBe(fiftyPercentWarningPage)
+        expect(nextPage).toBe(originSummaryPage)
       }
     )
 

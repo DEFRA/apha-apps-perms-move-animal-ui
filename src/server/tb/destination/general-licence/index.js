@@ -9,7 +9,8 @@ import { additionalInfoPage } from '../additional-info/index.js'
 
 export class DestinationGeneralLicencePage extends Page {
   sectionKey = 'destination'
-  urlKey = 'use-general-licence'
+  key = 'use-general-licence'
+  urlKey = this.key
   urlPath = `/${this.sectionKey}/${this.urlKey}`
   view = `tb/destination/general-licence/index`
 

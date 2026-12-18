@@ -5,13 +5,13 @@ import destinationCPHPage from '../../../page-objects/destination/destinationCPH
 import destinationSelectionPage from '../../../page-objects/destination/destinationSelectionPage.js'
 import howManyAnimalsPage from '../../../page-objects/destination/howManyAnimalsPage.js'
 import reasonForMovementPage from '../../../page-objects/destination/reasonForMovementPage.js'
-import fiftyPercentWarningPage from '../../../page-objects/origin/fiftyPercentWarningPage.js'
+import fiftyPercentWarningPage from '../../../page-objects/destination/fiftyPercentWarningPage.js'
+import checkAnswersPage from '../../../page-objects/origin/checkAnswersPage.js'
 import onFarmAddressPage from '../../../page-objects/origin/onFarmAddressPage.js'
 import onFarmCPHPage from '../../../page-objects/origin/onFarmCPHPage.js'
 import originTypePage from '../../../page-objects/origin/originTypePage.js'
 import toFromFarmPage from '../../../page-objects/origin/toFromFarmPage.js'
 import taskListPage from '../../../page-objects/taskListPage.js'
-import { waitForPagePath } from '../../page.js'
 
 export const enableIdentification = async () => {
   // Origin
@@ -28,9 +28,10 @@ export const enableIdentification = async () => {
       townOrCity: 'town',
       postcode: 'N11AA'
     },
-    fiftyPercentWarningPage
+    checkAnswersPage
   )
-  await taskListPage.navigateToPageAndVerifyTitle()
+  await checkAnswersPage.selectContinue()
+  await taskListPage.verifyPageHeadingAndTitle()
 
   // Destination
   await taskListPage.selectMovementDestination(destinationSelectionPage)
@@ -51,7 +52,7 @@ export const enableIdentification = async () => {
   await howManyAnimalsPage.inputTextAndContinue('550', reasonForMovementPage)
   await reasonForMovementPage.selectOtherAndContinue(additionalInfoPage)
   await additionalInfoPage.selectContinue()
-  await waitForPagePath(destinationAnswersPage.pagePath)
+  await fiftyPercentWarningPage.verifyAndContinue(destinationAnswersPage)
   await destinationAnswersPage.selectContinue()
   await taskListPage.verifyPageHeadingAndTitle()
 }

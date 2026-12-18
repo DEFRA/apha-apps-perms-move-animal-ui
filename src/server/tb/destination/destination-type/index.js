@@ -12,7 +12,7 @@ import { afuOnlyOnExitPage } from '../afu-only-on-exit-page/index.js'
 import { destinationFarmAddressPage } from '../destination-farm-address/index.js'
 import { ownBothOriginAndDestinationPage } from '../own-both-origin-and-destination/index.js'
 import { OriginTypeAnswer } from '~/src/server/common/model/answer/origin-type/origin-type.js'
-import { isScotlandAndEnabled } from '../../helpers/scotland/index.js'
+import { isScotlandAndEnabled } from '../../helpers/country/index.js'
 
 /** @import { AnswerErrors } from "~/src/server/common/model/answer/validation.js" */
 /** @import { RawApplicationState } from '../../../common/model/state/state-manager.js' */

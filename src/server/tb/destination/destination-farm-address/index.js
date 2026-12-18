@@ -4,7 +4,7 @@ import { OriginTypeAnswer } from '../../../common/model/answer/origin-type/origi
 import { QuestionPage } from '../../../common/model/page/question-page-model.js'
 import { howManyAnimalsMaximumPage } from '../how-many-animals-maximum/index.js'
 import { howManyAnimalsPage } from '../how-many-animals/index.js'
-import { isScotlandAndEnabled } from '../../helpers/scotland/index.js'
+import { isScotlandAndEnabled } from '../../helpers/country/index.js'
 
 /**
  * @import { AnswerModel } from '../../../common/model/answer/answer-model.js'

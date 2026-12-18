@@ -9,7 +9,7 @@ export const config = {
     './specs/submissionConfirmation.spec.js',
     './specs/origin/pages/checkAnswers.spec.js',
     './specs/receiving-the-licence/licenceAnswers.spec.js',
-    './specs/origin/pages/fiftyPercentWarning.spec.js',
+    './specs/destination/fiftyPercentWarning.spec.js',
     './specs/biosecurity-map/**/*.js',
     './specs/biosecurity/biosecurityAnswers.spec.js',
     './specs/biosecurity/biosecDynamicAnswers.spec.js',

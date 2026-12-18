@@ -15,3 +15,14 @@ export function isScotlandAndEnabled(application) {
     getCountryFromCph(getRequesterCph(application)) === 'Scotland'
   )
 }
+
+/**
+ * @param {TbApplicationModel | RawApplicationState} application
+ * @returns {boolean}
+ */
+export function isWalesAndEnabled(application) {
+  return (
+    config.get('featureFlags').walesEnabled &&
+    getCountryFromCph(getRequesterCph(application)) === 'Wales'
+  )
+}

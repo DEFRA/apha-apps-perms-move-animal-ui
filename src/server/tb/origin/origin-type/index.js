@@ -3,7 +3,7 @@ import { TbQuestionPageController } from '../../question-page-controller.js'
 import { cphNumberPage } from '~/src/server/tb/origin/cph-number/index.js'
 import { OriginTypeAnswer } from '../../../common/model/answer/origin-type/origin-type.js'
 import { originFarmCphPage } from '../origin-farm-cph/index.js'
-import { fiftyPercentWarningPage } from '../fifty-percent-warning/index.js'
+import { originSummaryPage } from '../summary/index.js'
 import { originContactTbRestrictedFarmPage } from '../contact-tb-restricted-farm/index.js'
 import { originTypeOtherPage } from '../origin-type-other/index.js'
 import { scotlandPage } from '../scotland/index.js'
@@ -58,7 +58,7 @@ export class OriginTypePage extends QuestionPage {
     if (answer.value === 'market' || answer.value === 'unrestricted-farm') {
       return config.get('featureFlags').scotlandEnabled
         ? scotlandPage
-        : fiftyPercentWarningPage
+        : originSummaryPage
     }
 
     if (answer.value === 'other') {

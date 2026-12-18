@@ -1,6 +1,6 @@
 import { OriginTypeAnswer } from '~/src/server/common/model/answer/origin-type/origin-type.js'
 import { DestinationTypeAnswer } from '~/src/server/common/model/answer/destination-type/destination-type.js'
-import { isScotlandAndEnabled } from '../scotland/index.js'
+import { isScotlandAndEnabled } from '../country/index.js'
 
 /** @import { TbApplicationModel } from '../../application.js' */
 /** @import { RawApplicationState } from '../../../common/model/state/state-manager.js' */

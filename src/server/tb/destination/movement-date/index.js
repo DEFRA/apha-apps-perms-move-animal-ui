@@ -2,7 +2,7 @@ import { TbQuestionPageController } from '~/src/server/tb/question-page-controll
 import { DateAnswer } from '~/src/server/common/model/answer/date/date.js'
 import { QuestionPage } from '~/src/server/common/model/page/question-page-model.js'
 import { additionalInfoPage } from '../additional-info/index.js'
-import { isScotlandAndEnabled } from '../../helpers/scotland/index.js'
+import { isScotlandAndEnabled } from '../../helpers/country/index.js'
 import { sameSlaughterDatePage } from '../same-slaughter-date/index.js'
 
 /** @import { DateConfig } from '~/src/server/common/model/answer/date/date.js' */
