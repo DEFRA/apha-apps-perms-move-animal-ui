@@ -14,6 +14,10 @@ import restockingReasonPage from '../../page-objects/destination/restockingReaso
 import otherRestockingReasonPage from '../../page-objects/destination/otherRestockingReasonPage.js'
 import ownBothOriginAndDestinationPage from '../../page-objects/destination/ownBothOriginAndDestinationPage.js'
 import maximumAnimalsPage from '../../page-objects/destination/maximumAnimalsPage.js'
+import movementDatePage from '../../page-objects/destination/movementDatePage.js'
+import sameSlaughterDatePage from '../../page-objects/destination/sameSlaughterDatePage.js'
+import slaughterDatePage from '../../page-objects/destination/slaughterDatePage.js'
+import { getFutureDateParts } from './dates.js'
 
 const passAdditionalInfo = async () => {
   await additionalInfoPage.selectContinue()
@@ -87,6 +91,55 @@ export const completeDestinationTaskOnFarmForUnrestrictedOrigin = async () => {
   )
   await additionalInfoPage.selectContinue()
   await waitForPagePath(destinationAnswersPage.pagePath)
+}
+
+export const navigateToSameSlaughterDate = async () => {
+  await navigateToTaskList()
+  await taskListPage.selectMovementDestination(destinationSelectionPage)
+  await destinationSelectionPage.selectSlaughterRadioAndContinue(
+    destinationCPHPage
+  )
+  await destinationCPHPage.verifyPageHeadingAndTitle()
+
+  await destinationCPHPage.inputParishHoldingNumberAndContinue(
+    '12/123/1234',
+    destinationAddressPage
+  )
+  await destinationAddressPage.verifyPageHeadingAndTitle()
+  await destinationAddressPage.fillFormFieldsAndSubmit(
+    { lineOne: '123', townOrCity: 'The street', postcode: 'N11AA' },
+    howManyAnimalsPage
+  )
+  await howManyAnimalsPage.verifyPageHeadingAndTitle()
+  await howManyAnimalsPage.inputTextAndContinue('550', movementDatePage)
+  await movementDatePage.verifyPageHeadingAndTitle()
+
+  await movementDatePage.enterDateAndContinue(
+    getFutureDateParts(),
+    sameSlaughterDatePage
+  )
+  await sameSlaughterDatePage.verifyPageHeadingAndTitle()
+}
+
+export const completeScottishSlaughterDestination = async (
+  additionalInfo = '',
+  slaughterDate
+) => {
+  await navigateToSameSlaughterDate()
+  if (slaughterDate) {
+    await sameSlaughterDatePage.selectNoAndContinue(slaughterDatePage)
+    await slaughterDatePage.enterDateAndContinue(
+      slaughterDate,
+      additionalInfoPage
+    )
+  } else {
+    await sameSlaughterDatePage.selectYesAndContinue(additionalInfoPage)
+  }
+  await additionalInfoPage.inputTextAndContinue(
+    additionalInfo,
+    destinationAnswersPage
+  )
+  await destinationAnswersPage.verifyPageHeadingAndTitle()
 }
 
 export const completeDestinationTaskOffFarmBetweenRestrictedPremises =

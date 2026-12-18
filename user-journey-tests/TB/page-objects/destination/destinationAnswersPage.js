@@ -17,7 +17,16 @@ class DestinationAnswersPage extends AnswersBasePage {
     restockAnimals: '[data-testid="restockAnimals-change-link"]',
     restockReasons: '[data-testid="restockReasons-change-link"]',
     restockAdditionalInfo: '[data-testid="restockAdditionalInfo-change-link"]',
+    sameSlaughterDate: '[data-testid="sameSlaughterDate-change-link"]',
+    slaughterDate: '[data-testid="slaughterDate-change-link"]',
     additionalInfo: '[data-testid="additionalInfo-change-link"]'
+  }
+
+  async verifySameSlaughterDateAnswer(answer) {
+    await expect(this.getQuestion('sameSlaughterDate')).toHaveText(
+      'Is the movement date the same as the slaughter date?'
+    )
+    await expect(this.getValue('sameSlaughterDate')).toHaveText(answer)
   }
 }
 
