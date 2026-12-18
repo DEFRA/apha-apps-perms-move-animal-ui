@@ -658,7 +658,7 @@
       },
       "fiftyPercentWarningWales": {
         "title": "Reduction in TB compensation",
-        "reductionWarning": "Animals entering a TB breakdown herd under licence will receive 50% less compensation if they are later removed as:",
+        "reductionWarning": "Animals entering a TB breakdown herd under licence will receive 50%% less compensation if they are later removed as:",
         "options": {
           "option-1": "TB reactors",
           "option-2": "direct contacts",

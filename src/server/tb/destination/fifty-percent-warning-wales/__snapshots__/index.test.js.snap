@@ -6,7 +6,7 @@ exports[`FiftyPercentWarningWalesPage should render the expected content 1`] = `
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">Reduction in TB compensation</h1>
       <p>
-        Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50% reduction in compensation.
+        Animals entering a TB breakdown herd under licence will receive 50% less compensation if they are later removed as:
       </p>
       <ul class="govuk-list govuk-list--bullet">
         <li>
@@ -42,7 +42,7 @@ exports[`FiftyPercentWarningWalesPage.welsh should render the expected content 1
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">Gostyngiad mewn iawndal TB</h1>
       <p>
-        Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50% mewn iawndal.
+        Bydd anifeiliaid sy’n ymuno â buches TB o dan drwydded yn cael 50% llai o iawndal os cânt eu symud fel:
       </p>
       <ul class="govuk-list govuk-list--bullet">
         <li>
