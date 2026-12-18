@@ -11,9 +11,18 @@ import {
 } from '../page.js'
 import finalAnswersPage from '../../page-objects/finalAnswersPage.js'
 import originTypePage from '../../page-objects/origin/originTypePage.js'
+import scotlandPage from '../../page-objects/origin/scotlandPage.js'
 import ownerNamePage from '../../page-objects/receiving-the-licence/ownerNamePage.js'
 import keptSeparatelyPage from '../../page-objects/biosecurity/keptSeparatelyPage.js'
 import emailPage from '../../page-objects/receiving-the-licence/emailPage.js'
+
+export const verifyScotlandAnswer = async (page, answer) => {
+  await expect(page.getQuestion('scotland')).toHaveText(
+    scotlandPage.pageHeading,
+    { trim: true }
+  )
+  await expect(page.getValue('scotland')).toHaveText(answer, { trim: true })
+}
 
 export const verifyWelshSummaryRow = async (page, field, question, value) => {
   await selectElement(page.getLanguageLink('cy'))

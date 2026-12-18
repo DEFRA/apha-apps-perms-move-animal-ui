@@ -7,7 +7,7 @@ import { submitScottishSlaughterApplication } from '../helpers/testHelpers/submi
 import { getSlaughterDateFixture } from '../helpers/testHelpers/dates.js'
 import slaughterDatePage from '../page-objects/destination/slaughterDatePage.js'
 
-describe('DSFAAP-3167/3168/3169 Scottish slaughter submission', () => {
+describe('@submission DSFAAP-3167/3168/3169 Scottish slaughter submission', () => {
   let correlation
   let stubId
 
