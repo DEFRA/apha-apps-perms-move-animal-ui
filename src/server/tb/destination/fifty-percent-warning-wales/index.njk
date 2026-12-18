@@ -1,0 +1,44 @@
+{% extends 'layouts/page.njk' %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{ pageTitle }}</h1>
+      <p>
+        {{ translate('tb.destination.fiftyPercentWarning.reductionWarning', 'Animals entering a TB breakdown herd under licence will receive 50% less compensation if they are later removed as:') }}
+      </p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          {{ translate('tb.destination.fiftyPercentWarningWales.options.option-1', 'TB reactors') }}
+        </li>
+        <li>
+          {{ translate('tb.destination.fiftyPercentWarningWales.options.option-2', 'direct contacts') }}
+        </li>
+        <li>
+          {{ translate('tb.destination.fiftyPercentWarningWales.options.option-3', 'compulsory inconclusive reactors (IRs)') }}
+        </li>
+      </ul>
+      <p>
+        {{ translate('tb.destination.fiftyPercentWarningWales.whenApplies', 'This reduction applies if the animals are removed before the herd is officially declared TB-free.') }}
+      </p>
+      <p>
+        {{ translate('tb.destination.fiftyPercentWarningWales.moreInfoIntro', 'For more information,') }}
+        <a
+          target="_blank"
+          href="https://www.gov.wales/compensation-animals-slaughtered-due-tb#164684"
+          >{{ translate('tb.destination.fiftyPercentWarningWales.moreInfoLinkText', 'read the guidance about compensation for animals slaughtered due to TB (opens in a new tab).') }}</a
+        >
+      </p>
+      <form action="{{ continueUrl }}" method="get" novalidate="">
+        <button
+          type="submit"
+          class="govuk-button"
+          data-module="govuk-button"
+          id="continue-button"
+        >
+          {{ translate('common.continue', 'Continue') }}
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

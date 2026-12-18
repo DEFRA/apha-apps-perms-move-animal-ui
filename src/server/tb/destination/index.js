@@ -20,6 +20,8 @@ import { movementDate } from './movement-date/index.js'
 import { ownBothOriginAndDestination } from './own-both-origin-and-destination/index.js'
 import { slaughterDate } from './slaughter-date/index.js'
 import { sameSlaughterDate } from './same-slaughter-date/index.js'
+import { fiftyPercentWarning } from './fifty-percent-warning/index.js'
+import { fiftyPercentWarningWales } from './fifty-percent-warning-wales/index.js'
 
 /**
  * @satisfies {ServerRegisterPluginObject<void>}
@@ -50,7 +52,9 @@ export const destination = {
         movementDate,
         ownBothOriginAndDestination,
         sameSlaughterDate,
-        slaughterDate
+        slaughterDate,
+        fiftyPercentWarning,
+        fiftyPercentWarningWales
       ])
     }
   }

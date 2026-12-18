@@ -1,17 +1,16 @@
 import { describePageSnapshot } from '../../../common/test-helpers/snapshot-page.js'
-import { OriginSummaryPage } from '../summary/index.js'
-import { FiftyPercentWarningPage } from './index.js'
+import { destinationSummaryPage } from '../summary/index.js'
+import { FiftyPercentWarningWalesPage } from './index.js'
 
-const sectionKey = 'origin'
+const sectionKey = 'destination'
 const heading = 'Reduction in TB compensation'
-const urlKey = 'fifty-percent-warning'
-const view = 'tb/origin/fifty-percent-warning/index'
-const pageUrl = '/origin/fifty-percent-warning'
+const urlKey = 'fifty-percent-warning-wales'
+const view = 'tb/destination/fifty-percent-warning-wales/index'
+const pageUrl = '/destination/fifty-percent-warning-wales'
 
-const nextPage = new OriginSummaryPage()
-const page = new FiftyPercentWarningPage()
+const page = new FiftyPercentWarningWalesPage()
 
-describe('FiftyPercentWarningPage', () => {
+describe('FiftyPercentWarningWalesPage', () => {
   it('should have correct url path', () => {
     expect(page.urlPath).toBe(pageUrl)
   })
@@ -37,22 +36,24 @@ describe('FiftyPercentWarningPage', () => {
   })
 
   it('should know the next page is the summary page', () => {
-    expect(page.nextPage().urlPath).toBe(nextPage.urlPath)
+    expect(page.nextPage().urlPath).toBe(destinationSummaryPage.urlPath)
   })
 
   it('should be able ot calculate the next page URL as a string for the template', async () => {
-    expect((await page.viewProps()).continueUrl).toBe(nextPage.urlPath)
+    expect((await page.viewProps()).continueUrl).toBe(
+      destinationSummaryPage.urlPath
+    )
   })
 })
 
 describePageSnapshot({
-  describes: 'FiftyPercentWarningPage',
+  describes: 'FiftyPercentWarningWalesPage',
   it: 'should render the expected content',
   pageUrl: page.urlPath
 })
 
 describePageSnapshot({
-  describes: 'FiftyPercentWarningPage.welsh',
+  describes: 'FiftyPercentWarningWalesPage.welsh',
   it: 'should render the expected content',
   pageUrl: `${page.urlPath}?lang=cy`
 })

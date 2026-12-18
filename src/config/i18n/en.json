@@ -368,18 +368,6 @@
         "cannotApplyIntro": "If the destination farm cannot apply, complete and",
         "cannotApplyLinkText": "send this application form to APHA (opens in new tab)"
       },
-      "fiftyPercentWarning": {
-        "title": "Reduction in TB compensation",
-        "reductionWarning": "Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50%% reduction in compensation.",
-        "doesNotApply": "This does not apply if:",
-        "exceptions": {
-          "exception-1": "the destination herd is registered to a Bovine TB health scheme. Accreditation from the Cattle Health Certification Standards (CHECS) must be in place before the breakdown began",
-          "exception-2": "the animals are moving to any type of approved or licenced finishing unit, or to a TB isolation unit"
-        },
-        "moreInfoIntro": "For more information, read the slaughter and compensation section on the",
-        "moreInfoLinkText": "GOV.UK Bovine TB guidance page",
-        "moreInfoSuffix": "(opens in new tab)."
-      },
       "scotland": {
         "question": "Is the movement origin in Scotland?",
         "validation": {
@@ -655,6 +643,30 @@
           "nonFourDigitYear": "Year must include 4 numbers",
           "pastDate": "Slaughter date must be in the future"
         }
+      },
+      "fiftyPercentWarning": {
+        "title": "Reduction in TB compensation",
+        "reductionWarning": "Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50%% reduction in compensation.",
+        "doesNotApply": "This does not apply if:",
+        "exceptions": {
+          "exception-1": "the destination herd is registered to a Bovine TB health scheme. Accreditation from the Cattle Health Certification Standards (CHECS) must be in place before the breakdown began",
+          "exception-2": "the animals are moving to any type of approved or licenced finishing unit, or to a TB isolation unit"
+        },
+        "moreInfoIntro": "For more information, read the slaughter and compensation section on the",
+        "moreInfoLinkText": "GOV.UK Bovine TB guidance page",
+        "moreInfoSuffix": "(opens in new tab)."
+      },
+      "fiftyPercentWarningWales": {
+        "title": "Reduction in TB compensation",
+        "reductionWarning": "Animals entering a TB breakdown herd under licence will receive 50% less compensation if they are later removed as:",
+        "options": {
+          "option-1": "TB reactors",
+          "option-2": "direct contacts",
+          "option-3": "compulsory inconclusive reactors (IRs)"
+        },
+        "whenApplies": "This reduction applies if the animals are removed before the herd is officially declared TB-free.",
+        "moreInfoIntro": "For more information,",
+        "moreInfoLinkText": "read the guidance about compensation for animals slaughtered due to TB (opens in a new tab)."
       }
     },
     "identification": {

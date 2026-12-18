@@ -1,8 +1,8 @@
 import { QuestionPage } from '~/src/server/common/model/page/question-page-model.js'
 import { TbQuestionPageController } from '~/src/server/tb/question-page-controller.js'
 import { RadioButtonAnswer } from '~/src/server/common/model/answer/radio-button/radio-button.js'
-import { fiftyPercentWarningPage } from '../fifty-percent-warning/index.js'
 import { originFarmCphPage } from '../origin-farm-cph/index.js'
+import { originSummaryPage } from '../summary/index.js'
 
 /** @import { RadioButtonConfig } from '~/src/server/common/model/answer/radio-button/radio-button.js' */
 /** @import { ServerRegisterPluginObject } from '@hapi/hapi' */
@@ -45,7 +45,7 @@ export class ScotlandPage extends QuestionPage {
     if (answer.value === 'yes') {
       return originFarmCphPage
     }
-    return fiftyPercentWarningPage
+    return originSummaryPage
   }
 }
 

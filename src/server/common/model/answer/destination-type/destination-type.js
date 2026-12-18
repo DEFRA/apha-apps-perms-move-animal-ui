@@ -1,4 +1,4 @@
-import { isScotlandAndEnabled } from '~/src/server/tb/helpers/scotland/index.js'
+import { isScotlandAndEnabled } from '~/src/server/tb/helpers/country/index.js'
 import { RadioButtonAnswer } from '../radio-button/radio-button.js'
 /** @import {RadioButtonConfigFactory, RadioOption} from '../radio-button/radio-button.js' */
 

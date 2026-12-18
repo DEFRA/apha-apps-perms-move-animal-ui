@@ -25,7 +25,7 @@ exports[`FiftyPercentWarningPage should render the expected content 1`] = `
         <a target="_blank" href="https://www.gov.uk/guidance/bovine-tb-getting-your-cattle-tested-in-england#slaughter-and-compensation">GOV.UK Bovine TB guidance page</a>
         (opens in new tab).
       </p>
-      <form action="/origin/check-answers" method="get" novalidate="">
+      <form action="/destination/check-answers" method="get" novalidate="">
         <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
           Continue
         </button>
@@ -60,7 +60,7 @@ exports[`FiftyPercentWarningPage.welsh should render the expected content 1`] = 
         <a target="_blank" href="https://www.gov.uk/guidance/bovine-tb-getting-your-cattle-tested-in-england#slaughter-and-compensation">dudalen canllawiau TB Buchol GOV.UK</a>
         (yn agor mewn tab newydd).
       </p>
-      <form action="/origin/check-answers" method="get" novalidate="">
+      <form action="/destination/check-answers" method="get" novalidate="">
         <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
           Bwrw ymlaen
         </button>

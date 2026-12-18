@@ -1,0 +1,73 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FiftyPercentWarningWalesPage should render the expected content 1`] = `
+"
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Reduction in TB compensation</h1>
+      <p>
+        Animals that enter a TB breakdown herd and are later removed as TB reactors or direct contacts before the herd is officially TB-free will receive a 50% reduction in compensation.
+      </p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          TB reactors
+        </li>
+        <li>
+          direct contacts
+        </li>
+        <li>
+          compulsory inconclusive reactors (IRs)
+        </li>
+      </ul>
+      <p>
+        This reduction applies if the animals are removed before the herd is officially declared TB-free.
+      </p>
+      <p>
+        For more information,
+        <a target="_blank" href="https://www.gov.wales/compensation-animals-slaughtered-due-tb#164684">read the guidance about compensation for animals slaughtered due to TB (opens in a new tab).</a>
+      </p>
+      <form action="/destination/check-answers" method="get" novalidate="">
+        <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+        "
+`;
+
+exports[`FiftyPercentWarningWalesPage.welsh should render the expected content 1`] = `
+"
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Gostyngiad mewn iawndal TB</h1>
+      <p>
+        Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50% mewn iawndal.
+      </p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          Adweithyddion TB
+        </li>
+        <li>
+          Cysylltiadau uniongyrchol
+        </li>
+        <li>
+          Adweithyddion ansicr gorfodol (IRs)
+        </li>
+      </ul>
+      <p>
+        Mae’r gostyngiad hwn yn berthnasol os cânt eu symud cyn i’r fuches gael ei datgan yn rhydd o TB yn swyddogol.
+      </p>
+      <p>
+        Am ragor o wybodaeth,
+        <a target="_blank" href="https://www.gov.wales/compensation-animals-slaughtered-due-tb#164684">darllenwch y canllawiau am iawndal ar gyfer anifeiliaid a laddwyd oherwydd TB (yn agor mewn tab newydd).</a>
+      </p>
+      <form action="/destination/check-answers" method="get" novalidate="">
+        <button type="submit" class="govuk-button" data-module="govuk-button" id="continue-button">
+          Bwrw ymlaen
+        </button>
+      </form>
+    </div>
+  </div>
+        "
+`;

@@ -368,18 +368,6 @@
         "cannotApplyIntro": "Os na all y fferm gyrchfan wneud cais, llenwch",
         "cannotApplyLinkText": "y ffurflen gais hon a’i hanfon at APHA (yn agor mewn tab newydd)"
       },
-      "fiftyPercentWarning": {
-        "title": "Gostyngiad mewn iawndal TB",
-        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50%% mewn iawndal.",
-        "doesNotApply": "Nid yw hyn yn berthnasol i’r canlynol:",
-        "exceptions": {
-          "exception-1": "os yw’r fuches gyrchfan wedi’i chofrestru â chynllun iechyd TB Buchol. Rhaid bod Achrediad o’r Safonau Ardystio Iechyd Gwartheg (CHECS) ar waith cyn i’r achosion ddechrau",
-          "exception-2": "os yw’r anifeiliaid yn symud i unrhyw fath o uned besgi gymeradwy neu drwyddedig, neu i uned wahanu TB"
-        },
-        "moreInfoIntro": "I gael rhagor o wybodaeth, darllenwch yr adran ar ladd ac iawndal ar",
-        "moreInfoLinkText": "dudalen canllawiau TB Buchol GOV.UK",
-        "moreInfoSuffix": "(yn agor mewn tab newydd)."
-      },
       "scotland": {
         "question": "Ydy’r symudiad o’r Alban?",
         "validation": {
@@ -655,6 +643,30 @@
           "nonFourDigitYear": "Blwyddyn yn rhaid i gynnwys 4 rhif",
           "pastDate": "Dyddiad lladd yn y dyfodol"
         }
+      },
+      "fiftyPercentWarning": {
+        "title": "Gostyngiad mewn iawndal TB",
+        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches lle mae achosion o TB ac sy’n cael eu symud wedyn fel adweithyddion TB neu gysylltiadau uniongyrchol cyn bod y fuches yn rhydd o TB yn swyddogol, yn cael gostyngiad o 50%% mewn iawndal.",
+        "doesNotApply": "Nid yw hyn yn berthnasol i’r canlynol:",
+        "exceptions": {
+          "exception-1": "os yw’r fuches gyrchfan wedi’i chofrestru â chynllun iechyd TB Buchol. Rhaid bod Achrediad o’r Safonau Ardystio Iechyd Gwartheg (CHECS) ar waith cyn i’r achosion ddechrau",
+          "exception-2": "os yw’r anifeiliaid yn symud i unrhyw fath o uned besgi gymeradwy neu drwyddedig, neu i uned wahanu TB"
+        },
+        "moreInfoIntro": "I gael rhagor o wybodaeth, darllenwch yr adran ar ladd ac iawndal ar",
+        "moreInfoLinkText": "dudalen canllawiau TB Buchol GOV.UK",
+        "moreInfoSuffix": "(yn agor mewn tab newydd)."
+      },
+      "fiftyPercentWarningWales": {
+        "title": "Gostyngiad mewn iawndal TB",
+        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches TB o dan drwydded yn cael 50% llai o iawndal os cânt eu symud fel:",
+        "options": {
+          "option-1": "Adweithyddion TB",
+          "option-2": "Cysylltiadau uniongyrchol",
+          "option-3": "Adweithyddion ansicr gorfodol (IRs)"
+        },
+        "whenApplies": "Mae’r gostyngiad hwn yn berthnasol os cânt eu symud cyn i’r fuches gael ei datgan yn rhydd o TB yn swyddogol.",
+        "moreInfoIntro": "Am ragor o wybodaeth,",
+        "moreInfoLinkText": "darllenwch y canllawiau am iawndal ar gyfer anifeiliaid a laddwyd oherwydd TB (yn agor mewn tab newydd)."
       }
     },
     "identification": {

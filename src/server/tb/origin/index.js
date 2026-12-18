@@ -5,7 +5,6 @@ import { originSummary } from './summary/index.js'
 import { originType } from './origin-type/index.js'
 import { originFarmCph } from './origin-farm-cph/index.js'
 import { originFarmAddress } from './origin-farm-address/index.js'
-import { fiftyPercentWarning } from './fifty-percent-warning/index.js'
 import { originContactTbRestrictedFarm } from './contact-tb-restricted-farm/index.js'
 import { originTypeOther } from './origin-type-other/index.js'
 import { scotland } from './scotland/index.js'
@@ -31,7 +30,6 @@ export const origin = {
         originFarmAddress,
         address,
         originSummary,
-        fiftyPercentWarning,
         originContactTbRestrictedFarm,
         scotland
       ])
