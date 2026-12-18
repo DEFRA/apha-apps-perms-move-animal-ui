@@ -658,7 +658,7 @@
       },
       "fiftyPercentWarningWales": {
         "title": "Gostyngiad mewn iawndal TB",
-        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches TB o dan drwydded yn cael 50% llai o iawndal os cânt eu symud fel:",
+        "reductionWarning": "Bydd anifeiliaid sy’n ymuno â buches TB o dan drwydded yn cael 50%% llai o iawndal os cânt eu symud fel:",
         "options": {
           "option-1": "Adweithyddion TB",
           "option-2": "Cysylltiadau uniongyrchol",
