@@ -23,13 +23,14 @@ export class FiftyPercentWarningPage extends Page {
     return destinationSummaryPage
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   async viewProps(req) {
-    return Promise.resolve({
+    return {
       continueUrl: calculateNextPage(
         req?.query?.returnUrl,
         this.nextPage().urlPath
       )
-    })
+    }
   }
 }
 export const fiftyPercentWarningPage = new FiftyPercentWarningPage()
