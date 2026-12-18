@@ -6,6 +6,7 @@ import {
 import { verifyWelshSummaryRow } from '../../helpers/testHelpers/checkAnswers.js'
 import completeDestinationTask from '../../helpers/testHelpers/destination.js'
 import completeOriginTaskAnswers from '../../helpers/testHelpers/movementOrigin.js'
+import additionalInfoPage from '../../page-objects/destination/additionalInfoPage.js'
 import contactTbRestrictedFarmExitPage from '../../page-objects/destination/contactTbRestrictedFarmExitPage.js'
 import destinationAnswersPage from '../../page-objects/destination/destinationAnswersPage.js'
 import destinationSelectionPage from '../../page-objects/destination/destinationSelectionPage.js'
@@ -102,6 +103,23 @@ describe('Check your answers test - destination', () => {
 
     await destinationAnswersPage.selectContinue()
     await waitForPagePath(taskListPage.pagePath)
+  })
+
+  it('Should save additional information below and at the 255-character limit through the change link', async () => {
+    await completeDestinationTask('approved')
+
+    for (const answer of ['a'.repeat(254), 'b'.repeat(255)]) {
+      await selectElement(
+        destinationAnswersPage.getChangeLink('additionalInfo')
+      )
+      await additionalInfoPage.inputTextAndContinue(
+        answer,
+        destinationAnswersPage
+      )
+      await expect(
+        destinationAnswersPage.getValue('additionalInfo')
+      ).toHaveText(answer)
+    }
   })
 
   it('Should handle "Another destination" as an exit page & redirect users back to the preceding question', async () => {

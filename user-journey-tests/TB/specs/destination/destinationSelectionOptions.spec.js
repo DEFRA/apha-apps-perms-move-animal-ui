@@ -1,6 +1,8 @@
 import destinationSelectionPage from '../../page-objects/destination/destinationSelectionPage.js'
 import destinationCPHPage from '../../page-objects/destination/destinationCPHPage.js'
 import { destinationVariants } from '../../helpers/testHelpers/movementOrigin.js'
+import { navigateToRestrictedFarmDestinations } from '../../helpers/testHelpers/destination.js'
+import { englishCph } from '../../helpers/constants.js'
 import { verifyRadioButtonNumber, waitForElement } from '../../helpers/page.js'
 import generalLicencePage from '../../page-objects/destination/generalLicencePage.js'
 import signInPage from '../../page-objects/signInPage.js'
@@ -43,10 +45,10 @@ describe('Destination selection options test', () => {
     await destinationSelectionPage.selectAfuSaleAndContinue(destinationCPHPage)
   })
 
-  it('Should verify options when Off the farm and AFU IS NOT selected', async () => {
-    await destinationVariants(false, false)
-    await destinationSelectionPage.navigateToPageAndVerifyTitle()
+  it('Should retain the combined AFU and orange market option for English TB-restricted farms', async () => {
+    await navigateToRestrictedFarmDestinations(englishCph)
     await verifyRadioButtonNumber(5)
+    await destinationSelectionPage.verifyEnglishAfuOption()
     await destinationSelectionPage.selectAfuSaleAndContinue(additionalInfoPage)
   })
 

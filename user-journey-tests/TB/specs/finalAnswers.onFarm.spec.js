@@ -103,7 +103,7 @@ describe('Check your final answers test', () => {
     await finalAnswersPage.submissionErrorTest()
   })
 
-  it('should be able to successfully submit', async () => {
+  it('@submission should be able to successfully submit', async () => {
     await finalAnswersPage.navigateToPageAndVerifyTitle()
     await finalAnswersPage.selectADeclarationAndContinue()
     await submissionConfirmationPage.verifyPageHeadingAndTitle()

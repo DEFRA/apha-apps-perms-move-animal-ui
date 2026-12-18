@@ -1,5 +1,6 @@
 import toFromFarmPage from '../../page-objects/origin/toFromFarmPage.js'
 import originTypePage from '../../page-objects/origin/originTypePage.js'
+import scotlandPage from '../../page-objects/origin/scotlandPage.js'
 import parishHoldingNumberPage from '../../page-objects/origin/parishHoldingNumberPage.js'
 import newAddressPage from '../../page-objects/origin/newAddressPage.js'
 import taskListPage from '../../page-objects/taskListPage.js'
@@ -10,6 +11,7 @@ import onFarmCPHPage from '../../page-objects/origin/onFarmCPHPage.js'
 import fiftyPercentWarningPage from '../../page-objects/origin/fiftyPercentWarningPage.js'
 import onFarmAddressPage from '../../page-objects/origin/onFarmAddressPage.js'
 import { navigateToTaskList } from './taskListNav.js'
+import { scottishCph } from '../constants.js'
 
 // Default data
 const defaultLineOne = '37 Made up lane'
@@ -20,6 +22,34 @@ const defaultCphNumber = '12/345/6789'
 const navigateToOriginFlow = async () => {
   await navigateToTaskList()
   await taskListPage.selectMovementOrigin(toFromFarmPage)
+}
+
+export const navigateToScotland = async () => {
+  await navigateToOriginFlow()
+  await toFromFarmPage.selectOnFarmAndContinue(originTypePage)
+  await originTypePage.selectUnrestrictedPremisesAndContinue(scotlandPage)
+}
+
+const enterOnFarmOriginDetails = async (cphNumber, address) => {
+  await onFarmCPHPage.inputParishHoldingNumberAndContinue(
+    cphNumber,
+    onFarmAddressPage
+  )
+  await onFarmAddressPage.fillFormFieldsAndSubmit(
+    address,
+    fiftyPercentWarningPage
+  )
+  await fiftyPercentWarningPage.selectContinue()
+  await waitForPagePath(checkAnswersPage.pagePath)
+}
+
+export const completeScottishOriginDetails = async () => {
+  await scotlandPage.selectYesAndContinue(onFarmCPHPage)
+  await enterOnFarmOriginDetails(scottishCph, {
+    lineOne: defaultLineOne,
+    townOrCity: defaultTownOrCity,
+    postcode: defaultPostcode
+  })
 }
 
 // Helper function to complete the origin task
@@ -34,19 +64,7 @@ const completeOriginTask = async ({
   if (onOffFarm === 'on') {
     await toFromFarmPage.selectOnFarmAndContinue(originTypePage)
     await originTypePage.selectTbRestrictedFarm(onFarmCPHPage)
-    await onFarmCPHPage.inputParishHoldingNumberAndContinue(
-      cphNumber,
-      onFarmAddressPage
-    )
-    await onFarmAddressPage.fillFormFieldsAndSubmit(
-      {
-        lineOne,
-        townOrCity,
-        postcode
-      },
-      fiftyPercentWarningPage
-    )
-    await fiftyPercentWarningPage.selectContinue()
+    await enterOnFarmOriginDetails(cphNumber, { lineOne, townOrCity, postcode })
   } else {
     await toFromFarmPage.selectOffFarmAndContinue(originTypePage)
     await originTypePage.selectTbRestrictedFarm(parishHoldingNumberPage)
@@ -54,14 +72,12 @@ const completeOriginTask = async ({
       cphNumber,
       newAddressPage
     )
-    await newAddressPage.fillFormFieldsAndSubmit({
-      lineOne,
-      townOrCity,
-      postcode
-    })
+    await newAddressPage.fillFormFieldsAndSubmit(
+      { lineOne, townOrCity, postcode },
+      checkAnswersPage
+    )
   }
 
-  await waitForPagePath(checkAnswersPage.pagePath)
   await checkAnswersPage.verifyPageHeadingAndTitle()
   await validateElementVisibleAndText(
     checkAnswersPage.getValue('parishNumber'),

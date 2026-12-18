@@ -1,4 +1,7 @@
-import { waitForPagePath } from '../../helpers/page.js'
+import {
+  validateElementVisibleAndText,
+  waitForPagePath
+} from '../../helpers/page.js'
 import { Page } from '../page.js'
 
 const pageHeadingAndTitle = 'Where are the animals going to?'
@@ -37,6 +40,27 @@ class DestinationSelectionPage extends Page {
 
   get afuSaleRadio() {
     return $('input[value="afu-or-market"]')
+  }
+
+  async verifyScottishAfuOption() {
+    const option = this.approvedFinishingRadio.parentElement()
+    await validateElementVisibleAndText(
+      option.$('label'),
+      'Approved finishing unit (AFU)'
+    )
+    await validateElementVisibleAndText(
+      option.$('.govuk-hint'),
+      'Including enhanced with grazing (AFUE)'
+    )
+    await expect(this.afuSaleRadio).not.toExist()
+  }
+
+  async verifyEnglishAfuOption() {
+    await validateElementVisibleAndText(
+      this.afuSaleRadio.parentElement().$('label'),
+      'Approved finishing units and TB sales at orange markets'
+    )
+    await expect(this.approvedFinishingRadio).not.toExist()
   }
 
   radioFieldError() {

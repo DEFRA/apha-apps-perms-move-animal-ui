@@ -32,14 +32,14 @@ describe('declarations', () => {
     await completeApplication(originDefaultObject, licenceDefaultObject)
   })
 
-  it('Should submit the page after selecting first declaration', async () => {
+  it('@submission Should submit the page after selecting first declaration', async () => {
     await finalAnswersPage.navigateToPageAndVerifyTitle()
     await finalAnswersPage.selectADeclarationAndContinue()
     await waitForPagePath(submissionConfirmationPage.pagePath)
     await submissionConfirmationPage.verifyWelshTranslation()
   })
 
-  it('Should submit the page after selecting second declaration', async () => {
+  it('@submission Should submit the page after selecting second declaration', async () => {
     await finalAnswersPage.navigateToPageAndVerifyTitle()
     await finalAnswersPage.selectADeclarationAndContinue(true)
     await waitForPagePath(submissionConfirmationPage.pagePath)

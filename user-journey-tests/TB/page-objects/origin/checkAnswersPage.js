@@ -11,6 +11,7 @@ class OriginCheckAnswersPage extends AnswersBasePage {
   changeLinks = {
     onOffFarm: '[data-testid="onOffFarm-change-link"]',
     originType: '[data-testid="originType-change-link"]',
+    scotland: '[data-testid="scotland-change-link"]',
     parishNumber: '[data-testid="cphNumber-change-link"]',
     address: '[data-testid="address-change-link"]'
   }

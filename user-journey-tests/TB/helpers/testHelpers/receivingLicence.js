@@ -1,6 +1,7 @@
 import emailPage from '../../page-objects/receiving-the-licence/emailPage.js'
 import licenceAnswersPage from '../../page-objects/receiving-the-licence/licenceAnswersPage.js'
 import ownerNamePage from '../../page-objects/receiving-the-licence/ownerNamePage.js'
+import futureOwnerPage from '../../page-objects/receiving-the-licence/futureOwnerPage.js'
 import yourNamePage from '../../page-objects/receiving-the-licence/yourNamePage.js'
 import originEmailAddressPage from '../../page-objects/receiving-the-licence/originEmailAddressPage.js'
 import destinationEmailAddressPage from '../../page-objects/receiving-the-licence/destinationEmailAddressPage.js'
@@ -27,10 +28,11 @@ const completeLicenceTask = async ({
   yourLastName = defaultYourLastName,
   originEmail = defaultOriginEmail,
   destinationEmail = defaultDestinationEmail,
+  keeperPage = ownerNamePage,
   on = false
 } = {}) => {
   await navigateToTaskList()
-  await taskListPage.selectReceiveTheLicence(ownerNamePage)
+  await taskListPage.selectReceiveTheLicence(keeperPage)
 
   // When on-farm with TB restricted origin and destination, the flow includes yourNamePage, originEmailAddressPage, and destinationEmailAddressPage
   if (on) {
@@ -49,7 +51,7 @@ const completeLicenceTask = async ({
       licenceAnswersPage
     )
   } else {
-    await ownerNamePage.inputTextAndContinue(firstName, lastName, emailPage)
+    await keeperPage.inputTextAndContinue(firstName, lastName, emailPage)
     await emailPage.inputTextAndContinue(email, licenceAnswersPage)
   }
 
@@ -72,6 +74,10 @@ const completeLicenceTask = async ({
 // Predefined task completion function
 export const completeLicenceTaskAnswers = async (on = false) => {
   await completeLicenceTask({ on }) // Uses default values
+}
+
+export const completeFutureKeeperLicenceTask = async (email) => {
+  await completeLicenceTask({ email, keeperPage: futureOwnerPage })
 }
 
 // Customizable task completion function

@@ -14,6 +14,7 @@ class FinalAnswersPage extends AnswersBasePage {
     // Origin
     onOffFarm: '[data-testid="onOffFarm-change-link"]',
     originType: '[data-testid="originType-change-link"]',
+    scotland: '[data-testid="scotland-change-link"]',
     originParishNumber: '[data-testid="cphNumber-change-link"]',
     originAddress: '[data-testid="address-change-link"]',
 
