@@ -1,6 +1,7 @@
 import { browser } from '@wdio/globals'
 import originTypePage from '../../../page-objects/origin/originTypePage.js'
 import toFromFarmPage from '../../../page-objects/origin/toFromFarmPage.js'
+import scotlandPage from '../../../page-objects/origin/scotlandPage.js'
 import { verifyRadioButtonNumber } from '../../../helpers/page.js'
 import signInPage from '../../../page-objects/signInPage.js'
 import {
@@ -54,5 +55,10 @@ describe('origin type page test (on farm)', () => {
 
   it('Should verify that on farm options are loaded (if on farm was previously selected)', async () => {
     await verifyRadioButtonNumber(4)
+  })
+
+  it('Should route unrestricted farms and markets to the Scotland origin question', async () => {
+    await originTypePage.selectUnrestrictedPremisesAndContinue(scotlandPage)
+    await scotlandPage.verifyPageHeadingAndTitle()
   })
 })
