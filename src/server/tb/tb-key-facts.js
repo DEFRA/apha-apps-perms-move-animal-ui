@@ -1,5 +1,5 @@
 /** @import { TbApplicationModel } from './application.js' */
-/** @import { SectionModelV1 } from '../common/model/section/section-model/section-model-v1.js' */
+/** @import { SectionModel } from '../common/model/section/section-model/section-model.js' */
 
 import { getCountryFromCph } from '../common/helpers/cph-number/cph-country/index.js'
 import { LANGUAGE_CODES } from '../common/helpers/i18n/index.js'
@@ -42,7 +42,7 @@ function setKeyFact(keyFacts, field, value) {
 
 /**
  * @param {Record<string, any>} keyFacts
- * @param {SectionModelV1} section
+ * @param {SectionModel} section
  * @param {string} keyFactFieldName
  * @param {string} sourceFieldName
  * @returns {void}
@@ -63,8 +63,8 @@ function addOptionalField(
 
 /**
  * @param {Record<string, any>} keyFacts
- * @param {SectionModelV1} origin
- * @param {SectionModelV1} licence
+ * @param {SectionModel} origin
+ * @param {SectionModel} licence
  */
 function addOptionalKeeperNames(keyFacts, origin, licence) {
   const onOffFarm = origin.getSectionAnswer('onOffFarm')?.data?.value
@@ -114,7 +114,7 @@ function addCountry(keyFacts, application) {
 
 /**
  * @param {Record<string, any>} keyFacts
- * @param {SectionModelV1} biosecurityMap
+ * @param {SectionModel} biosecurityMap
  */
 function addBiosecurityMaps(keyFacts, biosecurityMap) {
   const biosecurityMaps = extractBiosecurityMaps(biosecurityMap)
@@ -128,7 +128,7 @@ function addBiosecurityMaps(keyFacts, biosecurityMap) {
  * The over-42-days page shares the earTags answer. Joined with CRLF because
  * that is how browsers submit the line breaks within each answer.
  * @param {Record<string, any>} keyFacts
- * @param {SectionModelV1} identification
+ * @param {SectionModel} identification
  */
 function addEarTags(keyFacts, identification) {
   const earTags = ['earTagsCalves', 'earTags']
@@ -142,7 +142,7 @@ function addEarTags(keyFacts, identification) {
 
 /**
  * Determines the requester based on movement direction.
- * @param {SectionModelV1} origin
+ * @param {SectionModel} origin
  */
 function determineRequester(origin) {
   const onOffFarm = origin.getSectionAnswer('onOffFarm')?.data?.value
@@ -150,7 +150,7 @@ function determineRequester(origin) {
 }
 
 /**
- * @param {SectionModelV1} biosecurityMap
+ * @param {SectionModel} biosecurityMap
  */
 function extractBiosecurityMaps(biosecurityMap) {
   const maps = []
@@ -167,8 +167,8 @@ function extractBiosecurityMaps(biosecurityMap) {
 }
 
 /**
- * @param {SectionModelV1} origin
- * @param {SectionModelV1} destination
+ * @param {SectionModel} origin
+ * @param {SectionModel} destination
  * @param {TbApplicationModel} application
  */
 function buildBasicKeyFacts(origin, destination, application) {
@@ -212,19 +212,17 @@ function buildBasicKeyFacts(origin, destination, application) {
  * @param {string} [language]
  */
 export function tbKeyFacts(application, language = LANGUAGE_CODES.english) {
-  const origin = /** @type {SectionModelV1} */ (
-    application.getSection('origin')
-  )
-  const destination = /** @type {SectionModelV1} */ (
+  const origin = /** @type {SectionModel} */ (application.getSection('origin'))
+  const destination = /** @type {SectionModel} */ (
     application.getSection('destination')
   )
-  const licence = /** @type {SectionModelV1} */ (
+  const licence = /** @type {SectionModel} */ (
     application.getSection('licence')
   )
-  const biosecurityMap = /** @type {SectionModelV1} */ (
+  const biosecurityMap = /** @type {SectionModel} */ (
     application.getSection('biosecurity-map')
   )
-  const identification = /** @type {SectionModelV1} */ (
+  const identification = /** @type {SectionModel} */ (
     application.getSection('identification')
   )
 

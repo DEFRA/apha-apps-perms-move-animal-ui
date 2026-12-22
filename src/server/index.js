@@ -16,12 +16,7 @@ import { csrfPlugin } from '~/src/server/common/helpers/csrf-plugin.js'
 import { disableClientCache } from './common/helpers/client-cache.js/client-cache.js'
 import { addSecurityHeaders } from './common/helpers/security-headers/index.js'
 import { addUUIDToRequest } from './common/helpers/request-identification/index.js'
-import {
-  defraFormsPlugin,
-  defraFormsPluginOptions
-} from './common/plugins/defra-forms/index.js'
 import { getAuthOptions } from './common/helpers/auth/toggles-helper.js'
-import { CustomCacheService } from './common/plugins/defra-forms/custom-cache-service.js'
 import {
   LANGUAGE_CODES,
   LANGUAGE_QUERY_PARAM
@@ -35,7 +30,7 @@ export async function createServer() {
   const server = hapi.server({
     port: config.get('port'),
     routes: {
-      ...getAuthOptions(), // Added by default to all route options to cover Defra Forms routes
+      ...getAuthOptions(), // Default auth for every route that sets none of its own (none when auth is disabled)
       validate: {
         options: {
           abortEarly: false
@@ -93,20 +88,6 @@ export async function createServer() {
       }
     })
     await server.register({ plugin: createLanguageCookiePlugin(locales) })
-  }
-
-  if (config.get('featureFlags').defraFormsEnabled) {
-    const cacheService = new CustomCacheService({
-      server,
-      cacheName: config.get('session').cache.name
-    })
-    await server.register({
-      plugin: defraFormsPlugin,
-      options: {
-        ...defraFormsPluginOptions,
-        cache: cacheService
-      }
-    })
   }
 
   server.ext('onRequest', addUUIDToRequest)

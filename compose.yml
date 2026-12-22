@@ -48,7 +48,6 @@ services:
       CASE_MANAGEMENT_URL: http://backend:3001
       DISINFECTANT_API_BASE_URL: http://wiremock:8080
       DISINFECTANT_API_PATH: /getApprovedDisinfectants
-      DEFRA_FORMS_ENABLED: false
     networks:
       - cdp-tenant
 

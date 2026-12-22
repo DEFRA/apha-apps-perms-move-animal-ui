@@ -1,12 +1,24 @@
-import { NotImplementedError } from '../../../helpers/not-implemented-error.js'
+import { QuestionPage } from '~/src/server/common/model/page/question-page-model.js'
+import { ExitPage } from '~/src/server/common/model/page/exit-page-model.js'
+import SummaryPage from '~/src/server/common/model/page/summary-page/SummaryPageModel.js'
+import { HiddenAnswer } from '../../answer/hidden/hidden.js'
+import {
+  createRequestTranslator,
+  getLocale,
+  translate
+} from '../../../helpers/i18n/index.js'
 
 /**
  * @import { ServerRegisterPluginObject } from '@hapi/hapi'
  * @import { Request } from '@hapi/hapi'
- * @import { AnswerData }  from '~/src/server/common/model/answer/answer-model.js'
+ * @import { Page } from '~/src/server/common/model/page/page-model.js'
+ * @import { AnswerData, AnswerModel }  from '~/src/server/common/model/answer/answer-model.js'
  * @import { RawApplicationState } from '~/src/server/common/model/state/state-manager.js'
- * @import { QuestionPageAnswer, NonQuestionPageAnswer } from './section-model-v1.js'
- * @import { FormContext } from "@defra/forms-engine-plugin/engine/types.js"
+ */
+
+/**
+ * @typedef {{ kind: 'NonQuestion', page: Page }} NonQuestionPageAnswer
+ * @typedef {{ kind: 'Question', page: QuestionPage, answer: AnswerModel }} QuestionPageAnswer
  */
 
 /**
@@ -60,11 +72,14 @@ import { NotImplementedError } from '../../../helpers/not-implemented-error.js'
  */
 
 export class SectionModel {
-  /** @type {SectionPayload | FormContext} */
+  /** @type {SectionPayload} */
   _data
 
   /** @type {SectionConfig} */
   static config
+
+  /** @type {(RawApplicationState) => QuestionPage} */
+  static firstPageFactory
 
   /**
    * @returns {SectionConfig}
@@ -73,80 +88,162 @@ export class SectionModel {
     return /** @type {any} */ (this.constructor).config
   }
 
-  // eslint-disable-next-line jsdoc/require-returns-check
-  /** @returns {QuestionPageAnswer[]} */
-  get _questionPageAnswers() {
-    throw new NotImplementedError()
-  }
-
-  /** @param {SectionPayload | FormContext} data */
+  /** @param {SectionPayload} data */
   constructor(data) {
     this._data = data
   }
 
-  // eslint-disable-next-line jsdoc/require-returns-check
+  /**
+   * @param {string} questionKey
+   * @returns {AnswerModel<any> | undefined}
+   */
+  getSectionAnswer(questionKey) {
+    return this._questionPageAnswers.find(
+      ({ page }) => page.questionKey === questionKey
+    )?.answer
+  }
+
+  _getFirstPage(applicationState) {
+    return /** @type {typeof SectionModel} */ (
+      this.constructor
+    ).firstPageFactory(applicationState)
+  }
+
+  /** @returns {QuestionPageAnswer[]} */
+  get _questionPageAnswers() {
+    return this._data.filter((p) => p.kind === 'Question')
+  }
+
   /** @returns {SectionValidation} */
   validate() {
-    throw new NotImplementedError()
+    const finalPage = this._data.at(-1)?.page
+
+    if (finalPage instanceof QuestionPage) {
+      return { isValid: false, firstInvalidPageUrl: finalPage.urlPath }
+    }
+
+    if (finalPage instanceof ExitPage) {
+      return {
+        isValid: false,
+        firstInvalidPageUrl: this._questionPageAnswers.at(-1)?.page.urlPath
+      }
+    }
+
+    return { isValid: true }
   }
 
-  // eslint-disable-next-line jsdoc/require-returns-check
-  /**
-   * @param {string} _questionKey
-   * @returns {any}
-   */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  getSectionAnswer(_questionKey) {
-    throw new NotImplementedError()
-  }
-
-  // eslint-disable-next-line jsdoc/require-returns-check
-  /**
-   * @param {Request} _req
-   * @param {RawApplicationState} _applicationState
-   * @returns {Promise<TaskDetailsViewModel>}
-   */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/require-await
-  async taskDetailsViewModel(_req, _applicationState) {
-    throw new NotImplementedError()
-  }
-
-  // eslint-disable-next-line jsdoc/require-returns-check
   /**
    * @param {Request} _req
-   * @param {RawApplicationState} _state
+   * @param {RawApplicationState} state
    * @returns {Promise<SectionModel>}
    */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/require-await
-  static async fromRequest(_req, _state) {
-    throw new NotImplementedError()
+  // eslint-disable-next-line @typescript-eslint/require-await
+  static async fromRequest(_req, state) {
+    return this.fromState(state)
   }
 
-  // eslint-disable-next-line jsdoc/require-returns-check
   /**
-   * @param {RawApplicationState} _data
+   * @param {RawApplicationState} data
    * @returns {SectionModel}
    */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  static fromState(_data) {
-    throw new NotImplementedError()
+  static fromState(data) {
+    /** @type {SectionPayload} */
+    const pages = []
+    const sectionData = data[this.config.key]
+
+    /** @type {Page} */
+    let page = this.firstPageFactory(data)
+
+    while (!(page instanceof ExitPage) && !(page instanceof SummaryPage)) {
+      if (page instanceof QuestionPage) {
+        const answer = page.Answer.fromState(
+          sectionData?.[page.questionKey],
+          data
+        )
+        pages.push({
+          kind: 'Question',
+          page,
+          answer
+        })
+        if (!answer.validate().isValid) {
+          break
+        }
+        page = page.nextPage(answer, data)
+      } else {
+        pages.push({ kind: 'NonQuestion', page })
+        page = page.nextPage()
+      }
+    }
+
+    if (!(page instanceof QuestionPage)) {
+      pages.push({ kind: 'NonQuestion', page })
+    }
+    return new this(pages)
   }
 
-  // eslint-disable-next-line jsdoc/require-returns-check
-  /** @returns {SectionData} */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  get sectionData() {
-    throw new NotImplementedError()
-  }
-
-  // eslint-disable-next-line jsdoc/require-returns-check
   /**
-   * @param {Request} _req
-   * @param {string} _redirectUri
+   * @returns {SectionData}
+   */
+  get sectionData() {
+    const questionAnswers = this._questionPageAnswers
+      .filter(({ answer, page }) => {
+        return !(answer instanceof HiddenAnswer || page.isInterstitial)
+      })
+      .map((questionPageAnswer) => ({
+        question: questionPageAnswer.page.question,
+        questionKey: questionPageAnswer.page.questionKey,
+        answer: questionPageAnswer.answer.data
+      }))
+
+    return {
+      sectionKey: this.config.key,
+      title: this.config.title,
+      questionAnswers
+    }
+  }
+
+  /**
+   * @param {Request} req
+   * @param {string} redirectUri
    * @returns {summaryViewModelData[]}
    */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  summaryViewModel(_req, _redirectUri) {
-    throw new NotImplementedError()
+  summaryViewModel(req, redirectUri) {
+    return this._questionPageAnswers
+      .filter(({ page }) => !page.isInterstitial)
+      .map(({ page, answer }) => {
+        const translatedQuestion = translate(
+          req,
+          page.questionI18nKey,
+          page.question
+        )
+        return {
+          key: translatedQuestion,
+          value: answer.getHtml(createRequestTranslator(req), getLocale(req)),
+          changeText: translate(req, 'common.change', 'Change'),
+          url: `${page.urlPath}?returnUrl=${redirectUri}`,
+          visuallyHiddenKey: translatedQuestion,
+          attributes: {
+            'data-testid': `${page.questionKey}-change-link`
+          }
+        }
+      })
+  }
+
+  /**
+   * @param {Request} req
+   * @param {RawApplicationState} applicationState
+   * @returns {Promise<TaskDetailsViewModel>}
+   */
+  async taskDetailsViewModel(req, applicationState) {
+    const sectionValidity = this.validate()
+    return {
+      title: translate(req, this.config.titleI18nKey, this.config.title),
+      initialLink:
+        sectionValidity.firstInvalidPageUrl ??
+        this._getFirstPage(applicationState).urlPath,
+      summaryLink: this.config.summaryLink,
+      isValid: sectionValidity.isValid,
+      isEnabled: await this.config.isEnabled(applicationState, req)
+    }
   }
 }

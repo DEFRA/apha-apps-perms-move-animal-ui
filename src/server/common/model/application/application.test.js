@@ -5,7 +5,7 @@ import { ApplicationModel } from './application.js'
 import { NotImplementedError } from '../../helpers/not-implemented-error.js'
 
 /**
- * @import { SectionModelV1 } from '../../model/section/section-model/section-model-v1.js'
+ * @import { SectionModel } from '../../model/section/section-model/section-model.js'
  */
 
 class TestApplication extends ApplicationModel {
@@ -49,7 +49,7 @@ describe('Application.fromRequest', () => {
     expect(application.tasks.destination).toBeInstanceOf(DestinationSection)
 
     expect(application.tasks.origin._questionPageAnswers).toEqual(
-      /** @type {SectionModelV1} */ (
+      /** @type {SectionModel} */ (
         OriginSection.fromState(validApplicationState)
       )._questionPageAnswers
     )

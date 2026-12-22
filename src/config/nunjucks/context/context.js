@@ -49,8 +49,7 @@ export function context(request) {
     }
   }
 
-  // we have to use a different property name here
-  // to avoid clashing with the serviceUrl property added by defra-forms-engine
+  // home page of the journey being viewed: page.njk passes it to the header as serviceUrl
   const initialServiceUrl = extractJourneyIndex(request)
 
   return {

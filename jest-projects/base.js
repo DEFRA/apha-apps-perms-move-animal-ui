@@ -13,10 +13,6 @@ export default {
     '^.+\\.js$': 'babel-jest'
   },
   transformIgnorePatterns: ['/node_modules/(?!(uuid)/)'],
-  moduleNameMapper: {
-    '^@defra/forms-engine-plugin(/.*)?$':
-      '<rootDir>/.jest/mocks/forms-engine-plugin.js'
-  },
   coveragePathIgnorePatterns: [
     '<rootDir>/node_modules/',
     '<rootDir>/.server',

@@ -71,7 +71,6 @@ describe('#context', () => {
         features: {
           authEnabled: false,
           authRequired: true,
-          defraFormsEnabled: false,
           cphValidation: true,
           emailConfirmation: true,
           fmdJourney: true,
@@ -185,7 +184,6 @@ describe('#context cache', () => {
         features: {
           authEnabled: false,
           authRequired: true,
-          defraFormsEnabled: false,
           cphValidation: true,
           emailConfirmation: true,
           exoticsJourney: true,

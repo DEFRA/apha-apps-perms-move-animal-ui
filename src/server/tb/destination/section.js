@@ -1,13 +1,13 @@
 import { destination } from '~/src/server/tb/destination/index.js'
 import { OriginSection } from '../origin/section.js'
-import { SectionModelV1 } from '~/src/server/common/model/section/section-model/section-model-v1.js'
+import { SectionModel } from '~/src/server/common/model/section/section-model/section-model.js'
 import { destinationTypePage } from '~/src/server/tb/destination/destination-type/index.js'
 
 /**
- * @import {SectionModel, SectionConfig} from '~/src/server/common/model/section/section-model/section-model.js'
+ * @import {SectionConfig} from '~/src/server/common/model/section/section-model/section-model.js'
  */
 
-export class DestinationSection extends SectionModelV1 {
+export class DestinationSection extends SectionModel {
   /** @type {SectionConfig} */
   static config = {
     key: 'destination',

@@ -7,10 +7,6 @@ import { MovementDetailsSection } from './movement/section.js'
 import { OriginSection } from './origin/section.js'
 import { SlaughterInformationSection } from './slaughter/section.js'
 
-/**
- * @import { SectionModelV1 } from '../common/model/section/section-model/section-model-v1.js'
- */
-
 export class FmdApplicationModel extends ApplicationModel {
   static implementedSections = [
     AboutSection,

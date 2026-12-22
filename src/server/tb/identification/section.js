@@ -1,4 +1,4 @@
-import { SectionModelV1 } from '~/src/server/common/model/section/section-model/section-model-v1.js'
+import { SectionModel } from '~/src/server/common/model/section/section-model/section-model.js'
 import { OriginSection } from '../origin/section.js'
 import { DestinationSection } from '../destination/section.js'
 import { identification } from '~/src/server/tb/identification/index.js'
@@ -10,7 +10,7 @@ import { testingDatesPage } from './testing-dates/index.js'
 
 /**
  * @import {Request} from '@hapi/hapi'
- * @import {SectionModel,SectionConfig} from '~/src/server/common/model/section/section-model/section-model.js'
+ * @import {SectionConfig} from '~/src/server/common/model/section/section-model/section-model.js'
  * @import {RawApplicationState} from '~/src/server/common/model/state/state-manager.js'
  */
 
@@ -61,7 +61,7 @@ const isVisible = async (app, req) => {
   )
 }
 
-export class IdentificationSection extends SectionModelV1 {
+export class IdentificationSection extends SectionModel {
   /** @type {SectionConfig} */
   static config = {
     key: 'identification',
