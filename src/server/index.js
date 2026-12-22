@@ -30,7 +30,7 @@ export async function createServer() {
   const server = hapi.server({
     port: config.get('port'),
     routes: {
-      ...getAuthOptions(), // Default for every route, so one that sets no auth of its own is still protected
+      ...getAuthOptions(), // Default auth for every route that sets none of its own (none when auth is disabled)
       validate: {
         options: {
           abortEarly: false
