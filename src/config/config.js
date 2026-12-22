@@ -298,12 +298,6 @@ export const config = convict({
       default: false,
       env: 'PROTOTYPE_MODE_ENABLED'
     },
-    defraFormsEnabled: {
-      doc: 'Feature flag to enable DEFRA forms integration',
-      format: Boolean,
-      default: !isProduction,
-      env: 'DEFRA_FORMS_ENABLED'
-    },
     cphValidation: {
       doc: 'Feature flag to validate entered CPH numbers against SAM. Disable to use CPHs that may not exist in a lower environment, or if SAM is having issues',
       format: Boolean,

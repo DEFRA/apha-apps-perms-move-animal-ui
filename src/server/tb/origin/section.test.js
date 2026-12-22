@@ -1,20 +1,10 @@
 import { SectionModelV1 } from '~/src/server/common/model/section/section-model/section-model-v1.js'
-import { spyOnConfig } from '../../common/test-helpers/config.js'
+// section.js and index.js import each other: section.js has to load first, or its plugin is undefined
+import { OriginSection } from './section.js'
+import { origin } from './index.js'
+import { onOffFarmPage } from './on-off-farm/index.js'
 
-describe('OriginSection as SectionModelV1', () => {
-  let OriginSection, origin, onOffFarmPage
-
-  beforeAll(async () => {
-    spyOnConfig('featureFlags', { defraFormsEnabled: false })
-    ;({ OriginSection } = await import('./section.js'))
-    ;({ origin } = await import('./index.js'))
-    ;({ onOffFarmPage } = await import('./on-off-farm/index.js'))
-  })
-
-  afterAll(() => {
-    jest.resetModules()
-  })
-
+describe('OriginSection', () => {
   it('should extend SectionModelV1', () => {
     expect(Object.getPrototypeOf(OriginSection)).toBe(SectionModelV1)
   })
