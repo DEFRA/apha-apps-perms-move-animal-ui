@@ -1,12 +1,12 @@
-import { SectionModelV1 } from '~/src/server/common/model/section/section-model/section-model-v1.js'
+import { SectionModel } from '~/src/server/common/model/section/section-model/section-model.js'
 // section.js and index.js import each other: section.js has to load first, or its plugin is undefined
 import { OriginSection } from './section.js'
 import { origin } from './index.js'
 import { onOffFarmPage } from './on-off-farm/index.js'
 
 describe('OriginSection', () => {
-  it('should extend SectionModelV1', () => {
-    expect(Object.getPrototypeOf(OriginSection)).toBe(SectionModelV1)
+  it('should extend SectionModel', () => {
+    expect(Object.getPrototypeOf(OriginSection)).toBe(SectionModel)
   })
 
   it('should have correct config', () => {

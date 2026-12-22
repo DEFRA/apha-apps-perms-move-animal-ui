@@ -1,3 +1,10 @@
+// accessible-autocomplete's own styles set no font: without this, its input and options use the browser's default
+.autocomplete__hint,
+.autocomplete__input,
+.autocomplete__option {
+  @include govuk-typography-common;
+}
+
 .autocomplete__wrapper {
   max-width: 20.5em;
 

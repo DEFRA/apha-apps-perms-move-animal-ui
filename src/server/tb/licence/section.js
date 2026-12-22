@@ -1,14 +1,14 @@
 import { licence } from '~/src/server/tb/licence/index.js'
-import { SectionModelV1 } from '~/src/server/common/model/section/section-model/section-model-v1.js'
+import { SectionModel } from '~/src/server/common/model/section/section-model/section-model.js'
 import { fullNamePage } from '~/src/server/tb/licence/full-name/index.js'
 import { fullNameFuturePage } from '~/src/server/tb/licence/full-name-future/index.js'
 import { OriginSection } from '../origin/section.js'
 import { DestinationSection } from '../destination/section.js'
 import { OriginTypeAnswer } from '../../common/model/answer/origin-type/origin-type.js'
 
-/** @import {SectionModel, SectionConfig} from '~/src/server/common/model/section/section-model/section-model.js' */
+/** @import {SectionConfig} from '~/src/server/common/model/section/section-model/section-model.js' */
 
-export class LicenceSection extends SectionModelV1 {
+export class LicenceSection extends SectionModel {
   /** @type {SectionConfig} */
   static config = {
     key: 'licence',

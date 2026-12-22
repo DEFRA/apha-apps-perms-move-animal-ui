@@ -1,5 +1,5 @@
 /** @import { TbApplicationModel } from '../../application.js' */
-/** @import { SectionModelV1 } from '../../../common/model/section/section-model/section-model-v1.js' */
+/** @import { SectionModel } from '../../../common/model/section/section-model/section-model.js' */
 /** @import { RawApplicationState } from '../../../common/model/state/state-manager.js' */
 
 /**
@@ -9,7 +9,7 @@
  */
 function getAnswer(application, sectionKey, questionKey) {
   if (typeof application.getSection === 'function') {
-    const section = /** @type {SectionModelV1 | undefined} */ (
+    const section = /** @type {SectionModel | undefined} */ (
       application.getSection(sectionKey)
     )
     return section?.getSectionAnswer(questionKey)?.data?.value

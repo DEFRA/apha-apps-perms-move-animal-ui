@@ -1,14 +1,14 @@
-import { SectionModelV1 } from '../section/section-model/section-model-v1.js'
+import { SectionModel } from '../section/section-model/section-model.js'
 import { validateApplication } from './validation.js'
 
-class ValidSection extends SectionModelV1 {
+class ValidSection extends SectionModel {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   validate() {
     return { isValid: true, result: {} }
   }
 }
 
-class InvalidSection extends SectionModelV1 {
+class InvalidSection extends SectionModel {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   validate() {
     return {

@@ -7,10 +7,6 @@ import { MovementDetailsSection } from './movement-details/section.js'
 import { OriginSection } from './origin/section.js'
 import { VisitDetailsSection } from './visit-details/section.js'
 
-/**
- * @import { SectionModelV1 } from '../common/model/section/section-model/section-model-v1.js'
- */
-
 export class ExoticsApplicationModel extends ApplicationModel {
   static implementedSections = [
     AboutSection,
